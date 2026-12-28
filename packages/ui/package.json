@@ -1,6 +1,6 @@
 {
   "name": "@dovetail-dev/ui",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Dovetail design system: tokens, base components, headless primitives via Radix, domain widgets",
   "license": "MIT",
   "type": "module",
@@ -24,7 +24,7 @@
     "zod": "^4.1.13"
   },
   "peerDependencies": {
-    "@dovetail-dev/core": "^0.1.0",
+    "@dovetail-dev/core": "^0.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
