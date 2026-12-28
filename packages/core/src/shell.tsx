@@ -244,7 +244,9 @@ export function DovetailApp({ options }: { options: TesseraOptions }) {
   const api = useMemo(
     () =>
       new ApiClient({
-        baseUrl: options.apiBase,
+        // 空 baseUrl 必须回退到绝对 origin：ky 相对路径会基于当前页面路径解析，
+        // SPA 深链（如 /dashboard/index）下请求会错误落到 /dashboard/api/...
+        baseUrl: options.apiBase || window.location.origin,
         clientId: options.clientId,
         strategy: createStrategy(options.target),
         onUnauthorized: () => useAuthStore.getState().clearLocal(),

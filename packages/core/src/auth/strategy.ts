@@ -48,6 +48,15 @@ export interface AuthStrategy {
   logout(api: ApiClient): Promise<void>
 }
 
+/** 后端菜单可能返回裸数组，也可能返回 { items: [...] } 包装，统一归一化为数组。 */
+function normalizeMenus(raw: unknown): MenuNode[] {
+  if (Array.isArray(raw)) return raw as MenuNode[]
+  if (raw && typeof raw === 'object' && Array.isArray((raw as { items?: unknown }).items)) {
+    return (raw as { items: MenuNode[] }).items
+  }
+  return []
+}
+
 /** 门户端：OAuth password grant + refresh_token grant。 */
 export class PortalOAuthStrategy implements AuthStrategy {
   readonly name = 'portal' as const
@@ -79,9 +88,9 @@ export class PortalOAuthStrategy implements AuthStrategy {
   async loadProfile(api: ApiClient) {
     const [userInfo, menus] = await Promise.all([
       api.get<UserInfo>('api/v1/oauth/userinfo'),
-      api.get<MenuNode[]>('api/v1/auth/menus'),
+      api.get<unknown>('api/v1/auth/menus'),
     ])
-    return { userInfo, menus }
+    return { userInfo, menus: normalizeMenus(menus) }
   }
 
   async logout(api: ApiClient): Promise<void> {
@@ -119,9 +128,9 @@ export class OpsAuthStrategy implements AuthStrategy {
   async loadProfile(api: ApiClient) {
     const [userInfo, menus] = await Promise.all([
       api.get<UserInfo>('api/v1/auth/me'),
-      api.get<MenuNode[]>('api/v1/auth/menus'),
+      api.get<unknown>('api/v1/auth/menus'),
     ])
-    return { userInfo, menus }
+    return { userInfo, menus: normalizeMenus(menus) }
   }
 
   async logout(api: ApiClient): Promise<void> {

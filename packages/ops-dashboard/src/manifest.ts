@@ -1,0 +1,13 @@
+import type { TesseraPackage } from '@dovetail-dev/core'
+import { OpsDashboardPage } from './OpsDashboardPage'
+
+export default {
+  id: 'ops-dashboard',
+  name: '@dovetail-dev/ops-dashboard',
+  version: '0.1.0',
+  targets: ['ops'],
+  permissions: ['ops:dashboard:view'],
+  views: {
+    'ops:dashboard:view': OpsDashboardPage,
+  },
+} satisfies TesseraPackage
