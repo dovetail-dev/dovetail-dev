@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "antd": "^6.7.5",
+    "dayjs": "^1.11.23",
     "@hookform/resolvers": "^5.2.2",
     "react-hook-form": "^7.64.0",
     "zod": "^4.1.13"

@@ -1,8 +1,17 @@
-import { Button as AntButton, Card as AntCard, Empty as AntEmpty, Input as AntInput, Pagination as AntPagination, Select as AntSelect, Spin, Tag } from 'antd'
+import {
+  Button as AntButton,
+  Card as AntCard,
+  Empty as AntEmpty,
+  Input as AntInput,
+  Pagination as AntPagination,
+  Select as AntSelect,
+  Spin,
+  Tag,
+} from 'antd'
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
 import './components.css'
 
-type ButtonVariant = 'default' | 'primary' | 'danger' | 'text'
+type ButtonVariant = 'default' | 'primary' | 'danger' | 'text' | 'link'
 type ButtonSize = 'md' | 'sm'
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
@@ -15,16 +24,32 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   block?: boolean
 }
 
-function mapVariant(v: ButtonVariant): { type: 'default' | 'primary' | 'text'; danger?: boolean } {
+function mapVariant(v: ButtonVariant): { type: 'default' | 'primary' | 'text' | 'link'; danger?: boolean } {
   switch (v) {
-    case 'primary': return { type: 'primary' }
-    case 'danger': return { type: 'primary', danger: true }
-    case 'text': return { type: 'text' }
-    default: return { type: 'default' }
+    case 'primary':
+      return { type: 'primary' }
+    case 'danger':
+      return { type: 'primary', danger: true }
+    case 'text':
+      return { type: 'text' }
+    case 'link':
+      return { type: 'link' }
+    default:
+      return { type: 'default' }
   }
 }
 
-export function Button({ variant = 'default', size = 'md', loading = false, className, children, disabled, htmlType, block, ...rest }: ButtonProps) {
+export function Button({
+  variant = 'default',
+  size = 'md',
+  loading = false,
+  className,
+  children,
+  disabled,
+  htmlType,
+  block,
+  ...rest
+}: ButtonProps) {
   const { type, danger } = mapVariant(variant)
   return (
     <AntButton
@@ -52,7 +77,12 @@ export function Input({ label, error, className, ...rest }: InputProps) {
   return (
     <label className="dt-field">
       {label && <span className="dt-field-label">{label}</span>}
-      <AntInput size="middle" className={className} {...(rest as object)} status={error ? 'error' : undefined} />
+      <AntInput
+        size="middle"
+        className={className}
+        {...(rest as object)}
+        status={error ? 'error' : undefined}
+      />
       {error && <span className="dt-field-error">{error}</span>}
     </label>
   )
@@ -85,7 +115,12 @@ export function Select({ label, options, error, className, value, onChange, ...r
   )
 }
 
-export function Card({ title, actions, children, className }: {
+export function Card({
+  title,
+  actions,
+  children,
+  className,
+}: {
   title?: ReactNode
   actions?: ReactNode
   children: ReactNode

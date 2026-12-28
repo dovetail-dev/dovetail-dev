@@ -1,10 +1,40 @@
 /* antd 承担组件样式；此处仅保留 Dovetail 表单域包装与少量通用类 */
-.dt-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-.dt-field-label { font-size: 13px; font-weight: 600; color: var(--dovetail-text); }
-.dt-field-error { font-size: 12px; color: var(--dovetail-danger, #dc2626); }
-.dt-filterbar { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-.dt-batchbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 8px 12px; background: var(--dovetail-primary-surface, #eff6ff); border-radius: 6px; font-size: 13px; }
-.dt-batchbar-count { color: var(--dovetail-primary, #2563eb); font-weight: 600; }
+.dt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.dt-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dovetail-text);
+}
+.dt-field-error {
+  font-size: 12px;
+  color: var(--dovetail-danger, #dc2626);
+}
+.dt-filterbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.dt-batchbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--dovetail-primary-surface, #eff6ff);
+  border-radius: 6px;
+  font-size: 13px;
+}
+.dt-batchbar-count {
+  color: var(--dovetail-primary, #2563eb);
+  font-weight: 600;
+}
 
 /* ---------------- 一屏式页面容器（对齐旧版 PagePanel） ---------------- */
 /* 页面主体：白色圆角面板，flex 纵向布局铺满内容区剩余高度 */
@@ -19,41 +49,300 @@
   padding: 14px 16px;
   overflow: hidden;
 }
-.dt-page-head { flex-shrink: 0; display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
-.dt-page-foot { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; padding-top: 12px; }
+.dt-page-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.dt-page-foot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 12px;
+}
 
 /* ---------------- DataTable 自动高度 ---------------- */
 /* 表格区域 flex 撑满剩余高度：工具栏/页脚固定，表体内部滚动、表头吸顶 */
-.dt-dtable { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.dt-dtable-toolbar { flex-shrink: 0; }
-.dt-dtable-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.dt-dtable-body > .ant-table-wrapper { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dt-dtable {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dt-dtable-toolbar {
+  flex-shrink: 0;
+}
+.dt-dtable-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dt-dtable-body > .ant-table-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
 /* antd 6 的 Table 包裹层是 .ant-spin（v5 为 .ant-spin-nested-loading），两个选择器都兜住 */
-.dt-dtable-body .ant-spin { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.dt-dtable-body .ant-spin-nested-loading { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.dt-dtable-body .ant-spin-container { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.dt-dtable-body .ant-table { flex: 1; min-height: 0; }
-.dt-dtable-body .ant-table-container { height: 100%; display: flex; flex-direction: column; }
-.dt-dtable-body .ant-table-content { flex: 1; min-height: 0; overflow: auto; }
+.dt-dtable-body .ant-spin {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dt-dtable-body .ant-spin-nested-loading {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dt-dtable-body .ant-spin-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dt-dtable-body .ant-table {
+  flex: 1;
+  min-height: 0;
+}
+.dt-dtable-body .ant-table-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.dt-dtable-body .ant-table-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
 /* 表体细滚动条：浅灰、圆角、留白贴边，横纵两向，悬停加深 */
 .dt-dtable-body .ant-table-content {
   scrollbar-width: thin;
   scrollbar-color: rgba(100, 110, 130, 0.28) transparent;
 }
-.dt-dtable-body .ant-table-content::-webkit-scrollbar { width: 8px; height: 8px; }
-.dt-dtable-body .ant-table-content::-webkit-scrollbar-track { background: transparent; }
+.dt-dtable-body .ant-table-content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.dt-dtable-body .ant-table-content::-webkit-scrollbar-track {
+  background: transparent;
+}
 .dt-dtable-body .ant-table-content::-webkit-scrollbar-thumb {
   background: rgba(100, 110, 130, 0.28);
   border-radius: 4px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
-.dt-dtable-body .ant-table-content::-webkit-scrollbar-corner { background: transparent; }
-.dt-dtable-body .ant-table-content:hover::-webkit-scrollbar-thumb { background-color: rgba(100, 110, 130, 0.45); }
-.dt-dtable-body .ant-table-content > table { min-width: 100%; margin: 0; }
+.dt-dtable-body .ant-table-content::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.dt-dtable-body .ant-table-content:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 110, 130, 0.45);
+}
+.dt-dtable-body .ant-table-content > table {
+  min-width: 100%;
+  margin: 0;
+}
 .dt-dtable-body .ant-table-content thead > tr > th {
   position: sticky;
   top: 0;
   z-index: 2;
   background: var(--dovetail-muted, #fafafa);
+}
+
+/* ---------------- 页面面板（对齐旧版 PagePanel / TreeTableLayout） ---------------- */
+.dt-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  background: var(--dovetail-surface, #fff);
+  border: 1px solid var(--dovetail-border, #e5e7eb);
+  border-radius: var(--dovetail-radius, 8px);
+  overflow: hidden;
+}
+.dt-panel-aside {
+  flex-shrink: 0;
+  min-height: 0;
+  display: flex;
+  padding: 16px;
+  overflow: hidden;
+  border-right: 1px solid var(--dovetail-border, #e5e7eb);
+}
+.dt-panel-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow: hidden;
+}
+.dt-panel-main.no-padding {
+  padding: 0;
+}
+.dt-panel-toolbar {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.dt-panel-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dt-panel-body {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.dt-panel-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+.dt-toolbar-spacer {
+  flex: 1;
+}
+.dt-total-hint {
+  font-family: var(--dovetail-font-mono, monospace);
+  font-size: 11px;
+  color: var(--dovetail-text-muted, #6b7280);
+}
+.dt-mono {
+  font-family: var(--dovetail-font-mono, monospace);
+  font-size: 12px;
+}
+
+/* ---------------- 树 / 选择框 ---------------- */
+.dt-tree-box {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid var(--dovetail-border, #e5e7eb);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+/* ---------------- 弹窗 / 表格内联细节 ---------------- */
+.dt-form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.dt-form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dovetail-text, #111827);
+}
+.dt-form-required {
+  color: var(--dovetail-danger, #dc2626);
+  margin-right: 3px;
+}
+.dt-form-control {
+  width: 100%;
+}
+.dt-form-control > * {
+  width: 100%;
+}
+.dt-form-hint {
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+}
+.dt-readonly-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--dovetail-border, #e5e7eb);
+  border-radius: 4px;
+  background: var(--dovetail-muted, #f7f8fa);
+}
+.dt-readonly-box code {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  word-break: break-all;
+  font-family: var(--dovetail-font-mono, monospace);
+}
+.dt-hint-box {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dovetail-text-muted, #6b7280);
+  background: #f3f6f9;
+  border-left: 3px solid var(--dovetail-primary, #3a55c6);
+}
+.dt-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.status-dot.active {
+  background: var(--dovetail-success, #16a34a);
+}
+.status-dot.disabled {
+  background: var(--dovetail-danger, #dc2626);
+}
+
+/* 表格内边距与旧版 el-table 观感对齐 */
+.dt-dtable .ant-table {
+  font-size: 13px;
+}
+.dt-dtable .ant-table-thead > tr > th {
+  font-weight: 600;
+  color: var(--dovetail-text, #111827);
+}
+.dt-dtable .ant-table-tbody > tr > td {
+  padding: 8px 12px;
+}
+
+/* 页面中的卡片/信息块 */
+.dt-section-title {
+  margin: 18px 0 10px;
+  padding-left: 8px;
+  border-left: 3px solid var(--dovetail-primary, #3a55c6);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dovetail-text, #111827);
+}
+.dt-diff-box {
+  margin: 0;
+  padding: 10px;
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--dovetail-border, #e5e7eb);
+  border-radius: 4px;
+  background: var(--dovetail-muted, #f7f8fa);
+  font-family: var(--dovetail-font-mono, monospace);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.dt-diff-title {
+  margin: 10px 0 5px;
+  color: var(--dovetail-text-muted, #6b7280);
+  font-size: 12px;
 }

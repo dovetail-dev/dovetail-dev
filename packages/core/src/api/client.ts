@@ -120,20 +120,55 @@ export class ApiClient {
     return this.request<T>('GET', path, { params })
   }
 
-  post<T>(path: string, json?: unknown): Promise<T> {
-    return this.request<T>('POST', path, { json })
+  post<T>(path: string, json?: unknown, params?: RequestOptions['params']): Promise<T> {
+    return this.request<T>('POST', path, { json, params })
   }
 
-  put<T>(path: string, json?: unknown): Promise<T> {
-    return this.request<T>('PUT', path, { json })
+  put<T>(path: string, json?: unknown, params?: RequestOptions['params']): Promise<T> {
+    return this.request<T>('PUT', path, { json, params })
   }
 
-  patch<T>(path: string, json?: unknown): Promise<T> {
-    return this.request<T>('PATCH', path, { json })
+  patch<T>(path: string, json?: unknown, params?: RequestOptions['params']): Promise<T> {
+    return this.request<T>('PATCH', path, { json, params })
   }
 
   delete<T>(path: string, params?: RequestOptions['params']): Promise<T> {
     return this.request<T>('DELETE', path, { params })
+  }
+
+  /** 下载二进制（带鉴权头），供文件/报告下载使用。 */
+  async getBlob(path: string, params?: RequestOptions['params']): Promise<Blob> {
+    return this.blobRequest('GET', path, undefined, params)
+  }
+
+  async postBlob(path: string, json?: unknown, params?: RequestOptions['params']): Promise<Blob> {
+    return this.blobRequest('POST', path, json, params)
+  }
+
+  private async blobRequest(
+    method: string,
+    path: string,
+    json?: unknown,
+    params?: RequestOptions['params'],
+  ): Promise<Blob> {
+    const search = params
+      ? `?${new URLSearchParams(
+          Object.entries(params)
+            .filter(([, v]) => v !== undefined)
+            .map(([k, v]) => [k, String(v)]),
+        ).toString()}`
+      : ''
+    const token = tokenStore.getAccess()
+    const res = await fetch(`${this.baseUrl}/${this.clean(path)}${search}`, {
+      method,
+      headers: {
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(json !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: json !== undefined ? JSON.stringify(json) : undefined,
+    })
+    if (!res.ok) throw new ApiError(`请求失败（${res.status}）`, res.status)
+    return res.blob()
   }
 
   /** OAuth 风格裸响应请求（无信封、跳过 401 处理），供认证策略使用。 */
@@ -144,7 +179,10 @@ export class ApiClient {
       body: new URLSearchParams(form),
     })
     if (!res.ok) {
-      const data = (await res.json().catch(() => null)) as { error_description?: string; error?: string } | null
+      const data = (await res.json().catch(() => null)) as {
+        error_description?: string
+        error?: string
+      } | null
       const code = data?.error
       const message =
         (typeof data?.error_description === 'string' && data.error_description.trim()) ||
@@ -161,7 +199,11 @@ export class ApiClient {
 
   private async request<T>(method: string, path: string, opts: RequestOptions = {}): Promise<T> {
     const params: Record<string, string> | undefined = opts.params
-      ? Object.fromEntries(Object.entries(opts.params).filter(([, v]) => v !== undefined).map(([k, v]) => [k, String(v)]))
+      ? Object.fromEntries(
+          Object.entries(opts.params)
+            .filter(([, v]) => v !== undefined)
+            .map(([k, v]) => [k, String(v)]),
+        )
       : undefined
     let res: Response
     try {
@@ -173,18 +215,21 @@ export class ApiClient {
       })
     } catch (err) {
       if (err instanceof HTTPError) {
-        const body = (await err.response.json().catch(() => null)) as
-          | { error?: string; error_description?: string; message?: string; detail?: string }
-          | null
+        const body = (await err.response.json().catch(() => null)) as {
+          error?: string
+          error_description?: string
+          message?: string
+          detail?: string
+        } | null
         const description =
           [body?.error_description, body?.message, body?.detail].find(
             (v) => typeof v === 'string' && v.trim(),
           ) || undefined
         const code = typeof body?.error === 'string' ? body.error : undefined
         const message =
-          (description && description.trim())
-          || (code && OAUTH_ERROR_TEXT[code])
-          || `请求失败（${err.response.status}）`
+          (description && description.trim()) ||
+          (code && OAUTH_ERROR_TEXT[code]) ||
+          `请求失败（${err.response.status}）`
         throw new ApiError(message, err.response.status, code)
       }
       throw err

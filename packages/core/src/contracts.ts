@@ -9,7 +9,27 @@ export type TesseraTarget = 'portal' | 'ops'
  * 页面视图映射：key 为后端权限码。
  * 路由 path 由后端菜单管理下发，包内不写死 URL。
  */
-export type TesseraViewMap = Record<string, ComponentType>
+export interface TesseraViewMap {
+  [permission: string]: ComponentType
+}
+
+/**
+ * 非菜单子页挂载声明（对齐旧版 viewEntries.mount）：
+ * 路由路径随宿主菜单配置变化，包内不写死绝对 URL。
+ */
+export interface TesseraRouteMount {
+  /** 稳定逻辑名，如 task:detail */
+  key: string
+  /** 宿主菜单权限点 */
+  under: string
+  /** 相对宿主菜单的子路径，如 detail/:taskId */
+  path: string
+  component: ComponentType
+  /** 页签标题，默认取 key */
+  title?: string
+  /** 宿主菜单缺失时的兜底路径（相对根，不带前导斜杠） */
+  fallbackPath?: string
+}
 
 /** 默认菜单模板：仅用于后端无菜单配置时的兜底，不含 path。 */
 export interface TesseraMenuTemplate {
@@ -27,6 +47,13 @@ export type TesseraConfirmOptions = {
   danger?: boolean
 }
 
+/** 页面元信息：供菜单管理页的「页面权限点」下拉与表格展示（对齐旧版 entry.ts viewGroups）。 */
+export interface TesseraPageMeta {
+  permission: string
+  label: string
+  group: string
+}
+
 /**
  * 运行时上下文：包组件通过 useTessera() 获取。
  * notify/confirm 由宿主注入实现，包内禁止直接依赖具体 UI 库。
@@ -38,6 +65,8 @@ export interface TesseraContext {
   notify: (message: string, type?: NotifyType) => void
   confirm: (options: TesseraConfirmOptions) => Promise<boolean>
   config: Record<string, unknown>
+  /** 当前端全部已装配包声明的页面元信息（含非菜单子页） */
+  pages: TesseraPageMeta[]
 }
 
 /**
@@ -57,6 +86,10 @@ export interface TesseraPackage {
   version?: string
   targets: TesseraTarget[]
   views?: TesseraViewMap
+  /** 非菜单子页（详情页等），挂载到宿主菜单路由之下 */
+  mounts?: TesseraRouteMount[]
+  /** 页面元信息：页面权限点 → 中文名与分组 */
+  pages?: TesseraPageMeta[]
   menus?: TesseraMenuTemplate[]
   /** 本包声明的按钮/页面权限点，构建期输出供后端对齐 */
   permissions?: string[]

@@ -18,17 +18,23 @@ export interface UserInfo {
   tenantName?: string | null
   /** 后端 snake_case 兼容字段 */
   tenant_name?: string | null
+  tenant_id?: string | null
   username: string
   name?: string
+  real_name?: string
   roles?: string[]
   permissions: string[]
   dataScope?: string
+  data_scope?: string
+  is_super?: boolean
+  isSuper?: boolean
 }
 
 export interface LoginCredentials {
   username: string
   password: string
   tenantCode?: string
+  mfaCode?: string
 }
 
 export interface TenantOption {
@@ -79,6 +85,7 @@ export class PortalOAuthStrategy implements AuthStrategy {
       password: creds.password,
     }
     if (creds.tenantCode) form.tenant_code = creds.tenantCode
+    if (creds.mfaCode) form.mfa_code = creds.mfaCode
     const tokens = await api.form<TokenPair>('api/v1/oauth/token', form)
     tokenStore.set(tokens.access_token, tokens.refresh_token)
   }
@@ -100,7 +107,13 @@ export class PortalOAuthStrategy implements AuthStrategy {
       api.get<UserInfo>('api/v1/oauth/userinfo'),
       api.get<unknown>('api/v1/auth/menus'),
     ])
-    return { userInfo, menus: normalizeMenus(menus) }
+    const normalized: UserInfo = {
+      ...userInfo,
+      name: userInfo.name || userInfo.real_name || userInfo.username,
+      tenantName: userInfo.tenantName ?? userInfo.tenant_name ?? null,
+      dataScope: userInfo.dataScope ?? userInfo.data_scope,
+    }
+    return { userInfo: normalized, menus: normalizeMenus(menus) }
   }
 
   async logout(api: ApiClient): Promise<void> {
@@ -151,10 +164,15 @@ export class OpsAuthStrategy implements AuthStrategy {
   }
 
   async loadProfile(api: ApiClient) {
-    const [userInfo, menus] = await Promise.all([
-      api.get<UserInfo>('api/v1/auth/me'),
+    const [rawUser, menus] = await Promise.all([
+      api.get<UserInfo & { is_super?: boolean; real_name?: string }>('api/v1/auth/me'),
       api.get<unknown>('api/v1/auth/menus'),
     ])
+    const userInfo: UserInfo = {
+      ...rawUser,
+      name: rawUser.name || rawUser.real_name || rawUser.username,
+      isSuper: rawUser.isSuper ?? rawUser.is_super ?? false,
+    }
     return { userInfo, menus: normalizeMenus(menus) }
   }
 
