@@ -10,9 +10,12 @@ import process from 'node:process'
 
 /** 已发布版本（GitHub Packages），升级时同步 .changeset */
 const VERSIONS = {
-  core: '^0.2.1',
-  ui: '^1.1.0',
-  dashboard: '^1.1.0',
+  core: '^0.2.2',
+  ui: '^1.0.0',
+  dashboard: {
+    portal: '^1.0.0',
+    ops: '^1.1.0',
+  },
 }
 
 const TARGETS = {
@@ -153,7 +156,7 @@ createRoot(document.getElementById('root')!).render(
       typecheck: 'tsc --noEmit',
     },
     dependencies: {
-      [t.dashboard]: VERSIONS.dashboard,
+      [t.dashboard]: VERSIONS.dashboard[target],
       react: '^19.3.1',
       'react-dom': '^19.3.1',
     },
