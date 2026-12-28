@@ -1,6 +1,6 @@
 {
   "name": "@dovetail-dev/portal-dashboard",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Portal dashboard package: workspace overview with auth and menu stats",
   "license": "MIT",
   "type": "module",
@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@dovetail-dev/core": "^0.1.0",
-    "@dovetail-dev/ui": "^0.1.0",
+    "@dovetail-dev/core": "^0.2.0",
+    "@dovetail-dev/ui": "^1.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
