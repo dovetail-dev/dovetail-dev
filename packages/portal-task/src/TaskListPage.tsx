@@ -44,13 +44,6 @@ import type {
 
 interface TaskTreeNode extends TaskItem {
   children?: TaskTreeNode[]
-  lines?: string
-  branch?: string
-}
-
-interface TaskFlatRow extends TaskTreeNode {
-  hasChildren: boolean
-  expanded: boolean
 }
 
 const INITIAL_QUERY: TaskQuery = {
@@ -252,51 +245,53 @@ export function TaskListPage() {
         roots.push(node)
       }
     })
-    const decorate = (nodes: TaskTreeNode[], prefix: string) => {
-      nodes.forEach((node, i) => {
-        const isLast = i === nodes.length - 1
-        node.lines = prefix
-        node.branch = isLast ? '└──' : '├──'
-        if (node.children?.length) decorate(node.children, prefix + (isLast ? '    ' : '│   '))
-      })
-    }
-    decorate(roots, '')
     return roots
   }, [rows])
 
-  /** 已完成父任务默认收起，其余父任务默认展开；用户手动操作优先。 */
-  const isCollapsed = (node: TaskTreeNode) => {
-    if (manualExpandedIds.has(node.id)) return false
-    if (manualCollapsedIds.has(node.id)) return true
-    return node.status === 'completed'
-  }
-
-  const flatRows = useMemo<TaskFlatRow[]>(() => {
-    const out: TaskFlatRow[] = []
+  const parentIds = useMemo(() => {
+    const ids: string[] = []
     const walk = (nodes: TaskTreeNode[]) => {
       nodes.forEach((node) => {
-        const hasChildren = Boolean(node.children?.length)
-        const expanded = hasChildren && !isCollapsed(node)
-        out.push({ ...node, hasChildren, expanded })
-        if (expanded) walk(node.children!)
+        if (node.children?.length) {
+          ids.push(node.id)
+          walk(node.children)
+        }
       })
     }
     walk(treeRows)
-    return out
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [treeRows, manualCollapsedIds, manualExpandedIds])
+    return ids
+  }, [treeRows])
 
-  const toggleExpand = (row: TaskFlatRow) => {
-    if (!row.hasChildren) return
+  /** 已完成父任务默认收起，其余父任务默认展开；用户手动操作优先。 */
+  const expandedRowKeys = useMemo(() => {
+    const map = new Map<string, TaskTreeNode>()
+    const walk = (nodes: TaskTreeNode[]) => {
+      nodes.forEach((node) => {
+        map.set(node.id, node)
+        if (node.children?.length) walk(node.children)
+      })
+    }
+    walk(treeRows)
+    return parentIds.filter((id) => {
+      if (manualExpandedIds.has(id)) return true
+      if (manualCollapsedIds.has(id)) return false
+      return map.get(id)?.status !== 'completed'
+    })
+  }, [treeRows, parentIds, manualCollapsedIds, manualExpandedIds])
+
+  const handleExpandedRowsChange = (keys: string[]) => {
+    const nextExpanded = new Set(keys)
     const collapsed = new Set(manualCollapsedIds)
     const expanded = new Set(manualExpandedIds)
-    if (row.expanded) {
-      collapsed.add(row.id)
-      expanded.delete(row.id)
-    } else {
-      collapsed.delete(row.id)
-      expanded.add(row.id)
-    }
+    parentIds.forEach((id) => {
+      if (nextExpanded.has(id)) {
+        expanded.add(id)
+        collapsed.delete(id)
+      } else {
+        collapsed.add(id)
+        expanded.delete(id)
+      }
+    })
     setManualCollapsedIds(collapsed)
     setManualExpandedIds(expanded)
   }
@@ -417,48 +412,19 @@ export function TaskListPage() {
 
   /* ------------------------------ 表格列 ------------------------------ */
 
-  const columns: Array<Column<TaskFlatRow>> = [
+  const columns: Array<Column<TaskTreeNode>> = [
     {
       key: 'title',
       title: '任务',
       width: 320,
       render: (row) => (
-        <div
-          className={`dt-task-tree-cell${row.hasChildren ? ' is-expandable' : ''}`}
-          onClick={(e) => {
-            if (!row.hasChildren) return
-            if ((e.target as HTMLElement).closest('button')) return
-            toggleExpand(row)
-          }}
-        >
+        <div className="dt-task-tree-cell">
           <span className="dt-task-tree-node">
-            <span className="dt-task-tree-lines">
-              {row.lines}
-              <span className="dt-task-tree-branch">{row.branch}</span>
-            </span>
-            {row.hasChildren ? (
-              <button
-                type="button"
-                className="dt-task-tree-toggle"
-                title={row.expanded ? '收起子任务' : '展开子任务'}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  toggleExpand(row)
-                }}
-              >
-                {row.expanded ? '−' : '+'}
-              </button>
-            ) : (
-              <span className="dt-task-tree-toggle-space" />
-            )}
             <Button
               variant="link"
               size="sm"
               className={`dt-task-tree-title${row.deleted_at ? ' dt-task-is-deleted' : ''}`}
-              onClick={(e) => {
-                e.stopPropagation()
-                openDetail(row)
-              }}
+              onClick={() => openDetail(row)}
             >
               {row.title}
             </Button>
@@ -719,10 +685,14 @@ export function TaskListPage() {
           </div>
         }
       >
-        <DataTable<TaskFlatRow>
+        <DataTable<TaskTreeNode>
           columns={columns}
-          data={flatRows}
+          data={treeRows}
           rowKey={(row) => row.id}
+          tree
+          checkStrictly
+          expandedRowKeys={expandedRowKeys}
+          onExpandedRowsChange={handleExpandedRowsChange}
           loading={loading}
           selectedKeys={canArchive ? selectedKeys : undefined}
           onSelectedKeysChange={canArchive ? setSelectedKeys : undefined}

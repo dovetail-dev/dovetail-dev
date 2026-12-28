@@ -576,56 +576,13 @@
   max-width: 100%;
   min-width: 0;
   white-space: nowrap;
-}
-.dt-task-tree-cell.is-expandable {
-  cursor: pointer;
+  vertical-align: middle;
 }
 .dt-task-tree-node {
   display: inline-flex;
   align-items: center;
   flex: 0 1 auto;
   min-width: 0;
-}
-.dt-task-tree-lines {
-  flex: 0 0 auto;
-  font-family: var(--dovetail-font-mono, monospace);
-  font-size: 13px;
-  color: var(--dovetail-text-muted, #9aa3b2);
-  white-space: pre;
-  letter-spacing: 0;
-}
-.dt-task-tree-branch {
-  color: var(--dovetail-text-muted, #6b7280);
-}
-.dt-task-tree-toggle,
-.dt-task-tree-toggle-space {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  margin-right: 8px;
-  flex: 0 0 20px;
-}
-.dt-task-tree-toggle {
-  border: 1px solid var(--dovetail-primary, #3a55c6);
-  border-radius: 6px;
-  background: var(--dovetail-primary-surface, #edf1ff);
-  color: var(--dovetail-primary, #3a55c6);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-.dt-task-tree-toggle:hover {
-  background: var(--dovetail-primary, #3a55c6);
-  color: #fff;
-  transform: scale(1.08);
 }
 .dt-task-tree-title {
   display: inline-block !important;
