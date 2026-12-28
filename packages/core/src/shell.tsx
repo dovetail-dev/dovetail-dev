@@ -752,6 +752,7 @@ function TabBar({
           </span>
         }
         items={moreItems}
+        offset={[-7, 0]}
       />
 
       {menu && (

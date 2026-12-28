@@ -9,12 +9,20 @@ export interface MenuItem {
   disabled?: boolean
 }
 
+export interface DropdownProps {
+  trigger: ReactNode
+  items: MenuItem[]
+  /** 浮层相对触发点的偏移 [x, y]，用于避免贴边时溢出视口 */
+  offset?: [number, number]
+}
+
 /** 下拉菜单：antd Dropdown 封装。 */
-export function Dropdown({ trigger, items }: { trigger: ReactNode; items: MenuItem[] }) {
+export function Dropdown({ trigger, items, offset }: DropdownProps) {
   return (
     <AntDropdown
       trigger={['click']}
       placement="bottomRight"
+      align={offset ? { offset } : undefined}
       menu={{
         items: items.map((item) => ({
           key: item.key,
