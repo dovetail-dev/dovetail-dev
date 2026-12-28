@@ -215,6 +215,9 @@ importers:
       '@dovetail-dev/ops-logs':
         specifier: workspace:*
         version: link:../../packages/ops-logs
+      '@dovetail-dev/ops-system':
+        specifier: workspace:*
+        version: link:../../packages/ops-system
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -249,9 +252,18 @@ importers:
       '@dovetail-dev/portal-dashboard':
         specifier: workspace:*
         version: link:../../packages/portal-dashboard
+      '@dovetail-dev/portal-file':
+        specifier: workspace:*
+        version: link:../../packages/portal-file
       '@dovetail-dev/portal-logs':
         specifier: workspace:*
         version: link:../../packages/portal-logs
+      '@dovetail-dev/portal-system':
+        specifier: workspace:*
+        version: link:../../packages/portal-system
+      '@dovetail-dev/portal-task':
+        specifier: workspace:*
+        version: link:../../packages/portal-task
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -389,7 +401,55 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  packages/ops-system:
+    devDependencies:
+      '@dovetail-dev/core':
+        specifier: workspace:*
+        version: link:../core
+      '@dovetail-dev/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.4)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   packages/portal-dashboard:
+    devDependencies:
+      '@dovetail-dev/core':
+        specifier: workspace:*
+        version: link:../core
+      '@dovetail-dev/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.4)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+  packages/portal-file:
     devDependencies:
       '@dovetail-dev/core':
         specifier: workspace:*
@@ -440,6 +500,54 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  packages/portal-system:
+    devDependencies:
+      '@dovetail-dev/core':
+        specifier: workspace:*
+        version: link:../core
+      '@dovetail-dev/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.4)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+  packages/portal-task:
+    devDependencies:
+      '@dovetail-dev/core':
+        specifier: workspace:*
+        version: link:../core
+      '@dovetail-dev/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.4)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   packages/ui:
     dependencies:
       '@hookform/resolvers':
@@ -448,6 +556,9 @@ importers:
       antd:
         specifier: ^6.7.5
         version: 6.7.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      dayjs:
+        specifier: ^1.11.23
+        version: 1.11.23
       react-hook-form:
         specifier: ^7.64.0
         version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
