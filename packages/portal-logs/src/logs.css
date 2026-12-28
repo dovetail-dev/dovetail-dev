@@ -1,0 +1,44 @@
+/* 样式规范：dt-plog- 前缀，视觉值一律引用 --dovetail-* tokens */
+.dt-plog {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dt-plog-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.dt-plog-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--dovetail-text);
+}
+
+.dt-plog-total {
+  font-size: 13px;
+  color: var(--dovetail-text-muted);
+}
+
+.dt-plog-pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--dovetail-text-muted);
+}
+
+.dt-plog-ok {
+  color: var(--dovetail-success, #16a34a);
+}
+
+.dt-plog-err {
+  color: var(--dovetail-danger, #dc2626);
+}
+
+.dt-plog-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}

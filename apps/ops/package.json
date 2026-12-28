@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@dovetail-dev/ops-dashboard": "workspace:*",
-    "@dovetail-dev/shared-logs": "workspace:*",
+    "@dovetail-dev/ops-logs": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

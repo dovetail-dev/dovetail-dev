@@ -5,13 +5,13 @@ import { useState } from 'react'
 import { PAGE_SIZE, type LogViewConfig } from './configs'
 import './logs.css'
 
-/** 通用日志分页视图：配置驱动，两端复用同一实现。 */
+/** 通用日志分页视图：配置驱动，ops-logs 内部实现。 */
 export function LogsView({ config }: { config: LogViewConfig }) {
   const { api } = useTessera()
   const [page, setPage] = useState(1)
 
   const query = useQuery({
-    queryKey: ['shared-logs', config.id, page],
+    queryKey: ['ops-logs', config.id, page],
     queryFn: () => config.fetchPage(api, page, PAGE_SIZE),
     placeholderData: (prev) => prev,
   })
@@ -21,10 +21,10 @@ export function LogsView({ config }: { config: LogViewConfig }) {
   const maxPage = Math.max(1, Math.ceil(total / PAGE_SIZE))
 
   return (
-    <div className="dt-slog">
-      <div className="dt-slog-head">
+    <div className="dt-olog">
+      <div className="dt-olog-head">
         <h3>{config.title}</h3>
-        <span className="dt-slog-total">共 {total} 条</span>
+        <span className="dt-olog-total">共 {total} 条</span>
       </div>
       <DataTable
         columns={config.columns}
@@ -33,7 +33,7 @@ export function LogsView({ config }: { config: LogViewConfig }) {
         loading={query.isLoading}
         emptyText="暂无日志记录"
       />
-      <div className="dt-slog-pager">
+      <div className="dt-olog-pager">
         <Button size="sm" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>
           上一页
         </Button>

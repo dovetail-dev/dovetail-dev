@@ -1,28 +1,28 @@
-/* 样式规范：dt-slog- 前缀，视觉值一律引用 --dovetail-* tokens */
-.dt-slog {
+/* 样式规范：dt-olog- 前缀，视觉值一律引用 --dovetail-* tokens */
+.dt-olog {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.dt-slog-head {
+.dt-olog-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
 }
 
-.dt-slog-head h3 {
+.dt-olog-head h3 {
   margin: 0;
   font-size: 16px;
   color: var(--dovetail-text);
 }
 
-.dt-slog-total {
+.dt-olog-total {
   font-size: 13px;
   color: var(--dovetail-text-muted);
 }
 
-.dt-slog-pager {
+.dt-olog-pager {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -30,15 +30,15 @@
   color: var(--dovetail-text-muted);
 }
 
-.dt-log-ok {
+.dt-olog-ok {
   color: var(--dovetail-success, #16a34a);
 }
 
-.dt-log-err {
+.dt-olog-err {
   color: var(--dovetail-danger, #dc2626);
 }
 
-.dt-log-mono {
+.dt-olog-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
 }

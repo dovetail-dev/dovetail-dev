@@ -1,7 +1,7 @@
 {
-  "name": "@dovetail-dev/shared-logs",
-  "version": "1.1.0",
-  "description": "Shared log domain package: operation/access/error log views wired for both portal and ops targets",
+  "name": "@dovetail-dev/portal-logs",
+  "version": "1.0.0",
+  "description": "Portal log domain package: operation and access log views for tenant portals",
   "license": "MIT",
   "type": "module",
   "exports": {
@@ -31,15 +31,11 @@
   "tessera": {
     "package": true,
     "targets": [
-      "portal",
-      "ops"
+      "portal"
     ],
     "permissions": [
       "system:operation:list",
-      "system:access:list",
-      "ops:log:list",
-      "ops:access-log:list",
-      "ops:error-log:list"
+      "system:access:list"
     ]
   },
   "publishConfig": {
@@ -48,6 +44,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dovetail-dev/dovetail-dev.git",
-    "directory": "packages/shared-logs"
+    "directory": "packages/portal-logs"
   }
 }
