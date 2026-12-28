@@ -10,4 +10,5 @@ export default {
   views: {
     'ops:dashboard:view': OpsDashboardPage,
   },
+  pages: [{ permission: 'ops:dashboard:view', label: '概览', group: '工作台' }],
 } satisfies TesseraPackage

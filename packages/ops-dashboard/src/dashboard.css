@@ -1,37 +1,139 @@
-/* 样式规范：dt-odash- 前缀，视觉值一律引用 --dovetail-* tokens */
-.dt-odash {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  max-width: 960px;
+/* 运营台概览（对齐旧版 ops-web dashboard 视觉与结构） */
+.dt-odash-welcome {
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+  font-family: var(--dovetail-font-mono, monospace);
 }
-
-.dt-odash-hero h2 {
-  margin: 0 0 6px;
-  font-size: 20px;
-  color: var(--dovetail-text);
+.dt-odash-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 2px;
 }
-
-.dt-odash-hero p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--dovetail-text-muted);
-}
-
-.dt-odash-cards {
+.dt-identity-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--dovetail-muted, #f3f5f8);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.dt-identity-strip > div {
+  padding: 10px 12px;
+  border-right: 1px solid var(--dovetail-border, #e5e7eb);
+}
+.dt-identity-strip > div:last-child {
+  border-right: none;
+}
+.dt-identity-strip .k {
+  display: block;
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+  margin-bottom: 4px;
+}
+.dt-identity-strip .v {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--dovetail-text, #111827);
+}
+.dt-identity-strip .mono {
+  font-family: var(--dovetail-font-mono, monospace);
 }
 
-.dt-odash-card-value {
-  font-size: 26px;
-  font-weight: 600;
-  color: var(--dovetail-text);
+.dt-metric-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.dt-stat-card {
+  padding: 12px 14px;
+  background: var(--dovetail-muted, #f3f5f8);
+  border-radius: 8px;
+}
+.dt-stat-label {
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+}
+.dt-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 2px 0;
+  color: var(--dovetail-text, #111827);
+  font-family: var(--dovetail-font-mono, monospace);
+}
+.dt-metric-note {
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
 }
 
-.dt-odash-card-label {
-  margin-top: 4px;
+.dt-dash-section-title {
   font-size: 13px;
-  color: var(--dovetail-text-muted);
+  font-weight: 700;
+  color: var(--dovetail-text, #111827);
+  margin: 0 0 12px;
+}
+.dt-shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.dt-shortcut {
+  position: relative;
+  text-align: left;
+  padding: 12px 16px;
+  cursor: pointer;
+  background: var(--dovetail-muted, #f3f5f8);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.dt-shortcut:hover {
+  background: var(--dovetail-primary-surface, #edf3fd);
+  transform: translateY(-2px);
+}
+.dt-shortcut:first-child {
+  background: var(--dovetail-primary, #1f5fbf);
+  color: #fff;
+}
+.dt-shortcut:first-child .dt-shortcut-desc,
+.dt-shortcut:first-child .dt-shortcut-arrow {
+  color: rgba(255, 255, 255, 0.8);
+}
+.dt-shortcut-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+.dt-shortcut-desc {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+}
+.dt-shortcut-arrow {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+  font-family: var(--dovetail-font-mono, monospace);
+}
+@media (max-width: 1300px) {
+  .dt-shortcut-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 1100px) {
+  .dt-metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dt-shortcut-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dt-identity-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
