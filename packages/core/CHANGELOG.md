@@ -1,5 +1,16 @@
 # @dovetail-dev/core
 
+## 0.5.1
+
+### Patch Changes
+
+- [`104677d`](https://github.com/dovetail-dev/dovetail-dev/commit/104677d5e61a456a6d800cae8f060c24af8da11b) - **ui**: 表体滚动条美化——8px 细条、圆角、贴边留白、悬停加深。
+
+  **core**: 侧栏菜单与内容区滚动条美化——侧栏用半透明白细条（对齐旧版），内容区浅灰细条，Firefox 同步 `scrollbar-width/color`。
+
+- Updated dependencies [[`104677d`](https://github.com/dovetail-dev/dovetail-dev/commit/104677d5e61a456a6d800cae8f060c24af8da11b)]:
+  - @dovetail-dev/ui@2.1.1
+
 ## 0.5.0
 
 ### Minor Changes
