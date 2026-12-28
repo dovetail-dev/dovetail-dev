@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentType, type MouseEvent as ReactMouseEvent, type ReactNode, type SVGProps } from 'react'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query'
-import { App as AntdApp, Avatar, Descriptions, Drawer, Form, Input, Layout, Menu, Result, Spin, Tabs, Tag, type MenuProps } from 'antd'
+import { App as AntdApp, Avatar, Descriptions, Drawer, Form, Input, Layout, Menu, Result, Spin, Tag, type MenuProps } from 'antd'
 import { DovetailProvider, Dropdown, Button, type MenuItem } from '@dovetail-dev/ui'
 import { ApiClient, tokenStore } from './api/client'
 import { useAuthStore } from './auth/store'
@@ -208,6 +208,242 @@ function ProfileDrawer({ open, api, onClose }: { open: boolean; api: ApiClient; 
   )
 }
 
+/* ---------------------------------- 页签条 ---------------------------------- */
+
+interface TabItem {
+  key: string
+  title: string
+  /** 固定页签不可关闭；工作台始终固定 */
+  closable: boolean
+  pinned: boolean
+}
+
+/* 内联 SVG 图标，避免为壳引入图标库 */
+function svgProps(width = 13): SVGProps<SVGSVGElement> {
+  return { width, height: width, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
+}
+
+function IconChevron({ dir }: { dir: 'left' | 'right' }) {
+  return (
+    <svg {...svgProps(12)}>
+      <path d={dir === 'left' ? 'M9.5 3.5 5 8l4.5 4.5' : 'M6.5 3.5 11 8l-4.5 4.5'} />
+    </svg>
+  )
+}
+
+function IconRefresh() {
+  return (
+    <svg {...svgProps(13)}>
+      <path d="M13.5 8a5.5 5.5 0 1 1-1.61-3.89" />
+      <path d="M13.5 2.5v3.2h-3.2" />
+    </svg>
+  )
+}
+
+function IconClose() {
+  return (
+    <svg {...svgProps(11)}>
+      <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
+    </svg>
+  )
+}
+
+function IconLock({ open = false }: { open?: boolean }) {
+  return (
+    <svg {...svgProps(12)} strokeWidth={1.4}>
+      <rect x="4.5" y="7.5" width="7" height="5.5" rx="1" />
+      {open ? <path d="M6 7.5V5.5a2 2 0 0 1 3.9-.6" /> : <path d="M6 7.5V5.5a2 2 0 0 1 4 0v2" />}
+    </svg>
+  )
+}
+
+function IconMore() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <circle cx="3.5" cy="8" r="1.3" />
+      <circle cx="8" cy="8" r="1.3" />
+      <circle cx="12.5" cy="8" r="1.3" />
+    </svg>
+  )
+}
+
+/**
+ * 多页签条（对齐旧版 TabBar）：左右滚动按钮、可固定页签、右键菜单、
+ * 右侧「更多」操作。工作台页签始终固定且不可关闭。
+ */
+function TabBar({ tabs, activeKey, workspaceKey, onActivate, onReload, onClose, onTogglePin, onCloseLeft, onCloseRight, onCloseOthers, onCloseAll }: {
+  tabs: TabItem[]
+  activeKey: string
+  workspaceKey?: string
+  onActivate: (key: string) => void
+  onReload: (key: string) => void
+  onClose: (key: string) => void
+  onTogglePin: (key: string) => void
+  onCloseLeft: (key: string) => void
+  onCloseRight: (key: string) => void
+  onCloseOthers: (key: string) => void
+  onCloseAll: () => void
+}) {
+  const listRef = useRef<HTMLDivElement | null>(null)
+  const [canLeft, setCanLeft] = useState(false)
+  const [canRight, setCanRight] = useState(false)
+  const [menu, setMenu] = useState<{ key: string; x: number; y: number } | null>(null)
+
+  const updateScroll = useCallback(() => {
+    const el = listRef.current
+    if (!el) return
+    setCanLeft(el.scrollLeft > 1)
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1)
+  }, [])
+
+  useEffect(() => { updateScroll() }, [tabs, activeKey, updateScroll])
+
+  useEffect(() => {
+    const el = listRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(updateScroll)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [updateScroll])
+
+  // 右键菜单：点击任意其他位置即关闭
+  useEffect(() => {
+    if (!menu) return
+    const hide = () => setMenu(null)
+    document.addEventListener('click', hide)
+    return () => document.removeEventListener('click', hide)
+  }, [menu])
+
+  function scrollTabs(dir: -1 | 1) {
+    const el = listRef.current
+    if (!el) return
+    el.scrollBy({ left: dir * Math.max(120, el.clientWidth * 0.6), behavior: 'smooth' })
+  }
+
+  function showMenu(event: ReactMouseEvent<HTMLDivElement>, key: string) {
+    onActivate(key)
+    setMenu({
+      key,
+      x: Math.max(4, Math.min(event.clientX, window.innerWidth - 180)),
+      y: Math.max(4, Math.min(event.clientY, window.innerHeight - 300)),
+    })
+  }
+
+  function run(action: string, key: string) {
+    setMenu(null)
+    if (action === 'reload') { onReload(key); return }
+    if (action === 'pin') { onTogglePin(key); return }
+    if (action === 'close') { onClose(key); return }
+    if (action === 'left') { onCloseLeft(key); return }
+    if (action === 'right') { onCloseRight(key); return }
+    if (action === 'others') { onCloseOthers(key); return }
+    if (action === 'all') onCloseAll()
+  }
+
+  const menuTab = menu ? tabs.find((t) => t.key === menu.key) : undefined
+  const menuKey = menu?.key ?? ''
+  const activePinned = tabs.find((t) => t.key === activeKey)?.pinned ?? false
+
+  const moreItems: MenuItem[] = [
+    { key: 'reload', label: '刷新当前标签页', onSelect: () => onReload(activeKey) },
+    { key: 'pin', label: activePinned ? '取消固定' : '固定标签页', disabled: activeKey === workspaceKey, onSelect: () => onTogglePin(activeKey) },
+    { key: 'left', label: '关闭左侧', onSelect: () => onCloseLeft(activeKey) },
+    { key: 'right', label: '关闭右侧', onSelect: () => onCloseRight(activeKey) },
+    { key: 'others', label: '关闭其他', onSelect: () => onCloseOthers(activeKey) },
+    { key: 'all', label: '关闭全部', onSelect: () => onCloseAll() },
+  ]
+
+  return (
+    <div className="dt-tabbar">
+      <button
+        type="button"
+        className={`dt-tab-scroll left ${canLeft ? '' : 'hidden'}`}
+        title="向左滚动标签"
+        disabled={!canLeft}
+        onClick={() => scrollTabs(-1)}
+      >
+        <IconChevron dir="left" />
+      </button>
+      <div ref={listRef} className="dt-tab-list" onScroll={updateScroll}>
+        {tabs.map((tab) => (
+          <div
+            key={tab.key}
+            className={`dt-tab-item ${tab.key === activeKey ? 'active' : ''}`}
+            title={tab.title}
+            onClick={() => onActivate(tab.key)}
+            onContextMenu={(e) => { e.preventDefault(); showMenu(e, tab.key) }}
+          >
+            <button
+              type="button"
+              className={`dt-tab-pin ${tab.pinned ? 'on' : ''}`}
+              title={tab.pinned ? '取消固定' : '固定标签页'}
+              disabled={tab.key === workspaceKey}
+              onClick={(e) => { e.stopPropagation(); onTogglePin(tab.key) }}
+            >
+              {tab.pinned ? <IconLock /> : <IconLock open />}
+            </button>
+            <span className="dt-tab-title">{tab.title}</span>
+            {tab.closable && (
+              <button
+                type="button"
+                className="dt-tab-close"
+                title="关闭标签页"
+                onClick={(e) => { e.stopPropagation(); onClose(tab.key) }}
+              >
+                <IconClose />
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+      <button
+        type="button"
+        className={`dt-tab-scroll right ${canRight ? '' : 'hidden'}`}
+        title="向右滚动标签"
+        disabled={!canRight}
+        onClick={() => scrollTabs(1)}
+      >
+        <IconChevron dir="right" />
+      </button>
+      <Dropdown trigger={<span className="dt-tab-more" title="标签页操作"><IconMore /></span>} items={moreItems} />
+
+      {menu && (
+        <div
+          className="dt-tab-context-menu"
+          style={{ left: menu.x, top: menu.y }}
+          onClick={(e) => e.stopPropagation()}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <button type="button" className="dt-menu-item" onClick={() => run('reload', menuKey)}>
+            <IconRefresh /><span>刷新当前标签页</span>
+          </button>
+          <button type="button" className="dt-menu-item" disabled={!menuTab?.closable} onClick={() => run('close', menuKey)}>
+            <IconClose /><span>关闭当前</span>
+          </button>
+          <div className="dt-menu-divider" />
+          <button type="button" className="dt-menu-item" onClick={() => run('left', menuKey)}>
+            <IconChevron dir="left" /><span>关闭左侧</span>
+          </button>
+          <button type="button" className="dt-menu-item" onClick={() => run('right', menuKey)}>
+            <IconChevron dir="right" /><span>关闭右侧</span>
+          </button>
+          <button type="button" className="dt-menu-item" onClick={() => run('others', menuKey)}>
+            <IconClose /><span>关闭其他</span>
+          </button>
+          <button type="button" className="dt-menu-item" onClick={() => run('all', menuKey)}>
+            <IconClose /><span>关闭全部</span>
+          </button>
+          <div className="dt-menu-divider" />
+          <button type="button" className="dt-menu-item" disabled={menuKey === workspaceKey} onClick={() => run('pin', menuKey)}>
+            {menuTab?.pinned ? <IconLock /> : <IconLock open />}
+            <span>{menuTab?.pinned ? '取消固定' : '固定标签页'}</span>
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function AppLayout({ options }: { options: TesseraOptions }) {
   const auth = useAuthStore()
   const tessera = useTessera()
@@ -216,8 +452,8 @@ function AppLayout({ options }: { options: TesseraOptions }) {
   const queryClient = useQueryClient()
   const { message } = AntdApp.useApp()
   const [collapsed, setCollapsed] = useState(false)
-  const [tabs, setTabs] = useState<Array<{ key: string; title: string }>>([])
-  const [refreshTick, setRefreshTick] = useState(0)
+  const [tabs, setTabs] = useState<TabItem[]>([])
+  const [reloadVersions, setReloadVersions] = useState<Record<string, number>>({})
   const [profileOpen, setProfileOpen] = useState(false)
   const [switching, setSwitching] = useState(false)
   const strategy = useMemo(() => createStrategy(options.target), [options.target])
@@ -225,24 +461,77 @@ function AppLayout({ options }: { options: TesseraOptions }) {
   const menuEntries = flattenMenus(auth.menus)
   const items = toMenuItems(auth.menus)
   const current = menuEntries.find((m) => m.path === location.pathname)?.title
+  const workspaceKey = menuEntries[0]?.path
   const userInfo = auth.userInfo
   const tenantLabel = userInfo?.tenantName || userInfo?.tenant_name || (options.target === 'ops' ? '平台运营' : '未选择租户')
   const roles = (userInfo as { roles?: string[] } | undefined)?.roles ?? []
 
-  // 多页签：路由变化时追加页签（保持打开顺序，去重）
+  // 多页签：路由变化时追加页签（保持打开顺序，去重）；工作台页签固定不可关闭
   useEffect(() => {
     if (!current) return
-    setTabs((prev) => (prev.some((t) => t.key === location.pathname) ? prev : [...prev, { key: location.pathname, title: current }]))
-  }, [location.pathname, current])
+    setTabs((prev) => {
+      if (prev.some((t) => t.key === location.pathname)) return prev
+      const pinned = location.pathname === workspaceKey
+      return [...prev, { key: location.pathname, title: current, closable: !pinned, pinned }]
+    })
+  }, [location.pathname, current, workspaceKey])
+
+  function activateTab(key: string) {
+    if (key !== location.pathname) navigate(key)
+  }
+
+  /** 刷新：按页签递增版本号触发重挂载，不影响其他页签 */
+  function reloadTab(key: string) {
+    setReloadVersions((v) => ({ ...v, [key]: (v[key] ?? 0) + 1 }))
+    if (key !== location.pathname) navigate(key)
+  }
 
   function closeTab(key: string) {
     const idx = tabs.findIndex((t) => t.key === key)
+    if (idx < 0 || !tabs[idx].closable) return
     const next = tabs.filter((t) => t.key !== key)
     setTabs(next)
     if (key === location.pathname) {
-      const fallback = next[idx - 1] || next[idx] || next[0]
-      navigate(fallback ? fallback.key : menuEntries[0]?.path || '/', { replace: true })
+      const fallback = next[Math.min(idx, next.length - 1)] ?? next[0]
+      navigate(fallback ? fallback.key : workspaceKey || '/', { replace: true })
     }
+  }
+
+  /** 关闭目标左侧的可关闭页签，固定页签保留 */
+  function closeLeft(key: string) {
+    const idx = tabs.findIndex((t) => t.key === key)
+    if (idx < 0) return
+    const next = tabs.filter((t, i) => i >= idx || !t.closable)
+    setTabs(next)
+    if (!next.some((t) => t.key === location.pathname)) navigate(key, { replace: true })
+  }
+
+  /** 关闭目标右侧的可关闭页签，固定页签保留 */
+  function closeRight(key: string) {
+    const idx = tabs.findIndex((t) => t.key === key)
+    if (idx < 0) return
+    const next = tabs.filter((t, i) => i <= idx || !t.closable)
+    setTabs(next)
+    if (!next.some((t) => t.key === location.pathname)) navigate(key, { replace: true })
+  }
+
+  function closeOthers(key: string) {
+    const next = tabs.filter((t) => t.key === key || !t.closable)
+    setTabs(next)
+    if (!next.some((t) => t.key === location.pathname)) navigate(key, { replace: true })
+  }
+
+  function closeAll() {
+    const next = tabs.filter((t) => !t.closable)
+    setTabs(next)
+    const fallback = next[0]?.key || workspaceKey || '/'
+    if (fallback !== location.pathname) navigate(fallback, { replace: true })
+  }
+
+  /** 固定/取消固定；工作台页签不可取消固定 */
+  function togglePin(key: string) {
+    if (key === workspaceKey) return
+    setTabs((prev) => prev.map((t) => (t.key === key ? { ...t, pinned: !t.pinned, closable: t.pinned } : t)))
   }
 
   async function handleSwitchTenant(tenantId: string) {
@@ -252,6 +541,7 @@ function AppLayout({ options }: { options: TesseraOptions }) {
       await auth.switchTenant(tessera.api, strategy, tenantId)
       queryClient.clear()
       setTabs([])
+      setReloadVersions({})
       const next = flattenMenus(useAuthStore.getState().menus)[0]?.path || '/'
       navigate(next === '/' ? menuEntries[0]?.path || '/' : next, { replace: true })
       message.success('租户已切换')
@@ -328,25 +618,22 @@ function AppLayout({ options }: { options: TesseraOptions }) {
           </div>
         </Header>
         {tabs.length > 0 && (
-          <div className="dt-tabbar">
-            <Tabs
-              type="editable-card"
-              hideAdd
-              size="small"
-              activeKey={location.pathname}
-              items={tabs.map((t) => ({ key: t.key, label: t.title }))}
-              onChange={(key) => navigate(key)}
-              onEdit={(target, action) => { if (action === 'remove' && typeof target === 'string') closeTab(target) }}
-              tabBarExtraContent={(
-                <Button variant="text" size="sm" className="dt-tab-refresh" aria-label="刷新当前页" onClick={() => setRefreshTick((t) => t + 1)}>
-                  ⟳
-                </Button>
-              )}
-            />
-          </div>
+          <TabBar
+            tabs={tabs}
+            activeKey={location.pathname}
+            workspaceKey={workspaceKey}
+            onActivate={activateTab}
+            onReload={reloadTab}
+            onClose={closeTab}
+            onTogglePin={togglePin}
+            onCloseLeft={closeLeft}
+            onCloseRight={closeRight}
+            onCloseOthers={closeOthers}
+            onCloseAll={closeAll}
+          />
         )}
         <Content className="dt-content-wrap">
-          <main className="dt-content" key={`${location.pathname}#${refreshTick}`}><Outlet /></main>
+          <main className="dt-content" key={`${location.pathname}#${reloadVersions[location.pathname] ?? 0}`}><Outlet /></main>
         </Content>
       </Layout>
       <ProfileDrawer open={profileOpen} api={tessera.api} onClose={() => setProfileOpen(false)} />

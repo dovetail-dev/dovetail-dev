@@ -1,8 +1,12 @@
 name: Release
 
+# 发布是显式动作：默认 push 不发版。两种触发方式：
+# 1. 提交信息包含 [release]（如 `git commit --allow-empty -m "chore: release [release]"` 后 push）
+# 2. Actions 页面手动 Run workflow
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}
@@ -10,6 +14,7 @@ concurrency:
 
 jobs:
   release:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[release]')
     runs-on: ubuntu-latest
     permissions:
       contents: write
