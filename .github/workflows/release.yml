@@ -34,6 +34,8 @@ jobs:
       # 有待发布 changeset 时：version 直推 main（单人仓库，不走版本 PR）
       - name: Changesets version
         id: version
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           CHANGESETS=$(ls .changeset/*.md 2>/dev/null | grep -v README | wc -l)
           if [ "$CHANGESETS" -eq 0 ]; then
