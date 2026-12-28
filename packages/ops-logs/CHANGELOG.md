@@ -1,5 +1,12 @@
 # @dovetail-dev/ops-logs
 
+## 3.0.0
+
+### Patch Changes
+
+- Updated dependencies [[`147c235`](https://github.com/dovetail-dev/dovetail-dev/commit/147c23563730beaa3ed0888aa3b38393ca1b618b)]:
+  - @dovetail-dev/core@0.4.0
+
 ## 2.0.0
 
 ### Patch Changes
