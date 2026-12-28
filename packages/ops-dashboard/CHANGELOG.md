@@ -1,13 +1,5 @@
 # @dovetail-dev/ops-dashboard
 
-## 4.0.0
-
-### Patch Changes
-
-- Updated dependencies []:
-  - @dovetail-dev/ui@2.1.0
-  - @dovetail-dev/core@0.5.0
-
 ## 3.0.0
 
 ### Patch Changes
