@@ -1,0 +1,10 @@
+node_modules
+dist
+.vitepress/dist
+.vitepress/cache
+.turbo
+*.tsbuildinfo
+coverage
+.DS_Store
+.env
+.env.local
