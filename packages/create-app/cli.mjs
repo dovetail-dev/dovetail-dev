@@ -182,8 +182,8 @@ pnpm dev   # http://localhost:${port}
 \`\`\`
 
 > 安装 \`@dovetail-dev/*\` 需要 GitHub Packages 权限：在 GitHub 创建带 \`read:packages\` 的
-> PAT，运行 \`pnpm config set //npm.pkg.github.com/:_authToken <PAT>\`，或导出
-> \`NODE_AUTH_TOKEN\` 环境变量（.npmrc 已按此引用）。
+> classic PAT，运行 \`pnpm config set //npm.pkg.github.com/:_authToken <PAT>\` 写入用户级配置。
+> （不要把 token 写进项目 .npmrc——pnpm 会拒绝展开项目级环境变量凭据。）
 
 ## 装配
 
@@ -247,7 +247,9 @@ async function main() {
   )
   writeFileSync(
     path.join(projectDir, '.npmrc'),
-    '@dovetail-dev:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}\n',
+    // 注意：不放 authToken——pnpm 拒绝在项目级 npmrc 中展开环境变量凭据，
+    // 认证统一放在用户级配置（pnpm config set 或 ~/.npmrc）
+    '@dovetail-dev:registry=https://npm.pkg.github.com\n',
   )
   writeFileSync(path.join(projectDir, 'README.md'), readme)
 

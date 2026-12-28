@@ -33,17 +33,13 @@ my-portal/
 
 ## 配置包仓库权限
 
-`.npmrc` 已指向 GitHub Packages，token 通过环境变量注入：
+脚手架生成的 `.npmrc` 已指向 GitHub Packages（仅 registry 映射）。token 必须放在**用户级**配置——pnpm 会拒绝在项目级 `.npmrc` 中展开环境变量凭据：
 
 ```bash
-export NODE_AUTH_TOKEN=<你的 read:packages PAT>
+pnpm config set //npm.pkg.github.com/:_authToken <你的 read:packages PAT>
 ```
 
-或一次性写入 pnpm 配置：
-
-```bash
-pnpm config set //npm.pkg.github.com/:_authToken <你的 PAT>
-```
+写入后可在 `~/.npmrc`（或 `pnpm config list`）确认。
 
 ## 安装与启动
 
