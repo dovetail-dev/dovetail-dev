@@ -28,7 +28,20 @@ body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang S
   font-size: 13px; font-weight: 750;
 }
 .dt-brand-text { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 0.02em; white-space: nowrap; }
-.dt-sider .ant-menu { border-inline-end: none; flex: 1; overflow-y: auto; overflow-x: hidden; }
+.dt-sider .ant-menu {
+  border-inline-end: none;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* 深色侧栏细滚动条（对齐旧版）：6px、圆角、半透明白，悬停加深 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.dt-sider .ant-menu::-webkit-scrollbar { width: 6px; }
+.dt-sider .ant-menu::-webkit-scrollbar-track { background: transparent; }
+.dt-sider .ant-menu::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 3px; }
+.dt-sider .ant-menu::-webkit-scrollbar-corner { background: transparent; }
+.dt-sider .ant-menu:hover::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.26); }
 /* 侧栏菜单圆角胶囊化（设计稿「侧边栏圆润化」）：菜单项左右内缩 + 8px 圆角，选中指示条为内缩胶囊 */
 .dt-sider .ant-menu-item,
 .dt-sider .ant-menu-submenu-title { margin-inline: 10px; width: calc(100% - 20px); border-radius: 8px; }
@@ -125,7 +138,20 @@ body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang S
   display: flex;
   flex-direction: column;
   overflow: auto;
+  /* 内容区细滚动条：浅灰、圆角，悬停加深 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 110, 130, 0.28) transparent;
 }
+.dt-content::-webkit-scrollbar { width: 8px; height: 8px; }
+.dt-content::-webkit-scrollbar-track { background: transparent; }
+.dt-content::-webkit-scrollbar-thumb {
+  background: rgba(100, 110, 130, 0.28);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.dt-content::-webkit-scrollbar-corner { background: transparent; }
+.dt-content:hover::-webkit-scrollbar-thumb { background-color: rgba(100, 110, 130, 0.45); }
 /* 无对应业务视图的提示页 / 权限页在内容区内垂直居中 */
 .dt-content > .ant-result { flex: 1 0 auto; display: grid; place-items: center; margin: auto 0; }
 .dt-boot { height: 100vh; display: grid; place-items: center; color: var(--dovetail-text-muted, #6b7280); }
