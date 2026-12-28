@@ -10,6 +10,7 @@ export default defineConfig({
       { text: '指南', link: '/guide/introduction' },
       { text: '架构', link: '/guide/architecture' },
       { text: '包清单', link: '/guide/packages' },
+      { text: 'GitHub', link: 'https://github.com/dovetail-dev/dovetail-dev' },
     ],
     sidebar: {
       '/guide/': [
@@ -17,6 +18,7 @@ export default defineConfig({
           text: '指南',
           items: [
             { text: '项目介绍', link: '/guide/introduction' },
+            { text: '快速开始', link: '/guide/getting-started' },
             { text: '架构设计', link: '/guide/architecture' },
             { text: '包清单', link: '/guide/packages' },
             { text: '开发一个业务包', link: '/guide/authoring-a-package' },

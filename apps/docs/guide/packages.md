@@ -1,18 +1,37 @@
 # 包清单
 
-## 底座（必装）
+全部发布在 GitHub Packages（`https://npm.pkg.github.com`），scope 与 GitHub 组织同名。
 
-| 包 | 职责 |
+## 底座（两端共用）
+
+| 包 | 说明 |
 |---|---|
-| `@dovetail-dev/core` | 契约、装配、认证策略、传输层、Vite 插件 |
-| `@dovetail-dev/ui` | tokens、基础组件、Radix 行为组件、通用领域组件 |
+| `@dovetail-dev/core` | 框架壳：DovetailApp、ApiClient（ky）、双认证策略、useTessera、构建期发现插件与 dovetailPreset |
+| `@dovetail-dev/ui` | 设计系统：`--dovetail-*` tokens、Button/Input/Card/Badge 等基础组件、DataTable、FilterBar、FormDrawer |
 
-## 门户域（`@dovetail-dev/portal-*`）
+## 门户端（portal）
 
-portal-identity · portal-dashboard · portal-users · portal-rbac · portal-tasks · portal-collab · portal-integration
+| 包 | targets | 权限码 | 说明 |
+|---|---|---|---|
+| `@dovetail-dev/portal-dashboard` | portal | `dashboard:view` | 工作台概览：会话/菜单统计 |
+| `@dovetail-dev/portal-logs` | portal | `system:operation:list`、`system:access:list` | 操作日志、访问日志（分页表格） |
 
-## 运营域（`@dovetail-dev/ops-*`）
+## 运营端（ops）
 
-ops-identity · ops-dashboard · ops-tenant · ops-platform · ops-rbac
+| 包 | targets | 权限码 | 说明 |
+|---|---|---|---|
+| `@dovetail-dev/ops-dashboard` | ops | `ops:dashboard:view` | 平台概览：租户数、运营用户数（真实接口数据） |
+| `@dovetail-dev/ops-logs` | ops | `ops:log:list`、`ops:access-log:list`、`ops:error-log:list` | 操作日志、访问日志、错误日志 |
 
-> 各包按业务域独立版本、独立 changeset，装什么有什么；未安装的菜单页在宿主中显示兜底提示。
+## 工具
+
+| 包 | 说明 |
+|---|---|
+| `@dovetail-dev/create-app` | 脚手架：`npm create @dovetail-dev/app` 一键生成 portal/ops 宿主项目 |
+
+## 命名规则
+
+- 底座固定两个：`core`、`ui`，不承载业务；
+- 业务包必须带端前缀 `portal-*` / `ops-*`，一个业务域一个包；
+- 业务包之间零依赖（只依赖 core/ui），保证装拆互不影响；
+- `package.json` 中的 `tessera` 字段声明 `targets` 与 `permissions`，是构建期发现的依据。

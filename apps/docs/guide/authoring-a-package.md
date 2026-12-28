@@ -1,3 +1,103 @@
 # 开发一个业务包
 
-> 占位：包骨架、manifest 契约（views / menus / permissions / targets）、capability 开关、样式前缀规范将在 core 与 ui 定稿后补充完整示例。
+以 `portal-logs` 为例走一遍完整流程。业务包只依赖 `@dovetail-dev/core` 与 `@dovetail-dev/ui`，**不直接发起网络请求以外的任何框架配置**。
+
+## 1. 包骨架
+
+```
+packages/portal-logs/
+├── package.json
+├── tsconfig.json          # extends ../../tsconfig.base.json, include: ["src"]
+└── src/
+    ├── configs.tsx        # 数据源 + 列定义（装配配置）
+    ├── LogsView.tsx       # 通用视图组件
+    ├── views.tsx          # 具体页面（薄封装）
+    ├── manifest.ts        # 装配清单（被构建期插件读取）
+    ├── logs.css           # 样式（dt-<pkg>- 前缀）
+    └── index.ts           # 导出
+```
+
+## 2. package.json 契约
+
+关键字段：
+
+```jsonc
+{
+  "name": "@dovetail-dev/portal-logs",
+  "exports": {
+    ".": "./src/index.ts",
+    "./manifest": "./src/manifest.ts"
+  },
+  "peerDependencies": {
+    "@dovetail-dev/core": "^0.2.1",
+    "@dovetail-dev/ui": "^1.1.0",
+    "@tanstack/react-query": "^5.90.12",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  // 构建期发现插件读取此字段过滤端与权限
+  "tessera": {
+    "package": true,
+    "targets": ["portal"],
+    "permissions": ["system:operation:list", "system:access:list"]
+  },
+  "publishConfig": { "registry": "https://npm.pkg.github.com" }
+}
+```
+
+## 3. manifest：装配清单
+
+```ts
+import type { TesseraPackage } from '@dovetail-dev/core'
+import { PortalOperationLogs, PortalAccessLogs } from './views'
+
+export default {
+  id: 'portal-logs',
+  name: '@dovetail-dev/portal-logs',
+  version: '0.1.0',
+  targets: ['portal'],
+  permissions: ['system:operation:list', 'system:access:list'],
+  // 权限码 → 视图组件；菜单项的 permission 匹配到哪个码，就渲染哪个组件
+  views: {
+    'system:operation:list': PortalOperationLogs,
+    'system:access:list': PortalAccessLogs,
+  },
+} satisfies TesseraPackage
+```
+
+## 4. 视图组件
+
+视图是普通 React 组件，通过 `useTessera()` 拿到上下文（api、auth、notify、confirm、target）：
+
+```tsx
+import { useTessera } from '@dovetail-dev/core'
+import { DataTable } from '@dovetail-dev/ui'
+import { useQuery } from '@tanstack/react-query'
+
+export function PortalOperationLogs() {
+  const { api } = useTessera()
+  const query = useQuery({
+    queryKey: ['portal-logs', 'operation', page],
+    queryFn: () => api.get<PagedLogs>('api/v1/logs/operations', { page, page_size: PAGE_SIZE }),
+  })
+  return <DataTable columns={columns} data={query.data?.items ?? []} rowKey={(r) => r.id} />
+}
+```
+
+要点：
+
+- **网络一律走 `useTessera().api`**（token 注入、401 刷新重放、信封解包已内置），不要自己 fetch/axios；
+- 数据获取用 TanStack Query；表单用 react-hook-form + zod；抽屉用 ui 的 `FormDrawer`；
+- 样式文件用独立前缀（如 `dt-plog-`），视觉值引用 `--dovetail-*` tokens，禁止硬编码颜色。
+
+## 5. 接入与验证
+
+1. 在宿主（或 monorepo 内的 `apps/portal`）`package.json` 声明依赖；
+2. `pnpm dev` 后登录，检查该权限码对应的菜单项渲染你的组件；
+3. `pnpm turbo run typecheck test build` 全绿后再提 changeset。
+
+## 6. 注意事项
+
+- 权限码以后端菜单/权限点为准，`tessera.permissions` 要与后端一致；
+- 同一包可以注册多个权限码视图；一个包只服务一个端（`targets` 单端）；
+- 未登录直接访问深链会被重定向到 `/login`，登录后回到首个可访问页面。
