@@ -10,7 +10,10 @@
   },
   "dependencies": {
     "@dovetail-dev/portal-dashboard": "workspace:*",
+    "@dovetail-dev/portal-file": "workspace:*",
     "@dovetail-dev/portal-logs": "workspace:*",
+    "@dovetail-dev/portal-system": "workspace:*",
+    "@dovetail-dev/portal-task": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

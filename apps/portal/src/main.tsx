@@ -13,7 +13,7 @@ createRoot(document.getElementById('root')!).render(
     <DovetailApp
       options={{
         target: 'portal',
-        title: 'Dovetail 门户',
+        title: '任务工作台',
         apiBase: '',
         clientId: 'web',
         defaultTenantCode: 'demo',
