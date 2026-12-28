@@ -8,7 +8,9 @@
     "create-app": "./cli.mjs"
   },
   "files": [
-    "cli.mjs"
+    "cli.mjs",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=20"
