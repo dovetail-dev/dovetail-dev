@@ -428,14 +428,6 @@ function findMenuAncestors(nodes: MenuNode[], path: string, trail: string[] = []
   return null
 }
 
-function defaultOpenKeys(nodes: MenuNode[]): string[] {
-  const keys: string[] = []
-  for (const n of nodes) {
-    if (n.children?.length && n.type === 'directory') keys.push(n.id)
-  }
-  return keys
-}
-
 interface ProfileMe {
   username?: string
   real_name?: string
@@ -816,7 +808,9 @@ function AppLayout({ options, mounts = [] }: { options: TesseraOptions; mounts?:
   const queryClient = useQueryClient()
   const { message } = AntdApp.useApp()
   const [collapsed, setCollapsed] = useState(false)
-  const [openKeys, setOpenKeys] = useState<string[]>(() => defaultOpenKeys(auth.menus))
+  const [openKeys, setOpenKeys] = useState<string[]>(
+    () => findMenuAncestors(auth.menus, location.pathname) ?? [],
+  )
   const [tabs, setTabs] = useState<TabItem[]>([])
   const [reloadVersions, setReloadVersions] = useState<Record<string, number>>({})
   const [profileOpen, setProfileOpen] = useState(false)
@@ -837,12 +831,9 @@ function AppLayout({ options, mounts = [] }: { options: TesseraOptions; mounts?:
   const dataScope = userInfo?.data_scope || userInfo?.dataScope || 'self'
   const hasTenant = Boolean(userInfo?.tenant_id || userInfo?.tenantId || userInfo?.tenant_name)
 
-  // 切换路由时展开其全部祖先目录/子菜单，保证多级菜单自动定位
+  // 菜单仅展开当前激活菜单及其祖先目录，切换路由时收起其他分支
   useEffect(() => {
-    const keys = findMenuAncestors(auth.menus, selectedKey)
-    if (keys && keys.length) {
-      setOpenKeys((prev) => Array.from(new Set([...prev, ...keys])))
-    }
+    setOpenKeys(findMenuAncestors(auth.menus, selectedKey) ?? [])
   }, [selectedKey, auth.menus])
 
   // 多页签：路由变化时追加页签（保持打开顺序，去重）；工作台页签固定不可关闭
