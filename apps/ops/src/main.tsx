@@ -13,7 +13,7 @@ createRoot(document.getElementById('root')!).render(
     <DovetailApp
       options={{
         target: 'ops',
-        title: 'Dovetail 运营台',
+        title: '运营控制台',
         apiBase: '',
       }}
     />
