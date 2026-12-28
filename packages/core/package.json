@@ -1,6 +1,6 @@
 {
   "name": "@dovetail-dev/core",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Dovetail host framework: contracts, assembly, auth strategies, transport, vite discovery plugin",
   "license": "MIT",
   "type": "module",

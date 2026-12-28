@@ -1,5 +1,11 @@
 # @dovetail-dev/core
 
+## 0.2.4
+
+### Patch Changes
+
+- [`c712e12`](https://github.com/dovetail-dev/dovetail-dev/commit/c712e12c34bcc1459a85311dd6628fac0f980cdf) - Fix conditional hook crash in AppShell: the login useCallback ran after the `if (!ready)` early return, so transitioning from boot to ready changed hook count and crashed the tree ("Rendered more hooks than during the previous render") right after login
+
 ## 0.2.3
 
 ### Patch Changes
