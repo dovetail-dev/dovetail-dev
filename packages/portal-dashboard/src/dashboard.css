@@ -1,0 +1,37 @@
+/* 样式规范：dt-pdash- 前缀，视觉值一律引用 --dovetail-* tokens */
+.dt-pdash {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 960px;
+}
+
+.dt-pdash-hero h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: var(--dovetail-text);
+}
+
+.dt-pdash-hero p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--dovetail-text-muted);
+}
+
+.dt-pdash-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.dt-pdash-card-value {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--dovetail-text);
+}
+
+.dt-pdash-card-label {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--dovetail-text-muted);
+}

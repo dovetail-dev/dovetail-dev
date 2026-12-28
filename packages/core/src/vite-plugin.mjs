@@ -26,14 +26,21 @@ function discoverPackages(cwd, target) {
     } catch { /* 忽略损坏的 package.json */ }
   }
 
-  const workspaceDir = path.join(cwd, 'packages')
-  if (fs.existsSync(workspaceDir)) {
-    for (const entry of fs.readdirSync(workspaceDir)) {
-      read(path.join(workspaceDir, entry, 'package.json'), 'workspace')
+  let dir = path.resolve(cwd)
+  while (true) {
+    const workspaceDir = path.join(dir, 'packages')
+    if (fs.existsSync(workspaceDir)) {
+      for (const entry of fs.readdirSync(workspaceDir)) {
+        read(path.join(workspaceDir, entry, 'package.json'), 'workspace')
+      }
+      break
     }
+    const parent = path.dirname(dir)
+    if (parent === dir) break
+    dir = parent
   }
 
-  let dir = path.resolve(cwd)
+  dir = path.resolve(cwd)
   while (true) {
     const scopeDir = path.join(dir, 'node_modules', '@dovetail-dev')
     if (fs.existsSync(scopeDir)) {

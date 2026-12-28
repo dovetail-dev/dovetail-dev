@@ -1,0 +1,34 @@
+{
+  "name": "@dovetail-dev/portal-dashboard",
+  "version": "0.1.0",
+  "description": "Portal dashboard package: workspace overview with auth and menu stats",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./manifest": "./src/manifest.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@dovetail-dev/core": "^0.1.0",
+    "@dovetail-dev/ui": "^0.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@dovetail-dev/core": "workspace:*",
+    "@dovetail-dev/ui": "workspace:*",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9.3"
+  },
+  "tessera": {
+    "package": true,
+    "targets": ["portal"],
+    "permissions": ["dashboard:view"]
+  }
+}

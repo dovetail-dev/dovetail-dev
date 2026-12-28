@@ -33,7 +33,9 @@ const TesseraRuntimeContext = createContext<TesseraContext | null>(null)
 export function useTessera(): TesseraContext {
   const ctx = useContext(TesseraRuntimeContext)
   if (!ctx) throw new Error('useTessera must be used within DovetailApp')
-  return ctx
+  // auth 从 zustand store 订阅，保证 profile/menus 加载完成后业务组件重渲染
+  const auth = useAuthStore()
+  return { ...ctx, auth }
 }
 
 /** 轻量 toast：宿主未注入 notify 实现时的默认行为。 */
