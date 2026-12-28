@@ -1,6 +1,6 @@
 {
   "name": "@dovetail-dev/ops-logs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ops log domain package: operation, access and error log views for the ops console",
   "license": "MIT",
   "type": "module",
