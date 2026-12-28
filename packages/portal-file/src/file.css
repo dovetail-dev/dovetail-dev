@@ -1,0 +1,136 @@
+/* portal-file 域包样式：统一 dt-file- 前缀，颜色取 --dovetail-* token */
+.dt-file-total {
+  white-space: nowrap;
+}
+.dt-file-muted {
+  color: var(--dovetail-text-muted, #6b7280);
+}
+.dt-file-is-deleted {
+  text-decoration: line-through;
+  color: var(--dovetail-text-muted, #9aa3b2);
+}
+.dt-file-deleted-tag {
+  margin-left: 8px;
+  display: inline-flex;
+  vertical-align: middle;
+}
+.dt-file-row-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+.dt-file-link-danger {
+  color: var(--dovetail-danger, #c8452f) !important;
+}
+.dt-file-link-warning {
+  color: var(--dovetail-warning, #d97706) !important;
+}
+.dt-file-pagination {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dt-file-date-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dt-file-date-input {
+  height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--dovetail-border, #e5e7eb);
+  border-radius: 6px;
+  background: var(--dovetail-surface, #fff);
+  color: var(--dovetail-text, #111827);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  width: 132px;
+}
+.dt-file-date-input:focus {
+  border-color: var(--dovetail-primary, #3a55c6);
+}
+.dt-file-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dt-file-check input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--dovetail-primary, #3a55c6);
+  cursor: pointer;
+}
+
+.dt-file-upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 16px;
+  border: 1px dashed var(--dovetail-border, #d1d5db);
+  border-radius: 6px;
+  background: var(--dovetail-muted, #fbfcfd);
+  color: var(--dovetail-text-muted, #6b7280);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.dt-file-upload:hover,
+.dt-file-upload.is-dragging {
+  border-color: var(--dovetail-primary, #3a55c6);
+  color: var(--dovetail-primary, #3a55c6);
+}
+
+.dt-file-pending {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.dt-file-pending-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--dovetail-border, #eef1f6);
+  border-radius: 6px;
+  background: var(--dovetail-surface, #fff);
+}
+.dt-file-pending-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--dovetail-text, #111827);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dt-file-pending-remove {
+  border: 0;
+  background: transparent;
+  color: var(--dovetail-text-muted, #6b7280);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.dt-file-pending-remove:hover {
+  color: var(--dovetail-danger, #c8452f);
+}
+
+.dt-file-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
