@@ -186,15 +186,16 @@ function AppShell({ options, api, views }: { options: TesseraOptions; api: ApiCl
     return () => { alive = false }
   }, [api, strategy])
 
+  // 所有 Hook 必须在条件 return 之前调用，否则 ready 翻转时 hook 数量变化会崩溃
   const firstPath = flattenMenus(auth.menus)[0]?.path || '/'
-  if (!ready) return <div className="dt-boot"><span>正在加载工作台…</span></div>
-
   const menuRoutes = flattenMenus(auth.menus)
   const handleLogin = useCallback(async (creds: LoginCredentials) => {
     await auth.login(api, strategy, creds)
     const next = flattenMenus(useAuthStore.getState().menus)[0]?.path || '/'
     navigateRef.current?.(next === '/' ? firstPath : next, { replace: true })
   }, [api, strategy, auth, firstPath])
+
+  if (!ready) return <div className="dt-boot"><span>正在加载工作台…</span></div>
 
   const renderLogin = (): ReactNode => {
     if (options.loginPage) {
