@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { App as AntdApp, Avatar, Form, Input, Layout, Menu, Tag, type MenuProps } from 'antd'
+import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query'
+import { App as AntdApp, Avatar, Descriptions, Drawer, Form, Input, Layout, Menu, Result, Spin, Tabs, Tag, type MenuProps } from 'antd'
 import { DovetailProvider, Dropdown, Button, type MenuItem } from '@dovetail-dev/ui'
 import { ApiClient, tokenStore } from './api/client'
 import { useAuthStore } from './auth/store'
@@ -159,23 +159,126 @@ function toMenuItems(nodes: MenuNode[]): NonNullable<MenuProps['items']> {
   return out
 }
 
+interface ProfileMe {
+  username?: string
+  real_name?: string
+  email?: string
+  phone?: string
+  dept_name?: string
+  position_name?: string
+  data_scope?: string
+  role_names?: string[]
+  tenant_id?: string
+}
+
+/** 个人资料抽屉：展示 /auth/me 的账号详情。 */
+function ProfileDrawer({ open, api, onClose }: { open: boolean; api: ApiClient; onClose: () => void }) {
+  const [me, setMe] = useState<ProfileMe | null>(null)
+  const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    setLoading(true)
+    api
+      .get<ProfileMe>('api/v1/auth/me')
+      .then(setMe)
+      .catch(() => setMe(null))
+      .finally(() => setLoading(false))
+  }, [open, api])
+
+  return (
+    <Drawer open={open} title="个人资料" onClose={onClose} width={400}>
+      {loading ? (
+        <div style={{ display: 'grid', placeItems: 'center', padding: 48 }}><Spin /></div>
+      ) : me ? (
+        <Descriptions column={1} size="small" bordered items={[
+          { key: 'username', label: '账号', children: me.username || '—' },
+          { key: 'real', label: '姓名', children: me.real_name || '—' },
+          { key: 'roles', label: '角色', children: me.role_names?.join(' / ') || '—' },
+          { key: 'dept', label: '部门', children: me.dept_name || '—' },
+          { key: 'position', label: '岗位', children: me.position_name || '—' },
+          { key: 'scope', label: '数据范围', children: me.data_scope || '—' },
+          { key: 'email', label: '邮箱', children: me.email || '—' },
+          { key: 'phone', label: '手机号', children: me.phone || '—' },
+        ]} />
+      ) : (
+        <Result status="warning" title="无法加载个人资料" />
+      )}
+    </Drawer>
+  )
+}
+
 function AppLayout({ options }: { options: TesseraOptions }) {
   const auth = useAuthStore()
   const tessera = useTessera()
   const navigate = useNavigate()
   const location = useLocation()
+  const queryClient = useQueryClient()
+  const { message } = AntdApp.useApp()
   const [collapsed, setCollapsed] = useState(false)
+  const [tabs, setTabs] = useState<Array<{ key: string; title: string }>>([])
+  const [refreshTick, setRefreshTick] = useState(0)
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [switching, setSwitching] = useState(false)
+  const strategy = useMemo(() => createStrategy(options.target), [options.target])
+
+  const menuEntries = flattenMenus(auth.menus)
   const items = toMenuItems(auth.menus)
-  const current = flattenMenus(auth.menus).find((m) => m.path === location.pathname)?.title
+  const current = menuEntries.find((m) => m.path === location.pathname)?.title
   const userInfo = auth.userInfo
   const tenantLabel = userInfo?.tenantName || userInfo?.tenant_name || (options.target === 'ops' ? '平台运营' : '未选择租户')
   const roles = (userInfo as { roles?: string[] } | undefined)?.roles ?? []
 
+  // 多页签：路由变化时追加页签（保持打开顺序，去重）
+  useEffect(() => {
+    if (!current) return
+    setTabs((prev) => (prev.some((t) => t.key === location.pathname) ? prev : [...prev, { key: location.pathname, title: current }]))
+  }, [location.pathname, current])
+
+  function closeTab(key: string) {
+    const idx = tabs.findIndex((t) => t.key === key)
+    const next = tabs.filter((t) => t.key !== key)
+    setTabs(next)
+    if (key === location.pathname) {
+      const fallback = next[idx - 1] || next[idx] || next[0]
+      navigate(fallback ? fallback.key : menuEntries[0]?.path || '/', { replace: true })
+    }
+  }
+
+  async function handleSwitchTenant(tenantId: string) {
+    if (switching) return
+    setSwitching(true)
+    try {
+      await auth.switchTenant(tessera.api, strategy, tenantId)
+      queryClient.clear()
+      setTabs([])
+      const next = flattenMenus(useAuthStore.getState().menus)[0]?.path || '/'
+      navigate(next === '/' ? menuEntries[0]?.path || '/' : next, { replace: true })
+      message.success('租户已切换')
+    } catch (err) {
+      message.error(err instanceof Error ? err.message : '切换租户失败')
+    } finally {
+      setSwitching(false)
+    }
+  }
+
+  const tenantMenu: MenuItem[] = auth.tenantOptions.length
+    ? auth.tenantOptions.map((t) => ({
+        key: t.tenant_id,
+        label: `${t.tenant_name} · ${t.tenant_code}${t.is_current ? '（当前）' : ''}`,
+        disabled: t.is_current || switching,
+        onSelect: () => void handleSwitchTenant(t.tenant_id),
+      }))
+    : [{ key: 'no-tenant', label: '当前账号未绑定租户，请联系管理员', disabled: true }]
+
+  const showTenantSwitch = options.target === 'portal' && Boolean(strategy.loadTenantOptions)
+
   const userMenu: MenuItem[] = [
     { key: 'username', label: userInfo?.username || '-', disabled: true },
     { key: 'roles', label: roles.join(' / ') || userInfo?.name || '—', disabled: true },
+    { key: 'profile', label: '个人资料', onSelect: () => setProfileOpen(true) },
     { key: 'logout', label: '退出登录', danger: true, onSelect: async () => {
-      await auth.logout(tessera.api, createStrategy(options.target))
+      await auth.logout(tessera.api, strategy)
       navigate('/login', { replace: true })
     } },
   ]
@@ -206,7 +309,11 @@ function AppLayout({ options }: { options: TesseraOptions }) {
             <span className="dt-crumb">{current || options.title}</span>
           </div>
           <div className="dt-header-right">
-            <Tag className="dt-tenant-tag">{tenantLabel}</Tag>
+            {showTenantSwitch ? (
+              <Dropdown trigger={<span className="dt-tenant-switch" title="切换租户"><Tag className="dt-tenant-tag">{tenantLabel} ▾</Tag></span>} items={tenantMenu} />
+            ) : (
+              <Tag className="dt-tenant-tag">{tenantLabel}</Tag>
+            )}
             <Dropdown
               trigger={(
                 <span className="dt-user-trigger">
@@ -220,17 +327,36 @@ function AppLayout({ options }: { options: TesseraOptions }) {
             />
           </div>
         </Header>
+        {tabs.length > 0 && (
+          <div className="dt-tabbar">
+            <Tabs
+              type="editable-card"
+              hideAdd
+              size="small"
+              activeKey={location.pathname}
+              items={tabs.map((t) => ({ key: t.key, label: t.title }))}
+              onChange={(key) => navigate(key)}
+              onEdit={(target, action) => { if (action === 'remove' && typeof target === 'string') closeTab(target) }}
+              tabBarExtraContent={(
+                <Button variant="text" size="sm" className="dt-tab-refresh" aria-label="刷新当前页" onClick={() => setRefreshTick((t) => t + 1)}>
+                  ⟳
+                </Button>
+              )}
+            />
+          </div>
+        )}
         <Content className="dt-content-wrap">
-          <main className="dt-content"><Outlet /></main>
+          <main className="dt-content" key={`${location.pathname}#${refreshTick}`}><Outlet /></main>
         </Content>
       </Layout>
+      <ProfileDrawer open={profileOpen} api={tessera.api} onClose={() => setProfileOpen(false)} />
     </Layout>
   )
 }
 
 function PermissionGate({ permission, children }: { permission?: string | null; children: ReactNode }) {
   const auth = useAuthStore()
-  if (!auth.hasPermission(permission)) return <div className="dt-error-page">403 · 无访问权限</div>
+  if (!auth.hasPermission(permission)) return <Result status="403" title="403" subTitle="无访问权限" />
   return <>{children}</>
 }
 
@@ -260,7 +386,7 @@ function AppShell({ options, api, views }: { options: TesseraOptions; api: ApiCl
     navigateRef.current?.(next === '/' ? firstPath : next, { replace: true })
   }, [api, strategy, auth, firstPath])
 
-  if (!ready) return <div className="dt-boot"><span>正在加载工作台…</span></div>
+  if (!ready) return <div className="dt-boot"><Spin tip="正在加载工作台…" /></div>
 
   const renderLogin = (): ReactNode => {
     if (options.loginPage) {
@@ -282,15 +408,15 @@ function AppShell({ options, api, views }: { options: TesseraOptions; api: ApiCl
               path={m.path}
               element={(
                 <PermissionGate permission={m.permission}>
-                  {Comp ? <Comp /> : <div className="dt-error-page">页面未安装：{m.permission || m.path}</div>}
+                  {Comp ? <Comp /> : <Result status="warning" title="页面未安装" subTitle={`权限点 ${m.permission || m.path} 没有对应的业务包视图`} />}
                 </PermissionGate>
               )}
             />
           )
         })}
-        <Route index element={<div className="dt-error-page">暂无可访问页面</div>} />
+        <Route index element={<Result status="info" title="暂无可访问页面" subTitle="安装业务包后会自动出现在菜单中" />} />
       </Route>
-      <Route path="*" element={auth.token ? <div className="dt-error-page">404 · 页面不存在</div> : <Navigate to="/login" replace />} />
+      <Route path="*" element={auth.token ? <Result status="404" title="404" subTitle="页面不存在" /> : <Navigate to="/login" replace />} />
     </Routes>
   )
 }

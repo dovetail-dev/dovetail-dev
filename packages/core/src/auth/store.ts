@@ -1,16 +1,19 @@
 import { create } from 'zustand'
 import type { ApiClient } from '../api/client'
 import { tokenStore } from '../api/client'
-import type { AuthStrategy, LoginCredentials, MenuNode, UserInfo } from './strategy'
+import type { AuthStrategy, LoginCredentials, MenuNode, TenantOption, UserInfo } from './strategy'
 
 export interface AuthState {
   token: string
   userInfo: UserInfo | null
   menus: MenuNode[]
+  tenantOptions: TenantOption[]
   loading: boolean
   init: (api: ApiClient, strategy: AuthStrategy) => Promise<void>
   login: (api: ApiClient, strategy: AuthStrategy, creds: LoginCredentials) => Promise<void>
   loadProfile: (api: ApiClient, strategy: AuthStrategy) => Promise<void>
+  loadTenantOptions: (api: ApiClient, strategy: AuthStrategy) => Promise<void>
+  switchTenant: (api: ApiClient, strategy: AuthStrategy, tenantId: string) => Promise<void>
   logout: (api: ApiClient, strategy: AuthStrategy) => Promise<void>
   hasPermission: (code?: string | null) => boolean
   clearLocal: () => void
@@ -20,17 +23,38 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   token: tokenStore.getAccess(),
   userInfo: null,
   menus: [],
+  tenantOptions: [],
   loading: false,
 
   init: async (api, strategy) => {
     if (!tokenStore.getAccess()) return
     await get().loadProfile(api, strategy)
+    if (strategy.loadTenantOptions) {
+      await get().loadTenantOptions(api, strategy).catch(() => {})
+    }
   },
 
   login: async (api, strategy, creds) => {
     await strategy.login(api, creds)
     set({ token: tokenStore.getAccess() })
     await get().loadProfile(api, strategy)
+    if (strategy.loadTenantOptions) {
+      await get().loadTenantOptions(api, strategy).catch(() => {})
+    }
+  },
+
+  loadTenantOptions: async (api, strategy) => {
+    if (!strategy.loadTenantOptions) return
+    const items = await strategy.loadTenantOptions(api).catch(() => [])
+    set({ tenantOptions: items })
+  },
+
+  switchTenant: async (api, strategy, tenantId) => {
+    if (!strategy.switchTenant) throw new Error('当前端不支持租户切换')
+    await strategy.switchTenant(api, tenantId)
+    set({ token: tokenStore.getAccess() })
+    await get().loadProfile(api, strategy)
+    await get().loadTenantOptions(api, strategy).catch(() => {})
   },
 
   loadProfile: async (api, strategy) => {
@@ -40,7 +64,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       set({ userInfo, menus })
     } catch (err) {
       tokenStore.clear()
-      set({ token: '', userInfo: null, menus: [] })
+      set({ token: '', userInfo: null, menus: [], tenantOptions: [] })
       throw err
     } finally {
       set({ loading: false })
@@ -49,7 +73,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   logout: async (api, strategy) => {
     await strategy.logout(api)
-    set({ token: '', userInfo: null, menus: [] })
+    set({ token: '', userInfo: null, menus: [], tenantOptions: [] })
   },
 
   hasPermission: (code) => {
@@ -59,6 +83,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   clearLocal: () => {
     tokenStore.clear()
-    set({ token: '', userInfo: null, menus: [] })
+    set({ token: '', userInfo: null, menus: [], tenantOptions: [] })
   },
 }))
