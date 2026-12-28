@@ -28,7 +28,19 @@
   },
   "tessera": {
     "package": true,
-    "targets": ["portal"],
-    "permissions": ["dashboard:view"]
+    "targets": [
+      "portal"
+    ],
+    "permissions": [
+      "dashboard:view"
+    ]
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dovetail-dev/dovetail-dev.git",
+    "directory": "packages/portal-dashboard"
   }
 }

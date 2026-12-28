@@ -38,5 +38,13 @@
   },
   "tessera": {
     "core": true
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dovetail-dev/dovetail-dev.git",
+    "directory": "packages/core"
   }
 }

@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm exec turbo run typecheck
+
+      - name: Build
+        run: pnpm exec turbo run build
+
+      - name: Test
+        run: pnpm exec turbo run test
+
+      # changeset 存在性检查：仅当 packages/ 下有改动且目标是 PR 时要求附 changeset
+      - name: Check changeset presence
+        if: github.event_name == 'pull_request'
+        run: |
+          CHANGED=$(git diff --name-only origin/"$GITHUB_BASE_REF"...HEAD -- packages/ | wc -l)
+          CHANGESETS=$(ls .changeset/*.md 2>/dev/null | grep -v README | wc -l)
+          if [ "$CHANGED" -gt 0 ] && [ "$CHANGESETS" -eq 0 ]; then
+            echo "::error::packages/ 下有改动但缺少 changeset，请运行 'pnpm changeset' 添加变更记录"
+            exit 1
+          fi
+          echo "changeset check passed (changed=$CHANGED, changesets=$CHANGESETS)"
