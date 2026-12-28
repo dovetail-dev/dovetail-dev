@@ -1,5 +1,11 @@
 # @dovetail-dev/core
 
+## 0.2.3
+
+### Patch Changes
+
+- [`8d62819`](https://github.com/dovetail-dev/dovetail-dev/commit/8d62819373f572aa7e92db4474cdfd0ff35a8b66) - core: declare @vitejs/plugin-react as a real dependency so the dovetailPreset works outside the monorepo (was masked by workspace hoisting); create-app: stop writing an authToken line into project .npmrc (pnpm refuses to expand env-var credentials in project-level files) and document user-level `pnpm config set` instead
+
 ## 0.2.2
 
 ### Patch Changes

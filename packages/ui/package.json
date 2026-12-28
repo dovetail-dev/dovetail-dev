@@ -24,7 +24,7 @@
     "zod": "^4.1.13"
   },
   "peerDependencies": {
-    "@dovetail-dev/core": "^0.2.2",
+    "@dovetail-dev/core": "^0.2.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
