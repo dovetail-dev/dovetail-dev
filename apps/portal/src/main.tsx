@@ -1,4 +1,2 @@
-import { CORE_NAME } from '@dovetail-dev/core'
-import { UI_NAME } from '@dovetail-dev/ui'
-
-document.getElementById('root')!.innerHTML = `${CORE_NAME} + ${UI_NAME} workspace linked`
+// 占位入口：#67 任务将替换为 DovetailApp 宿主装配
+document.getElementById('root')!.innerHTML = 'dovetail-dev portal placeholder'

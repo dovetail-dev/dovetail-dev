@@ -1,0 +1,60 @@
+:root {
+  --dovetail-border: #e5e7eb;
+  --dovetail-side-bg: #111827;
+  --dovetail-side-text: #d1d5db;
+  --dovetail-side-active-bg: #2563eb;
+  --dovetail-side-active-text: #ffffff;
+  --dovetail-topbar-bg: #ffffff;
+  --dovetail-content-bg: #f5f6f8;
+  --dovetail-text: #111827;
+  --dovetail-muted: #6b7280;
+  --dovetail-primary: #2563eb;
+  --dovetail-danger: #dc2626;
+}
+
+[data-dovetail-target='ops'] {
+  --dovetail-side-bg: #0f172a;
+  --dovetail-side-active-bg: #0e7490;
+  --dovetail-primary: #0e7490;
+}
+
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: var(--dovetail-text); }
+
+.dt-layout { display: flex; min-height: 100vh; }
+.dt-side { width: 220px; background: var(--dovetail-side-bg); color: var(--dovetail-side-text); padding: 16px 12px; box-sizing: border-box; }
+.dt-side-brand { display: flex; align-items: center; gap: 10px; padding: 8px 8px 20px; }
+.dt-side-brand span { width: 34px; height: 34px; display: grid; place-items: center; background: var(--dovetail-primary); color: #fff; border-radius: 8px; font-weight: 600; }
+.dt-side-nav { display: flex; flex-direction: column; gap: 2px; }
+.dt-nav-group { margin-top: 14px; }
+.dt-nav-group-label { display: block; padding: 6px 10px; font-size: 12px; color: var(--dovetail-muted); }
+.dt-nav-item { display: block; padding: 8px 10px; border-radius: 8px; color: inherit; text-decoration: none; font-size: 14px; }
+.dt-nav-item:hover { background: rgba(255, 255, 255, 0.08); }
+.dt-nav-active, .dt-nav-active:hover { background: var(--dovetail-side-active-bg); color: var(--dovetail-side-active-text); }
+.dt-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.dt-topbar { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: var(--dovetail-topbar-bg); border-bottom: 1px solid var(--dovetail-border); }
+.dt-topbar-right { display: flex; align-items: center; gap: 14px; }
+.dt-tenant, .dt-user { font-size: 13px; color: var(--dovetail-muted); }
+.dt-crumb { font-size: 14px; font-weight: 500; }
+.dt-content { flex: 1; padding: 20px; background: var(--dovetail-content-bg); }
+.dt-boot { min-height: 100vh; display: grid; place-items: center; color: var(--dovetail-muted); }
+.dt-error-page { min-height: 60vh; display: grid; place-items: center; color: var(--dovetail-muted); font-size: 15px; }
+
+.dt-login-page { min-height: 100vh; display: grid; place-items: center; background: var(--dovetail-content-bg); }
+.dt-login-card { width: 360px; background: #fff; border: 1px solid var(--dovetail-border); border-radius: 14px; padding: 32px; box-sizing: border-box; }
+.dt-login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.dt-login-brand span { width: 40px; height: 40px; display: grid; place-items: center; background: var(--dovetail-primary); color: #fff; border-radius: 10px; font-weight: 600; }
+.dt-login-brand strong { display: block; font-size: 16px; }
+.dt-login-brand small { color: var(--dovetail-muted); font-size: 12px; }
+.dt-login-form { display: flex; flex-direction: column; gap: 14px; }
+.dt-login-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--dovetail-muted); }
+.dt-login-form input { height: 36px; border: 1px solid var(--dovetail-border); border-radius: 8px; padding: 0 10px; font-size: 14px; }
+.dt-login-error { color: var(--dovetail-danger); font-size: 13px; margin: 0; }
+.dt-btn { height: 36px; border-radius: 8px; border: 1px solid var(--dovetail-border); background: #fff; font-size: 14px; cursor: pointer; }
+.dt-btn-primary { background: var(--dovetail-primary); border-color: var(--dovetail-primary); color: #fff; }
+.dt-btn-text { border: none; background: none; color: var(--dovetail-muted); cursor: pointer; }
+.dt-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.dt-toast-host { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 9999; }
+.dt-toast { padding: 8px 16px; border-radius: 8px; background: #1f2937; color: #fff; font-size: 13px; }
+.dt-toast-error { background: var(--dovetail-danger); }
+.dt-toast-success { background: #16a34a; }

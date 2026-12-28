@@ -1,2 +1,13 @@
-/** @dovetail-dev/core 契约与运行时入口（阶段实现中）。 */
-export const CORE_NAME = '@dovetail-dev/core'
+export * from './contracts'
+export { ApiClient, ApiError, tokenStore, type NotifyType } from './api/client'
+export {
+  createStrategy,
+  OpsAuthStrategy,
+  PortalOAuthStrategy,
+  type AuthStrategy,
+  type LoginCredentials,
+  type MenuNode,
+  type UserInfo,
+} from './auth/strategy'
+export { useAuthStore, type AuthState } from './auth/store'
+export { DovetailApp, useTessera, flattenMenus } from './shell'
