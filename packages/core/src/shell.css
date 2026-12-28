@@ -91,6 +91,10 @@ body {
 .dt-sider .ant-menu:hover::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.26);
 }
+/* 子菜单展开/收起动画期间（新旧分支高度叠加）临时隐藏溢出滚动条，避免滚动条闪现 */
+.dt-sider .ant-menu:has(.ant-motion-collapse) {
+  overflow-y: hidden;
+}
 /* 侧栏菜单圆角胶囊化（设计稿「侧边栏圆润化」）：菜单项左右内缩 + 8px 圆角，选中指示条为内缩胶囊 */
 .dt-sider .ant-menu-item,
 .dt-sider .ant-menu-submenu-title {
