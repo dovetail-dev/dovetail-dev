@@ -1,9 +1,3 @@
-import { LogsView } from './LogsView'
-import { portalAccessLogs, portalOperationLogs } from './configs'
+import { PortalAccessLogs, PortalErrorLogs, PortalOperationLogs } from './LogsView'
 
-export function PortalOperationLogs() {
-  return <LogsView config={portalOperationLogs} />
-}
-export function PortalAccessLogs() {
-  return <LogsView config={portalAccessLogs} />
-}
+export { PortalAccessLogs, PortalErrorLogs, PortalOperationLogs }
