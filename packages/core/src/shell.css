@@ -6,6 +6,11 @@ body,
 #root {
   height: 100%;
 }
+html,
+body {
+  /* 整页一屏：彻底禁止文档级滚动条，避免浮层（菜单/下拉）贴边时出现亚像素溢出把窗口撑出滚动条 */
+  overflow: hidden;
+}
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
