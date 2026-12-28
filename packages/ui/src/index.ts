@@ -1,3 +1,4 @@
+export * from './theme'
 export * from './components'
 export * from './DataTable'
 export * from './widgets'

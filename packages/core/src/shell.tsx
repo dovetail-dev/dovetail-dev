@@ -1,12 +1,17 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ComponentType, type FormEvent, type ReactNode } from 'react'
-import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { App as AntdApp, Avatar, Form, Input, Layout, Menu, Tag, type MenuProps } from 'antd'
+import { DovetailProvider, Dropdown, Button, type MenuItem } from '@dovetail-dev/ui'
 import { ApiClient, tokenStore } from './api/client'
 import { useAuthStore } from './auth/store'
 import { createStrategy, type LoginCredentials, type MenuNode } from './auth/strategy'
 import type { TesseraConfirmOptions, TesseraContext, TesseraOptions, TesseraPackage } from './contracts'
 import { packages as discoveredPackages } from 'virtual:dovetail-packages'
 import './shell.css'
+
+const { Sider, Header, Content } = Layout
+
 function flattenMenus(nodes: MenuNode[]): Array<{ path: string; permission?: string | null; title: string }> {
   const out: Array<{ path: string; permission?: string | null; title: string }> = []
   const walk = (list: MenuNode[]) => {
@@ -38,35 +43,33 @@ export function useTessera(): TesseraContext {
   return { ...ctx, auth }
 }
 
-/** 轻量 toast：宿主未注入 notify 实现时的默认行为。 */
-function ToastHost({ items }: { items: Array<{ id: number; message: string; type: string }> }) {
-  if (!items.length) return null
-  return (
-    <div className="dt-toast-host">
-      {items.map((t) => (
-        <div key={t.id} className={`dt-toast dt-toast-${t.type}`}>{t.message}</div>
-      ))}
-    </div>
-  )
+/* ---------------------------------- 登录页 ---------------------------------- */
+
+const DEMO_ACCOUNTS: Record<string, Array<{ label: string; username: string; password: string; tenantCode: string }>> = {
+  portal: [
+    { label: '租户管理员', username: 'admin', password: 'Admin@123', tenantCode: 'demo' },
+    { label: '租户二管理员', username: 'admin2', password: 'Admin@123', tenantCode: 'demo2' },
+    { label: '普通成员', username: 'member01', password: 'Member@123', tenantCode: 'demo' },
+  ],
+  ops: [{ label: '运营管理员', username: 'ops_admin', password: 'Admin@123', tenantCode: '' }],
 }
+
+interface LoginFormValues { tenantCode?: string; username: string; password: string }
 
 function DefaultLoginPage({ onLogin, target, defaultTenantCode }: {
   onLogin: (creds: LoginCredentials) => Promise<void>
   target: TesseraOptions['target']
   defaultTenantCode?: string
 }) {
-  const [tenantCode, setTenantCode] = useState(defaultTenantCode || (target === 'portal' ? 'demo' : ''))
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
+  const [form] = Form.useForm<LoginFormValues>()
   const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
 
-  async function submit(e: FormEvent) {
-    e.preventDefault()
+  async function submit(values: LoginFormValues) {
     setBusy(true)
     setError('')
     try {
-      await onLogin({ username, password, tenantCode: tenantCode || undefined })
+      await onLogin({ username: values.username, password: values.password, tenantCode: values.tenantCode || undefined })
     } catch (err) {
       setError(err instanceof Error ? err.message : '登录失败')
     } finally {
@@ -74,79 +77,154 @@ function DefaultLoginPage({ onLogin, target, defaultTenantCode }: {
     }
   }
 
+  function fillDemo(account: { username: string; password: string; tenantCode: string }) {
+    form.setFieldsValue(account.tenantCode ? account : { username: account.username, password: account.password })
+    void form.validateFields().catch(() => {})
+  }
+
+  const demos = DEMO_ACCOUNTS[target] ?? []
+
   return (
     <div className="dt-login-page">
-      <div className="dt-login-card">
-        <div className="dt-login-brand"><span>DT</span><div><strong>Dovetail</strong><small>统一身份认证</small></div></div>
-        <h1>登录</h1>
-        <form onSubmit={submit} className="dt-login-form">
-          {target === 'portal' && (
-            <label>租户编码<input value={tenantCode} onChange={(e) => setTenantCode(e.target.value)} required /></label>
+      <section className="dt-brand-pane">
+        <div className="dt-brand-head">
+          <span className="dt-brand-mark">DT</span>
+          <span className="dt-brand-name">Dovetail</span>
+        </div>
+        <div className="dt-brand-body">
+          <h1>让账号、权限与租户<br />收敛于一套基础框架</h1>
+          <div className="dt-brand-metrics">
+            <div><b>04</b><span>数据视角</span></div>
+            <div><b>100%</b><span>操作留痕</span></div>
+            <div><b>RBAC</b><span>权限模型</span></div>
+          </div>
+        </div>
+        <div className="dt-brand-foot">Dovetail · 可插拔工作台</div>
+      </section>
+      <section className="dt-form-pane">
+        <div className="dt-form-card">
+          <h2 className="dt-form-title">登录</h2>
+          <Form
+            form={form}
+            layout="vertical"
+            size="large"
+            requiredMark={false}
+            initialValues={{ tenantCode: defaultTenantCode ?? (target === 'portal' ? 'demo' : '') }}
+            onFinish={submit}
+          >
+            {target === 'portal' && (
+              <Form.Item name="tenantCode" label="租户编码" rules={[{ required: true, message: '请输入租户编码' }]}>
+                <Input placeholder="租户编码" autoComplete="organization" />
+              </Form.Item>
+            )}
+            <Form.Item name="username" label="登录账号" rules={[{ required: true, message: '请输入账号' }]}>
+              <Input placeholder="请输入账号" autoComplete="username" />
+            </Form.Item>
+            <Form.Item name="password" label="密码" rules={[{ required: true, message: '请输入密码' }]}>
+              <Input.Password placeholder="请输入密码" autoComplete="current-password" />
+            </Form.Item>
+            {error && <p className="dt-login-error">{error}</p>}
+            <Button variant="primary" size="md" htmlType="submit" loading={busy} className="dt-login-submit" block>
+              进入工作台
+            </Button>
+          </Form>
+          {demos.length > 0 && (
+            <div className="dt-demo-block">
+              <div className="dt-demo-title">演示账号</div>
+              <div className="dt-demo-row">
+                {demos.map((d) => (
+                  <Button key={d.label} size="sm" onClick={() => fillDemo(d)}>{d.label}</Button>
+                ))}
+              </div>
+            </div>
           )}
-          <label>账号<input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required /></label>
-          <label>密码<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required /></label>
-          {error && <p className="dt-login-error">{error}</p>}
-          <button type="submit" className="dt-btn dt-btn-primary" disabled={busy}>{busy ? '登录中…' : '登录'}</button>
-        </form>
-      </div>
+        </div>
+      </section>
     </div>
   )
 }
 
-function Layout({ options }: { options: TesseraOptions }) {
+/* ---------------------------------- 布局 ---------------------------------- */
+
+function toMenuItems(nodes: MenuNode[]): NonNullable<MenuProps['items']> {
+  const out: NonNullable<MenuProps['items']> = []
+  for (const n of nodes) {
+    if (n.type === 'directory') {
+      const children = toMenuItems(n.children || [])
+      if (children.length) out.push({ key: n.id, label: n.name, children })
+    } else if (n.type === 'menu' && n.path) {
+      out.push({ key: n.path, label: n.name })
+    }
+  }
+  return out
+}
+
+function AppLayout({ options }: { options: TesseraOptions }) {
   const auth = useAuthStore()
   const tessera = useTessera()
   const navigate = useNavigate()
   const location = useLocation()
-  const menus = flattenMenus(auth.menus)
+  const [collapsed, setCollapsed] = useState(false)
+  const items = toMenuItems(auth.menus)
+  const current = flattenMenus(auth.menus).find((m) => m.path === location.pathname)?.title
+  const userInfo = auth.userInfo
+  const tenantLabel = userInfo?.tenantName || userInfo?.tenant_name || (options.target === 'ops' ? '平台运营' : '未选择租户')
+  const roles = (userInfo as { roles?: string[] } | undefined)?.roles ?? []
 
-  function renderTree(nodes: MenuNode[]): ReactNode {
-    return nodes.map((n) => {
-      if (n.type === 'directory') {
-        return (
-          <div key={n.id} className="dt-nav-group">
-            <span className="dt-nav-group-label">{n.name}</span>
-            {renderTree(n.children || [])}
-          </div>
-        )
-      }
-      if (n.type !== 'menu' || !n.path) return null
-      const active = location.pathname === n.path
-      return (
-        <Link key={n.id} to={n.path} className={`dt-nav-item ${active ? 'dt-nav-active' : ''}`.trim()}>
-          {n.name}
-        </Link>
-      )
-    })
-  }
+  const userMenu: MenuItem[] = [
+    { key: 'username', label: userInfo?.username || '-', disabled: true },
+    { key: 'roles', label: roles.join(' / ') || userInfo?.name || '—', disabled: true },
+    { key: 'logout', label: '退出登录', danger: true, onSelect: async () => {
+      await auth.logout(tessera.api, createStrategy(options.target))
+      navigate('/login', { replace: true })
+    } },
+  ]
 
   return (
-    <div className="dt-layout">
-      <aside className="dt-side">
-        <div className="dt-side-brand"><span>DT</span><strong>{options.title}</strong></div>
-        <nav className="dt-side-nav">{renderTree(auth.menus)}</nav>
-      </aside>
-      <div className="dt-main">
-        <header className="dt-topbar">
-          <span className="dt-crumb">{menus.find((m) => m.path === location.pathname)?.title || options.title}</span>
-          <div className="dt-topbar-right">
-            <span className="dt-tenant">{auth.userInfo?.tenantName || auth.userInfo?.tenant_name || '未选租户'}</span>
-            <span className="dt-user">{auth.userInfo?.name || auth.userInfo?.username || ''}</span>
-            <button
-              type="button"
-              className="dt-btn dt-btn-text"
-              onClick={async () => {
-                await auth.logout(tessera.api, createStrategy(options.target))
-                navigate('/login', { replace: true })
-              }}
-            >
-              退出
-            </button>
+    <Layout className="dt-layout">
+      <Sider collapsible collapsed={collapsed} trigger={null} width={216} collapsedWidth={64} className="dt-sider">
+        <div className="dt-brand">
+          <span className="dt-brand-mark">DT</span>
+          {!collapsed && <span className="dt-brand-text">{options.title}</span>}
+        </div>
+        <Menu
+          theme="dark"
+          mode="inline"
+          items={items}
+          selectedKeys={[location.pathname]}
+          defaultOpenKeys={auth.menus.filter((n) => n.type === 'directory').map((n) => n.id)}
+          onClick={({ key }) => navigate(String(key))}
+        />
+        {!collapsed && <div className="dt-aside-foot">Dovetail · 可插拔工作台</div>}
+      </Sider>
+      <Layout>
+        <Header className="dt-header">
+          <div className="dt-header-left">
+            <Button variant="text" className="dt-collapse-btn" aria-label="折叠侧栏" onClick={() => setCollapsed((c) => !c)}>
+              {collapsed ? '»' : '«'}
+            </Button>
+            <span className="dt-crumb">{current || options.title}</span>
           </div>
-        </header>
-        <main className="dt-content"><Outlet /></main>
-      </div>
-    </div>
+          <div className="dt-header-right">
+            <Tag className="dt-tenant-tag">{tenantLabel}</Tag>
+            <Dropdown
+              trigger={(
+                <span className="dt-user-trigger">
+                  <Avatar size={28} className="dt-user-avatar">
+                    {(userInfo?.name || userInfo?.username || '用').slice(0, 1)}
+                  </Avatar>
+                  <span>{userInfo?.name || userInfo?.username || '用户'}</span>
+                </span>
+              )}
+              items={userMenu}
+            />
+          </div>
+        </Header>
+        <Content className="dt-content-wrap">
+          <main className="dt-content"><Outlet /></main>
+        </Content>
+      </Layout>
+    </Layout>
   )
 }
 
@@ -154,19 +232,6 @@ function PermissionGate({ permission, children }: { permission?: string | null; 
   const auth = useAuthStore()
   if (!auth.hasPermission(permission)) return <div className="dt-error-page">403 · 无访问权限</div>
   return <>{children}</>
-}
-
-function FallbackLoginPage({ options, onLogin }: {
-  options: TesseraOptions
-  onLogin: (creds: LoginCredentials) => Promise<void>
-}) {
-  return (
-    <DefaultLoginPage
-      target={options.target}
-      defaultTenantCode={options.defaultTenantCode}
-      onLogin={onLogin}
-    />
-  )
 }
 
 function AppShell({ options, api, views }: { options: TesseraOptions; api: ApiClient; views: Map<string, ComponentType> }) {
@@ -202,13 +267,13 @@ function AppShell({ options, api, views }: { options: TesseraOptions; api: ApiCl
       const CustomLogin = options.loginPage
       return <CustomLogin />
     }
-    return <FallbackLoginPage options={options} onLogin={handleLogin} />
+    return <DefaultLoginPage target={options.target} defaultTenantCode={options.defaultTenantCode} onLogin={handleLogin} />
   }
 
   return (
     <Routes>
       <Route path="/login" element={auth.token ? <Navigate to={firstPath} replace /> : renderLogin()} />
-      <Route element={auth.token ? <Layout options={options} /> : <Navigate to="/login" replace />}>
+      <Route element={auth.token ? <AppLayout options={options} /> : <Navigate to="/login" replace />}>
         {menuRoutes.map((m) => {
           const Comp = (m.permission && views.get(m.permission)) || null
           return (
@@ -233,14 +298,27 @@ function AppShell({ options, api, views }: { options: TesseraOptions; api: ApiCl
 // LoginPage 内需要 navigate，用模块级引用避免层层传参
 const navigateRef: { current: ((path: string, opts?: { replace: boolean }) => void) | null } = { current: null }
 
+interface SimpleMessageApi {
+  success: (s: string) => void
+  error: (s: string) => void
+  warning: (s: string) => void
+  info: (s: string) => void
+}
+
+/** antd message 桥：把 App.useApp() 的实例接到 ctx.notify 默认实现。 */
+function MessageBridge({ messageRef }: { messageRef: { current: SimpleMessageApi | null } }) {
+  const { message } = AntdApp.useApp()
+  useEffect(() => { messageRef.current = message as unknown as SimpleMessageApi }, [message, messageRef])
+  return null
+}
+
 /** Dovetail 宿主入口：自动装配已安装且匹配 target 的 @dovetail-dev/* 包。 */
 export function DovetailApp({ options }: { options: TesseraOptions }) {
-  const [toasts, setToasts] = useState<Array<{ id: number; message: string; type: string }>>([])
+  const messageRef = useRef<SimpleMessageApi | null>(null)
 
   useEffect(() => {
-    document.documentElement.dataset.dovetailTarget = options.target
     document.title = options.title
-  }, [options.target, options.title])
+  }, [options.title])
 
   const api = useMemo(
     () =>
@@ -264,10 +342,13 @@ export function DovetailApp({ options }: { options: TesseraOptions }) {
   )
 
   const ctx = useMemo<TesseraContext>(() => {
-    const notify = options.notify || ((message: string, type = 'info') => {
-      const id = Date.now() + Math.random()
-      setToasts((prev) => [...prev, { id, message, type }])
-      setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 3000)
+    const notify = options.notify || ((msg: string, type = 'info') => {
+      const fn = messageRef.current
+      if (!fn) return
+      if (type === 'success') fn.success(msg)
+      else if (type === 'error') fn.error(msg)
+      else if (type === 'warning') fn.warning(msg)
+      else fn.info(msg)
     })
     const confirm =
       options.confirm ||
@@ -285,10 +366,12 @@ export function DovetailApp({ options }: { options: TesseraOptions }) {
   return (
     <TesseraRuntimeContext.Provider value={ctx}>
       <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
-          <AppShell options={options} api={api} views={views} />
-        </BrowserRouter>
-        <ToastHost items={toasts} />
+        <DovetailProvider target={options.target}>
+          <MessageBridge messageRef={messageRef} />
+          <BrowserRouter>
+            <AppShell options={options} api={api} views={views} />
+          </BrowserRouter>
+        </DovetailProvider>
       </QueryClientProvider>
     </TesseraRuntimeContext.Provider>
   )

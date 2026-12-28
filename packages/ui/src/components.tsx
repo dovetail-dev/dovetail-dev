@@ -1,31 +1,45 @@
+import { Button as AntButton, Card as AntCard, Empty as AntEmpty, Input as AntInput, Select as AntSelect, Spin, Tag } from 'antd'
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
 import './components.css'
 
 type ButtonVariant = 'default' | 'primary' | 'danger' | 'text'
 type ButtonSize = 'md' | 'sm'
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
   variant?: ButtonVariant
   size?: ButtonSize
   loading?: boolean
+  /** antd 扩展：按钮 type（默认 button，防表单误提交） */
+  htmlType?: 'button' | 'submit' | 'reset'
+  /** antd 扩展：宽度铺满 */
+  block?: boolean
 }
 
-const VARIANT_CLASS: Record<ButtonVariant, string> = {
-  default: '',
-  primary: 'dt-btn-primary',
-  danger: 'dt-btn-danger',
-  text: 'dt-btn-text',
+function mapVariant(v: ButtonVariant): { type: 'default' | 'primary' | 'text'; danger?: boolean } {
+  switch (v) {
+    case 'primary': return { type: 'primary' }
+    case 'danger': return { type: 'primary', danger: true }
+    case 'text': return { type: 'text' }
+    default: return { type: 'default' }
+  }
 }
 
-export function Button({ variant = 'default', size = 'md', loading = false, className, children, disabled, ...rest }: ButtonProps) {
-  const cls = ['dt-btn', VARIANT_CLASS[variant], size === 'sm' ? 'dt-btn-sm' : '', className || '']
-    .filter(Boolean)
-    .join(' ')
+export function Button({ variant = 'default', size = 'md', loading = false, className, children, disabled, htmlType, block, ...rest }: ButtonProps) {
+  const { type, danger } = mapVariant(variant)
   return (
-    <button type="button" className={cls} disabled={disabled || loading} {...rest}>
-      {loading && <span className="dt-spinner" aria-hidden />}
+    <AntButton
+      type={type}
+      danger={danger}
+      size={size === 'sm' ? 'small' : 'middle'}
+      loading={loading}
+      disabled={disabled || loading}
+      className={className}
+      htmlType={htmlType}
+      block={block}
+      {...(rest as object)}
+    >
       {children}
-    </button>
+    </AntButton>
   )
 }
 
@@ -38,27 +52,34 @@ export function Input({ label, error, className, ...rest }: InputProps) {
   return (
     <label className="dt-field">
       {label && <span className="dt-field-label">{label}</span>}
-      <input className={`dt-input ${className || ''}`} {...rest} />
+      <AntInput size="middle" className={className} {...(rest as object)} status={error ? 'error' : undefined} />
       {error && <span className="dt-field-error">{error}</span>}
     </label>
   )
 }
 
-export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'onChange' | 'value'> {
   label?: string
   options: Array<{ label: string; value: string }>
   error?: string
+  value?: string
+  onChange?: (e: { target: { value: string } }) => void
 }
 
-export function Select({ label, options, error, className, ...rest }: SelectProps) {
+export function Select({ label, options, error, className, value, onChange, ...rest }: SelectProps) {
   return (
     <label className="dt-field">
       {label && <span className="dt-field-label">{label}</span>}
-      <select className={`dt-select ${className || ''}`} {...rest}>
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>{o.label}</option>
-        ))}
-      </select>
+      <AntSelect
+        className={className}
+        style={{ width: '100%' }}
+        value={value || undefined}
+        options={options}
+        status={error ? 'error' : undefined}
+        onChange={(v) => onChange?.({ target: { value: String(v) } })}
+        allowClear
+        {...(rest as object)}
+      />
       {error && <span className="dt-field-error">{error}</span>}
     </label>
   )
@@ -71,28 +92,36 @@ export function Card({ title, actions, children, className }: {
   className?: string
 }) {
   return (
-    <section className={`dt-card ${className || ''}`}>
-      {(title || actions) && (
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          {title && <h3 className="dt-card-title">{title}</h3>}
-          {actions}
-        </div>
-      )}
+    <AntCard
+      className={className}
+      title={title}
+      extra={actions}
+      styles={{ header: title || actions ? undefined : { display: 'none' } }}
+      variant="outlined"
+    >
       {children}
-    </section>
+    </AntCard>
   )
 }
 
 export type BadgeType = 'success' | 'warning' | 'danger' | 'info' | 'muted'
 
+const BADGE_COLOR: Record<BadgeType, string> = {
+  success: 'green',
+  warning: 'orange',
+  danger: 'red',
+  info: 'blue',
+  muted: 'default',
+}
+
 export function Badge({ type = 'muted', children }: { type?: BadgeType; children: ReactNode }) {
-  return <span className={`dt-badge dt-badge-${type}`}>{children}</span>
+  return <Tag color={BADGE_COLOR[type]}>{children}</Tag>
 }
 
 export function Spinner() {
-  return <span className="dt-spinner" role="status" aria-label="加载中" />
+  return <Spin />
 }
 
 export function Empty({ text = '暂无数据' }: { text?: string }) {
-  return <div className="dt-empty">{text}</div>
+  return <AntEmpty description={text} image={AntEmpty.PRESENTED_IMAGE_SIMPLE} />
 }

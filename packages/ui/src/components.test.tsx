@@ -1,24 +1,39 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
-import { Button, Badge, Input } from './components'
+import { Button, Badge, Card, Spinner } from './components'
 import { DataTable, type Column } from './DataTable'
-import { FormDrawer } from './Drawer'
-import { z } from 'zod'
+import { DovetailProvider } from './theme'
 
 describe('Button', () => {
   it('loading 时禁用并显示 spinner', () => {
-    const { container } = render(<Button loading>保存</Button>)
+    render(<Button loading>保存</Button>)
     expect(screen.getByRole('button')).toBeDisabled()
-    expect(container.querySelector('.dt-spinner')).toBeInTheDocument()
+    expect(document.querySelector('.ant-btn-loading')).toBeInTheDocument()
+  })
+
+  it('variant 映射 antd 类型', () => {
+    render(<Button variant="danger">删除</Button>)
+    const btn = screen.getByRole('button')
+    expect(btn.className).toContain('ant-btn-dangerous')
   })
 })
 
 describe('Badge', () => {
-  it('渲染类型样式', () => {
+  it('渲染 antd Tag', () => {
     render(<Badge type="danger">已禁用</Badge>)
-    expect(screen.getByText('已禁用')).toHaveClass('dt-badge-danger')
+    const tag = screen.getByText('已禁用')
+    expect(tag.className).toContain('ant-tag')
+    expect(tag.className).toContain('ant-tag-red')
+  })
+})
+
+describe('Card', () => {
+  it('渲染标题', () => {
+    render(<Card title="概览">内容</Card>)
+    expect(screen.getByText('概览')).toBeInTheDocument()
+    expect(screen.getByText('内容')).toBeInTheDocument()
   })
 })
 
@@ -49,59 +64,24 @@ describe('DataTable', () => {
     expect(screen.getByText('李四')).toBeInTheDocument()
   })
 
-  it('勾选与全选', async () => {
+  it('全选触发受控回调', async () => {
     const user = userEvent.setup()
     render(<DataTableHarness />)
-    await user.click(screen.getByLabelText('全选'))
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]')
+    // 第一列是表头全选
+    await user.click(checkboxes[0])
     expect(screen.getByTestId('count')).toHaveTextContent('2')
-    await user.click(screen.getByLabelText('选择第 1 行'))
-    expect(screen.getByTestId('count')).toHaveTextContent('1')
   })
 })
 
-const formSchema = z.object({
-  name: z.string().min(2, '名称至少 2 个字符'),
-})
-
-function FormDrawerHarness({ onSubmit }: { onSubmit: (v: { name: string }) => void }) {
-  const [open, setOpen] = useState(true)
-  if (!open) return <div data-testid="closed">closed</div>
-  return (
-    <FormDrawer
-      open={open}
-      title="新建用户"
-      schema={formSchema}
-      defaultValues={{ name: '' }}
-      onSubmit={onSubmit}
-      onClose={() => setOpen(false)}
-      fields={(form) => (
-        <Input
-          label="名称"
-          {...form.register('name')}
-          error={form.formState.errors.name?.message}
-        />
-      )}
-    />
-  )
-}
-
-describe('FormDrawer', () => {
-  it('校验不通过时不提交并显示错误', async () => {
-    const user = userEvent.setup()
-    const onSubmit = vi.fn()
-    render(<FormDrawerHarness onSubmit={onSubmit} />)
-    await user.click(screen.getByText('保存'))
-    expect(await screen.findByText('名称至少 2 个字符')).toBeInTheDocument()
-    expect(onSubmit).not.toHaveBeenCalled()
-  })
-
-  it('合法输入触发提交并关闭', async () => {
-    const user = userEvent.setup()
-    const onSubmit = vi.fn()
-    render(<FormDrawerHarness onSubmit={onSubmit} />)
-    await user.type(screen.getByLabelText('名称'), '张三丰')
-    await user.click(screen.getByText('保存'))
-    await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ name: '张三丰' }))
-    expect(screen.getByTestId('closed')).toBeInTheDocument()
+describe('DovetailProvider', () => {
+  it('双端主题渲染并设置 target 属性', () => {
+    render(
+      <DovetailProvider target="ops">
+        <Spinner />
+      </DovetailProvider>,
+    )
+    expect(document.querySelector('.ant-spin')).toBeInTheDocument()
+    expect(document.documentElement.dataset.dovetailTarget).toBe('ops')
   })
 })

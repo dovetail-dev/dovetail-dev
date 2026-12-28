@@ -1,5 +1,5 @@
-import { useMemo, type ReactNode } from 'react'
-import { Empty, Spinner } from './components'
+import { Table } from 'antd'
+import type { ReactNode } from 'react'
 
 export interface Column<T> {
   key: string
@@ -22,77 +22,33 @@ export interface DataTableProps<T> {
 
 export function DataTable<T>({ columns, data, rowKey, loading, emptyText, selectedKeys, onSelectedKeysChange, toolbar }: DataTableProps<T>) {
   const selectable = Boolean(onSelectedKeysChange)
-  const allSelected = useMemo(
-    () => Boolean(selectable && data.length > 0 && data.every((row, i) => selectedKeys?.includes(rowKey(row, i)))),
-    [data, rowKey, selectedKeys, selectable],
-  )
-
-  function toggleAll() {
-    if (!onSelectedKeysChange) return
-    if (allSelected) onSelectedKeysChange([])
-    else onSelectedKeysChange(data.map((row, i) => rowKey(row, i)))
-  }
-
-  function toggleRow(key: string) {
-    if (!onSelectedKeysChange || !selectedKeys) return
-    onSelectedKeysChange(
-      selectedKeys.includes(key) ? selectedKeys.filter((k) => k !== key) : [...selectedKeys, key],
-    )
-  }
-
   return (
     <div>
       {toolbar}
-      <div className="dt-table-wrap">
-        <table className="dt-table">
-          <thead>
-            <tr>
-              {selectable && (
-                <th style={{ width: 40 }}>
-                  <input type="checkbox" checked={allSelected} onChange={toggleAll} aria-label="全选" />
-                </th>
-              )}
-              {columns.map((col) => (
-                <th key={col.key} style={col.width ? { width: col.width } : undefined}>{col.title}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {loading && (
-              <tr>
-                <td colSpan={columns.length + (selectable ? 1 : 0)}>
-                  <div style={{ display: 'grid', placeItems: 'center', padding: 24 }}><Spinner /></div>
-                </td>
-              </tr>
-            )}
-            {!loading && data.length === 0 && (
-              <tr>
-                <td colSpan={columns.length + (selectable ? 1 : 0)}><Empty text={emptyText} /></td>
-              </tr>
-            )}
-            {!loading && data.map((row, index) => {
-              const key = rowKey(row, index)
-              return (
-                <tr key={key}>
-                  {selectable && (
-                    <td>
-                      <input
-                        type="checkbox"
-                        checked={selectedKeys?.includes(key) || false}
-                        onChange={() => toggleRow(key)}
-                        aria-label={`选择第 ${index + 1} 行`}
-                      />
-                    </td>
-                  )}
-                  {columns.map((col) => (
-                    <td key={col.key}>{col.render ? col.render(row, index) : String((row as Record<string, unknown>)[col.key] ?? '')}</td>
-                  ))}
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      </div>
+      <Table<T>
+        size="middle"
+        rowKey={(row) => rowKey(row, data.indexOf(row))}
+        columns={columns.map((c) => ({
+          key: c.key,
+          dataIndex: c.key,
+          title: c.title,
+          width: c.width,
+          render: c.render
+            ? (_: unknown, row: T, index: number) => c.render!(row, index)
+            : undefined,
+        }))}
+        dataSource={data}
+        loading={loading}
+        pagination={false}
+        rowSelection={selectable
+          ? {
+              selectedRowKeys: selectedKeys ?? [],
+              onChange: (keys) => onSelectedKeysChange!(keys.map(String)),
+              columnWidth: 40,
+            }
+          : undefined}
+        locale={{ emptyText }}
+      />
     </div>
   )
 }

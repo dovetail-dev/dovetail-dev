@@ -8,9 +8,9 @@
   --dovetail-text: #111827;
   --dovetail-text-muted: #6b7280;
   /* brand */
-  --dovetail-primary: #2563eb;
-  --dovetail-primary-hover: #1d4ed8;
-  --dovetail-primary-surface: #eff6ff;
+  --dovetail-primary: #3a55c6;
+  --dovetail-primary-hover: #263c9e;
+  --dovetail-primary-surface: #edf1ff;
   /* status */
   --dovetail-success: #16a34a;
   --dovetail-success-surface: #f0fdf4;
@@ -29,9 +29,9 @@
 }
 
 [data-dovetail-target='ops'] {
-  --dovetail-primary: #0e7490;
-  --dovetail-primary-hover: #155e75;
-  --dovetail-primary-surface: #ecfeff;
+  --dovetail-primary: #1f5fbf;
+  --dovetail-primary-hover: #194c99;
+  --dovetail-primary-surface: #edf3fd;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -1,12 +1,11 @@
-import * as Dialog from '@radix-ui/react-dialog'
+import { Drawer as AntDrawer } from 'antd'
 import { useForm, type DefaultValues, type FieldValues, type Resolver, type UseFormReturn } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { ZodType } from 'zod'
 import type { ReactNode } from 'react'
 import { Button } from './components'
-import './components.css'
 
-/** 侧滑抽屉：表单容器的无头实现（Radix Dialog 行为 + dt-drawer 样式）。 */
+/** 侧滑抽屉：antd Drawer 封装。 */
 export function Drawer({ open, title, onClose, children, footer }: {
   open: boolean
   title: ReactNode
@@ -15,21 +14,9 @@ export function Drawer({ open, title, onClose, children, footer }: {
   footer?: ReactNode
 }) {
   return (
-    <Dialog.Root open={open} onOpenChange={(o) => { if (!o) onClose() }}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="dt-overlay" />
-        <Dialog.Content className="dt-drawer" aria-describedby={undefined}>
-          <div className="dt-drawer-header">
-            <Dialog.Title className="dt-drawer-title">{title}</Dialog.Title>
-            <Dialog.Close asChild>
-              <Button variant="text" size="sm" aria-label="关闭">✕</Button>
-            </Dialog.Close>
-          </div>
-          <div className="dt-drawer-body">{children}</div>
-          {footer && <div className="dt-drawer-footer">{footer}</div>}
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <AntDrawer open={open} title={title} onClose={onClose} footer={footer} width={420} destroyOnHidden>
+      {children}
+    </AntDrawer>
   )
 }
 
@@ -45,7 +32,7 @@ export interface FormDrawerProps<T extends FieldValues> {
   submitText?: string
 }
 
-/** 表单抽屉：Radix Drawer + react-hook-form + zod 校验的一体化容器。 */
+/** 表单抽屉：antd Drawer + react-hook-form + zod 校验的一体化容器。 */
 export function FormDrawer<T extends FieldValues>({ open, title, schema, defaultValues, fields, onSubmit, onClose, submitText = '保存' }: FormDrawerProps<T>) {
   const form = useForm<T>({
     resolver: zodResolver(schema) as unknown as Resolver<T>,
@@ -68,7 +55,7 @@ export function FormDrawer<T extends FieldValues>({ open, title, schema, default
         onClose()
       }}
       footer={(
-        <>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
           <Button
             variant="text"
             onClick={() => {
@@ -81,7 +68,7 @@ export function FormDrawer<T extends FieldValues>({ open, title, schema, default
           <Button variant="primary" loading={form.formState.isSubmitting} onClick={() => void form.handleSubmit(handleSubmit)()}>
             {submitText}
           </Button>
-        </>
+        </div>
       )}
     >
       <form onSubmit={form.handleSubmit(handleSubmit)} noValidate>
