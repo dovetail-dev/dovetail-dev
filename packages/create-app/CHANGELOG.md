@@ -1,5 +1,11 @@
 # @dovetail-dev/create-app
 
+## 0.2.3
+
+### Patch Changes
+
+- [`e45641b`](https://github.com/dovetail-dev/dovetail-dev/commit/e45641b521f152a0aef81afccab247831986a796) - Include CHANGELOG.md and README.md in the published package (the files whitelist previously excluded them).
+
 ## 0.2.2
 
 ### Patch Changes
