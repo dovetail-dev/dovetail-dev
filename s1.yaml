@@ -1,0 +1,15 @@
+- generic [ref=f3e4]:
+  - generic [ref=f3e5]:
+    - generic [ref=f3e6]: DT
+    - generic [ref=f3e7]:
+      - strong [ref=f3e8]: Dovetail
+      - text: 统一身份认证
+  - heading "登录" [level=1] [ref=f3e9]
+  - generic [ref=f3e10]:
+    - generic [ref=f3e11]:
+      - text: 账号
+      - textbox "账号" [ref=f3e12]
+    - generic [ref=f3e13]:
+      - text: 密码
+      - textbox "密码" [ref=f3e14]
+    - button "登录" [ref=f3e15] [cursor=pointer]
