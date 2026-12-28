@@ -1,0 +1,50 @@
+{
+  "name": "@dovetail-dev/portal-task",
+  "version": "0.1.0",
+  "description": "Portal task workbench package: task dashboard, task list and detail, notifications, report generation and templates",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./manifest": "./src/manifest.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@dovetail-dev/core": "^0.5.1",
+    "@dovetail-dev/ui": "^2.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@dovetail-dev/core": "workspace:*",
+    "@dovetail-dev/ui": "workspace:*",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9.3"
+  },
+  "tessera": {
+    "package": true,
+    "targets": [
+      "portal"
+    ],
+    "permissions": [
+      "task:dashboard:view",
+      "task:list:view",
+      "notification:view",
+      "report:view",
+      "report-template:view"
+    ]
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dovetail-dev/dovetail-dev.git",
+    "directory": "packages/portal-task"
+  }
+}
