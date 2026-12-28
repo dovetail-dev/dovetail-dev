@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@dovetail-dev/core": "^0.2.1",
-    "@dovetail-dev/ui": "^1.1.0",
+    "@dovetail-dev/core": "^0.2.2",
+    "@dovetail-dev/ui": "^1.0.0",
     "@tanstack/react-query": "^5.90.12",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

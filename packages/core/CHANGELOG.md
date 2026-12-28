@@ -1,5 +1,11 @@
 # @dovetail-dev/core
 
+## 0.2.2
+
+### Patch Changes
+
+- [`fd85964`](https://github.com/dovetail-dev/dovetail-dev/commit/fd85964072e339b90f98e101002c339566f1a058) - docs site content complete: getting started, architecture, package catalog, package authoring guide, release flow
+
 ## 0.2.1
 
 ### Patch Changes
