@@ -1,0 +1,283 @@
+/* portal-system 域包样式：统一 dt-sys- / dt-dept- 前缀，颜色取 --dovetail-* token */
+.dt-sys-total {
+  white-space: nowrap;
+}
+.dt-sys-muted {
+  color: var(--dovetail-text-muted, #6b7280);
+  font-size: 12px;
+}
+.dt-sys-warn {
+  color: var(--dovetail-warning, #d97706);
+}
+.dt-sys-ok {
+  color: var(--dovetail-success, #16a34a);
+}
+.dt-sys-gap {
+  margin-bottom: 14px;
+}
+.dt-sys-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+}
+.dt-sys-owner-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dovetail-primary, #3a55c6);
+  background: var(--dovetail-primary-surface, #eef2ff);
+}
+
+/* 左侧部门树 */
+.dt-dept-tree {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.dt-dept-tree-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.dt-dept-tree-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+.dt-dept-tree-actions {
+  display: flex;
+  gap: 2px;
+}
+.dt-dept-tree-actions button {
+  border: none;
+  background: transparent;
+  color: var(--dovetail-primary, #3a55c6);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 5px;
+}
+.dt-dept-tree-actions button:hover {
+  text-decoration: underline;
+}
+.dt-dept-tree-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin-top: 8px;
+}
+.dt-dept-node {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding-right: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--dovetail-text, #111827);
+}
+.dt-dept-node:hover {
+  background: var(--dovetail-muted, #f3f4f6);
+}
+.dt-dept-node.active {
+  background: var(--dovetail-primary-surface, #eef2ff);
+  color: var(--dovetail-primary, #3a55c6);
+  font-weight: 600;
+}
+.dt-dept-caret {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--dovetail-text-muted, #6b7280);
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+  padding: 0;
+}
+.dt-dept-caret.hidden {
+  visibility: hidden;
+}
+.dt-dept-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dt-dept-empty {
+  padding: 16px 0;
+  text-align: center;
+  color: var(--dovetail-text-muted, #6b7280);
+  font-size: 12px;
+}
+
+/* 菜单管理 · 从功能添加 */
+.dt-sys-feature-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--dovetail-border, #e5e7eb);
+}
+.dt-sys-feature-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 团队成员管理 */
+.dt-sys-member-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.dt-sys-member-col {
+  min-width: 0;
+}
+.dt-sys-member-col:first-child {
+  border-right: 1px solid var(--dovetail-border, #e5e7eb);
+  padding-right: 12px;
+  max-height: 280px;
+  overflow: auto;
+}
+.dt-sys-member-heading {
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+  margin-bottom: 8px;
+}
+.dt-sys-member-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 12px;
+}
+
+/* 我的套餐 */
+.dt-sys-plan {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+.dt-sys-card {
+  background: var(--dovetail-surface, #fff);
+  border: 1px solid var(--dovetail-border, #e5e7eb);
+  border-radius: 6px;
+  padding: 20px;
+}
+.dt-sys-card h3 {
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+.dt-sys-plan-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dt-sys-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--dovetail-text-muted, #6b7280);
+}
+.dt-sys-plan-head h2 {
+  margin: 6px 0 4px;
+  font-size: 22px;
+}
+.dt-sys-plan-code {
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+}
+.dt-sys-plan-status {
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--dovetail-success, #16a34a);
+  color: var(--dovetail-success, #16a34a);
+  white-space: nowrap;
+}
+.dt-sys-plan-status.grace {
+  border-color: var(--dovetail-warning, #d97706);
+  color: var(--dovetail-warning, #d97706);
+}
+.dt-sys-plan-status.expired {
+  border-color: var(--dovetail-danger, #dc2626);
+  color: var(--dovetail-danger, #dc2626);
+}
+.dt-sys-plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  margin-top: 20px;
+}
+.dt-sys-plan-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+.dt-sys-meta-label {
+  font-size: 11px;
+  color: var(--dovetail-text-muted, #6b7280);
+}
+.dt-sys-plan-notice {
+  margin-top: 16px;
+}
+.dt-sys-quota-row {
+  margin-bottom: 16px;
+}
+.dt-sys-quota-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.dt-sys-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--dovetail-muted, #eef0f4);
+  overflow: hidden;
+}
+.dt-sys-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--dovetail-primary, #3a55c6);
+  transition: width 0.2s ease;
+}
+.dt-sys-bar-fill.danger {
+  background: var(--dovetail-danger, #dc2626);
+}
+.dt-sys-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.dt-sys-feature-card {
+  border: 1px solid var(--dovetail-border, #e5e7eb);
+  padding: 12px;
+  border-radius: 4px;
+}
+
+/* OAuth 客户端 TTL */
+.dt-sys-ttl-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.dt-sys-ttl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
