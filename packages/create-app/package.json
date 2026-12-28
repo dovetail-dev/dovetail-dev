@@ -1,0 +1,24 @@
+{
+  "name": "@dovetail-dev/create-app",
+  "version": "0.1.0",
+  "description": "Scaffold a new Dovetail host app (portal or ops) with one command: npm create @dovetail-dev/app",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-app": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dovetail-dev/dovetail-dev.git",
+    "directory": "packages/create-app"
+  }
+}
