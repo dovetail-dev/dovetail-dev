@@ -13,4 +13,9 @@ export default {
     'ops:access-log:list': OpsAccessLogs,
     'ops:error-log:list': OpsErrorLogs,
   },
+  pages: [
+    { permission: 'ops:log:list', label: '操作日志', group: '运营权限' },
+    { permission: 'ops:access-log:list', label: '访问日志', group: '运营权限' },
+    { permission: 'ops:error-log:list', label: '错误日志', group: '运营权限' },
+  ],
 } satisfies TesseraPackage

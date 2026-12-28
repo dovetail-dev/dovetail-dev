@@ -1,112 +1,125 @@
-import type { ApiClient } from '@dovetail-dev/core'
-import type { Column } from '@dovetail-dev/ui'
+import { TagBox } from '@dovetail-dev/ui'
 
-export type LogRow = Record<string, string | number | boolean | null>
-
-export interface PagedLogs {
-  items: LogRow[]
+export interface PageData<T> {
+  items: T[]
   total: number
   page: number
   size: number
 }
 
-/** 一类日志页的装配配置：数据源 + 列定义，由 manifest 按权限码挂载。 */
-export interface LogViewConfig {
+export interface OpsLog {
   id: string
-  title: string
-  fetchPage: (api: ApiClient, page: number, pageSize: number) => Promise<PagedLogs>
-  columns: Array<Column<LogRow>>
+  user_id: string | null
+  user_name: string | null
+  action: string
+  module: string | null
+  target: string | null
+  detail: string | null
+  ip: string | null
+  created_at: string
 }
 
-export const PAGE_SIZE = 20
-
-function fmtTime(v: unknown): string {
-  if (typeof v !== 'string' || !v) return '—'
-  const d = new Date(v)
-  return Number.isNaN(d.getTime()) ? v : d.toLocaleString('zh-CN', { hour12: false })
+export interface OpsLogChange {
+  target: string
+  before: unknown
+  after: unknown
 }
 
-function statusCell(code: unknown, ok: boolean) {
-  return (
-    <span className={ok ? 'dt-olog-ok' : 'dt-olog-err'}>
-      {String(code ?? '—')}
-    </span>
-  )
+export interface OpsLogDetailInfo {
+  method?: string
+  path?: string
+  status?: string
+  status_code?: number
+  duration_ms?: number
+  changes?: OpsLogChange[]
+  raw?: string
 }
 
-const operationColumns: Array<Column<LogRow>> = [
-  { key: 'created_at', title: '时间', width: 160, render: (r) => fmtTime(r.created_at) },
-  { key: 'module', title: '模块', width: 110 },
-  { key: 'action', title: '操作', width: 140 },
-  { key: 'user_name', title: '操作人', width: 120 },
-  { key: 'target', title: '对象', width: 140 },
-  { key: 'detail', title: '详情' },
-  { key: 'ip', title: 'IP', width: 120 },
+export interface OpsLogDetail extends Omit<OpsLog, 'detail'> {
+  detail: OpsLogDetailInfo | null
+}
+
+export interface OpsAccessLog {
+  id: string
+  user_id: string | null
+  username: string | null
+  method: string | null
+  path: string | null
+  summary: string | null
+  status_code: number | null
+  duration_ms: number | null
+  ip: string | null
+  user_agent: string | null
+  created_at: string
+}
+
+export interface OpsErrorLog {
+  id: string
+  user_id: string | null
+  username: string | null
+  level: string
+  error_type: string | null
+  message: string | null
+  method: string | null
+  path: string | null
+  status_code: number | null
+  ip: string | null
+  user_agent: string | null
+  created_at: string
+}
+
+export interface OpsErrorLogDetail extends OpsErrorLog {
+  stack_trace: string | null
+}
+
+export type TagTone = 'success' | 'info' | 'warning' | 'danger' | 'primary'
+
+const TONE_COLOR: Record<TagTone, string | undefined> = {
+  success: 'green',
+  info: 'blue',
+  warning: 'orange',
+  danger: 'red',
+  primary: 'blue',
+}
+
+export function ToneTag({ tone, children }: { tone: TagTone; children: string | number }) {
+  return <TagBox color={TONE_COLOR[tone]}>{children}</TagBox>
+}
+
+export function statusTone(code: number | null | undefined): TagTone {
+  if (code === null || code === undefined) return 'info'
+  if (code < 300) return 'success'
+  if (code < 400) return 'info'
+  if (code < 500) return 'warning'
+  return 'danger'
+}
+
+export function methodTone(method: string | null | undefined): TagTone {
+  switch (method) {
+    case 'GET':
+      return 'primary'
+    case 'POST':
+      return 'success'
+    case 'PUT':
+    case 'PATCH':
+      return 'warning'
+    case 'DELETE':
+      return 'danger'
+    default:
+      return 'info'
+  }
+}
+
+export function levelTone(level: string | null | undefined): TagTone {
+  if (level === 'ERROR') return 'danger'
+  if (level === 'WARN') return 'warning'
+  return 'info'
+}
+
+export const STATUS_OPTIONS = [
+  { label: '2xx 成功', value: '2xx' },
+  { label: '4xx 客户端错误', value: '4xx' },
+  { label: '5xx 服务端错误', value: '5xx' },
 ]
 
-const accessColumns: Array<Column<LogRow>> = [
-  { key: 'created_at', title: '时间', width: 160, render: (r) => fmtTime(r.created_at) },
-  { key: 'username', title: '用户', width: 120 },
-  {
-    key: 'path',
-    title: '请求',
-    render: (r) => (
-      <span className="dt-olog-mono">{String(r.method ?? '')} {String(r.path ?? '')}</span>
-    ),
-  },
-  { key: 'summary', title: '说明' },
-  {
-    key: 'status_code',
-    title: '状态码',
-    width: 90,
-    render: (r) => statusCell(r.status_code, Number(r.status_code ?? 0) < 400),
-  },
-  { key: 'ip', title: 'IP', width: 120 },
-  { key: 'duration_ms', title: '耗时', width: 80, render: (r) => `${r.duration_ms ?? '—'} ms` },
-]
-
-const errorColumns: Array<Column<LogRow>> = [
-  { key: 'created_at', title: '时间', width: 160, render: (r) => fmtTime(r.created_at) },
-  { key: 'level', title: '级别', width: 80 },
-  { key: 'error_type', title: '类型', width: 160 },
-  { key: 'message', title: '消息' },
-  {
-    key: 'path',
-    title: '请求',
-    width: 220,
-    render: (r) => (
-      <span className="dt-olog-mono">{String(r.method ?? '')} {String(r.path ?? '')}</span>
-    ),
-  },
-  {
-    key: 'status_code',
-    title: '状态码',
-    width: 90,
-    render: (r) => statusCell(r.status_code, Number(r.status_code ?? 0) < 400),
-  },
-  { key: 'username', title: '用户', width: 120 },
-]
-
-export const opsOperationLogs: LogViewConfig = {
-  id: 'ops-operation-logs',
-  title: '操作日志',
-  fetchPage: (api, page, pageSize) =>
-    api.get<PagedLogs>('api/v1/logs', { page, page_size: pageSize }),
-  columns: operationColumns,
-}
-
-export const opsAccessLogs: LogViewConfig = {
-  id: 'ops-access-logs',
-  title: '访问日志',
-  fetchPage: (api, page, pageSize) =>
-    api.get<PagedLogs>('api/v1/access-logs', { page, page_size: pageSize }),
-  columns: accessColumns,
-}
-
-export const opsErrorLogs: LogViewConfig = {
-  id: 'ops-error-logs',
-  title: '错误日志',
-  fetchPage: (api, page, pageSize) =>
-    api.get<PagedLogs>('api/v1/error-logs', { page, page_size: pageSize }),
-  columns: errorColumns,
-}
+export const METHOD_OPTIONS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map((m) => ({ label: m, value: m }))

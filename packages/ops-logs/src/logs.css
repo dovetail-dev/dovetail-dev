@@ -1,20 +1,31 @@
 /* 样式规范：dt-olog- 前缀，视觉值一律引用 --dovetail-* tokens */
-/* 页面骨架（.dt-page 面板 + flex 填充）由 ui 包 components.css 提供 */
-
-.dt-olog-total {
-  font-size: 13px;
-  color: var(--dovetail-text-muted);
-}
-
-.dt-olog-ok {
-  color: var(--dovetail-success, #16a34a);
-}
-
-.dt-olog-err {
-  color: var(--dovetail-danger, #dc2626);
-}
-
 .dt-olog-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--dovetail-font-mono, ui-monospace, Menlo, Consolas, monospace);
   font-size: 12px;
+}
+.dt-change-card {
+  margin-bottom: 14px;
+  padding: 10px;
+  border: 1px solid var(--dovetail-border, #e5e7eb);
+  border-radius: 4px;
+}
+.dt-change-target {
+  margin-bottom: 6px;
+  color: var(--dovetail-text-muted, #6b7280);
+  font-size: 11px;
+  word-break: break-all;
+}
+.dt-stack-box {
+  margin: 0;
+  padding: 10px;
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--dovetail-border, #e5e7eb);
+  border-radius: 4px;
+  background: var(--dovetail-muted, #f7f8fa);
+  font-family: var(--dovetail-font-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
 }
