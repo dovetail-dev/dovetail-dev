@@ -1,5 +1,18 @@
 # @dovetail-dev/core
 
+## 0.3.0
+
+### Minor Changes
+
+- [`d8b0f27`](https://github.com/dovetail-dev/dovetail-dev/commit/d8b0f2726b8051998af2c53073eab8dbc4ed45bd) - **ui**: migrate the component library to Ant Design 6. Radix primitives removed; all component APIs stay compatible but DOM structure and CSS class names now come from antd. New `DovetailProvider` supplies per-target antd theming (portal `#3a55c6`, ops `#1f5fbf`, dark sider) and the antd `App` context for `message`.
+
+  **core**: app shell rebuilt on antd Layout — collapsible dark sider with grouped Menu, header with collapse toggle / tenant tag / user dropdown, split-screen login page aligned with the legacy Vue design (brand pane + form pane + demo account quick-fill). Default `notify` now bridges to antd message. Theme tokens aligned to legacy palette.
+
+### Patch Changes
+
+- Updated dependencies [[`d8b0f27`](https://github.com/dovetail-dev/dovetail-dev/commit/d8b0f2726b8051998af2c53073eab8dbc4ed45bd)]:
+  - @dovetail-dev/ui@2.0.0
+
 ## 0.2.4
 
 ### Patch Changes

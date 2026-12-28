@@ -1,5 +1,13 @@
 # @dovetail-dev/ops-logs
 
+## 2.0.0
+
+### Patch Changes
+
+- Updated dependencies [[`d8b0f27`](https://github.com/dovetail-dev/dovetail-dev/commit/d8b0f2726b8051998af2c53073eab8dbc4ed45bd)]:
+  - @dovetail-dev/ui@2.0.0
+  - @dovetail-dev/core@0.3.0
+
 ## 1.1.0
 
 ### Minor Changes
