@@ -275,8 +275,8 @@ export function ReportPage() {
 
   const busyReport = Boolean(
     previewMode === 'report' &&
-      currentReport &&
-      (currentReport.status === 'queued' || currentReport.status === 'running'),
+    currentReport &&
+    (currentReport.status === 'queued' || currentReport.status === 'running'),
   )
   const pollBusy =
     rows.some((row) => row.status === 'queued' || row.status === 'running') ||

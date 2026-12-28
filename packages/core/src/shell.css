@@ -13,7 +13,13 @@ body {
 }
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
 }
 
 /* ---------------- 布局 ---------------- */
@@ -106,7 +112,7 @@ body {
   background: rgba(255, 255, 255, 0.09);
 }
 .dt-sider .ant-menu-item-selected::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   top: 25%;
@@ -411,7 +417,7 @@ body {
   overflow: hidden;
 }
 .dt-brand-pane::before {
-  content: "";
+  content: '';
   position: absolute;
   right: -90px;
   top: -70px;
@@ -421,7 +427,7 @@ body {
   border-radius: 50%;
 }
 .dt-brand-pane::after {
-  content: "";
+  content: '';
   position: absolute;
   right: -30px;
   top: 10px;
@@ -639,7 +645,7 @@ body {
 }
 .dt-social-divider::before,
 .dt-social-divider::after {
-  content: "";
+  content: '';
   flex: 1;
   height: 1px;
   background: #e5e9f1;

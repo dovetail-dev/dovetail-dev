@@ -11,7 +11,7 @@ Dovetail 是一套面向多租户 SaaS 的前端可插拔架构：宿主（porta
 
 ## 技术栈
 
-React 19（含 React Compiler）· TypeScript 5.9 · Vite 8 · pnpm workspaces + Turborepo · ky（传输层）· TanStack Query v5 · zustand · nuqs · react-hook-form + zod · Radix Primitives · react-router v7 · Vitest + Testing Library · Biome · Changesets + GitHub Packages。
+React 19（含 React Compiler）· TypeScript 5.9 · Vite 8 · pnpm workspaces + Turborepo · ky（传输层）· TanStack Query v5 · zustand · nuqs · react-hook-form + zod · Radix Primitives · react-router v7 · Vitest + Testing Library · ESLint + Prettier · Changesets + GitHub Packages。
 
 ## 一图看懂
 

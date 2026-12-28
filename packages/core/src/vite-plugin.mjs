@@ -23,7 +23,9 @@ function discoverPackages(cwd, target) {
       if (!found.has(pkg.name)) {
         found.set(pkg.name, { name: pkg.name, permissions: meta.permissions || [], targets, source })
       }
-    } catch { /* 忽略损坏的 package.json */ }
+    } catch {
+      /* 忽略损坏的 package.json */
+    }
   }
 
   let dir = path.resolve(cwd)
@@ -73,9 +75,7 @@ export function dovetailPlugin(options = {}) {
     load(id) {
       if (id !== RESOLVED_ID) return
       const target = options.target
-      const list = discoverPackages(process.cwd(), target).filter(
-        (p) => !options.exclude?.includes(p.name),
-      )
+      const list = discoverPackages(process.cwd(), target).filter((p) => !options.exclude?.includes(p.name))
       permissions = [...new Set(list.flatMap((p) => p.permissions))].sort()
       const imports = list.map((p, i) => `import p${i} from '${p.name}/manifest'`).join('\n')
       return [

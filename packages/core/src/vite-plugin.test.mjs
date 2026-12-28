@@ -47,7 +47,7 @@ describe('dovetailPlugin', () => {
     })
 
     const code = loadVirtual('portal')
-    expect(code).toContain("@dovetail-dev/portal-dashboard/manifest")
+    expect(code).toContain('@dovetail-dev/portal-dashboard/manifest')
     expect(code).not.toContain('@dovetail-dev/ops-tenant')
     expect(code).toContain('["dashboard:view"]')
   })
@@ -59,7 +59,7 @@ describe('dovetailPlugin', () => {
       permissions: ['system:user:list'],
     })
     const code = loadVirtual('portal')
-    expect(code).toContain("@dovetail-dev/portal-users/manifest")
+    expect(code).toContain('@dovetail-dev/portal-users/manifest')
   })
 
   it('closeBundle 输出带 target 后缀的权限清单', () => {

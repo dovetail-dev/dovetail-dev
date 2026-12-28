@@ -175,7 +175,7 @@
   white-space: nowrap;
 }
 .dt-task-prio::before {
-  content: "";
+  content: '';
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -837,7 +837,7 @@
   padding-left: 22px;
 }
 .dt-task-timeline::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 5px;
   top: 6px;
@@ -853,7 +853,7 @@
   padding-bottom: 0;
 }
 .dt-task-tl::before {
-  content: "";
+  content: '';
   position: absolute;
   left: -21px;
   top: 5px;
@@ -1074,7 +1074,7 @@
 .dt-task-notif.is-unread {
   background: #e2e9ff;
 }
-[data-dovetail-target="ops"] .dt-task-notif.is-unread {
+[data-dovetail-target='ops'] .dt-task-notif.is-unread {
   background: var(--dovetail-primary-surface, #edf1ff);
 }
 .dt-task-notif-check {

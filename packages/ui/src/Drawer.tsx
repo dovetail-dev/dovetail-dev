@@ -37,7 +37,7 @@ export function Drawer({
 export interface FormDrawerProps<T extends FieldValues> {
   open: boolean
   title: string
-  schema: ZodType<T, any, any>
+  schema: ZodType<T, FieldValues>
   defaultValues: DefaultValues<T>
   /** 渲染表单字段；通过 form 属性拿 register/error */
   fields: (form: UseFormReturn<T>) => ReactNode

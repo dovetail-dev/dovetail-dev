@@ -26,22 +26,22 @@ packages/portal-logs/
   "name": "@dovetail-dev/portal-logs",
   "exports": {
     ".": "./src/index.ts",
-    "./manifest": "./src/manifest.ts"
+    "./manifest": "./src/manifest.ts",
   },
   "peerDependencies": {
     "@dovetail-dev/core": "^0.2.1",
     "@dovetail-dev/ui": "^1.1.0",
     "@tanstack/react-query": "^5.90.12",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
   },
   // 构建期发现插件读取此字段过滤端与权限
   "dovetail": {
     "package": true,
     "targets": ["portal"],
-    "permissions": ["system:operation:list", "system:access:list"]
+    "permissions": ["system:operation:list", "system:access:list"],
   },
-  "publishConfig": { "registry": "https://npm.pkg.github.com" }
+  "publishConfig": { "registry": "https://npm.pkg.github.com" },
 }
 ```
 

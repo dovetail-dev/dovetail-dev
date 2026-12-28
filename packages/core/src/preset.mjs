@@ -13,13 +13,8 @@ import { dovetailPlugin } from './vite-plugin.mjs'
  */
 export function dovetailPreset(options) {
   const { target, compiler = false, ...rest } = options || {}
-  const reactOptions = compiler
-    ? { babel: { plugins: ['babel-plugin-react-compiler'] } }
-    : undefined
+  const reactOptions = compiler ? { babel: { plugins: ['babel-plugin-react-compiler'] } } : undefined
   return {
-    plugins: [
-      react(reactOptions),
-      dovetailPlugin({ target, ...rest }),
-    ],
+    plugins: [react(reactOptions), dovetailPlugin({ target, ...rest })],
   }
 }

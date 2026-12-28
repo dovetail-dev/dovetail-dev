@@ -97,9 +97,7 @@ export function DataTable<T>({
           expandable={
             tree
               ? {
-                  ...(expandedRowKeys !== undefined
-                    ? { expandedRowKeys }
-                    : { defaultExpandAllRows: true }),
+                  ...(expandedRowKeys !== undefined ? { expandedRowKeys } : { defaultExpandAllRows: true }),
                   onExpandedRowsChange: (keys) => onExpandedRowsChange?.(keys.map(String)),
                   indentSize: 20,
                 }

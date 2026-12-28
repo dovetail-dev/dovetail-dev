@@ -37,12 +37,12 @@
 
 认证差异全部收口在 `AuthStrategy` 接口，业务包不感知：
 
-| | 门户端 portal | 运营端 ops |
-|---|---|---|
-| 登录 | OAuth password grant（`/oauth/token`，form 提交，携带 `tenant_code`） | `/auth/login`（JSON） |
-| 刷新 | `grant_type=refresh_token` | `/auth/refresh` |
-| 用户信息 | `/oauth/userinfo` | `/auth/me` |
-| 租户字段 | 需要 tenantCode | 不需要 |
+|          | 门户端 portal                                                         | 运营端 ops            |
+| -------- | --------------------------------------------------------------------- | --------------------- |
+| 登录     | OAuth password grant（`/oauth/token`，form 提交，携带 `tenant_code`） | `/auth/login`（JSON） |
+| 刷新     | `grant_type=refresh_token`                                            | `/auth/refresh`       |
+| 用户信息 | `/oauth/userinfo`                                                     | `/auth/me`            |
+| 租户字段 | 需要 tenantCode                                                       | 不需要                |
 
 401 处理为 single-flight 刷新重放：并发请求只触发一次刷新，其余等待后用新 token 重放原请求；刷新失败则清凭据跳转登录。
 

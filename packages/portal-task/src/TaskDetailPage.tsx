@@ -161,11 +161,11 @@ export function TaskDetailPage() {
   const canEditProgress = detail?.status === 'in_progress' && isAssignee && canProgress && !detail?.deleted_at
   const canEditTask = Boolean(
     detail &&
-      detail.status === 'in_progress' &&
-      !detail.archived_at &&
-      !detail.deleted_at &&
-      canProgress &&
-      (isAssignee || isAssigner),
+    detail.status === 'in_progress' &&
+    !detail.archived_at &&
+    !detail.deleted_at &&
+    canProgress &&
+    (isAssignee || isAssigner),
   )
   const canEditSubtask = (row: TaskItem) =>
     canProgress &&
@@ -186,11 +186,11 @@ export function TaskDetailPage() {
   const isSubtask = Boolean(detail?.parent_task_id)
   const canManageSubtasks = Boolean(
     detail &&
-      canCreate &&
-      (isAssigner || isAssignee) &&
-      !isSubtask &&
-      !detail.archived_at &&
-      !detail.deleted_at,
+    canCreate &&
+    (isAssigner || isAssignee) &&
+    !isSubtask &&
+    !detail.archived_at &&
+    !detail.deleted_at,
   )
 
   /* ------------------------------ 进度提交 ------------------------------ */

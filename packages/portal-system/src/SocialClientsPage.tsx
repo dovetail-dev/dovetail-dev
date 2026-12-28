@@ -116,7 +116,7 @@ export function SocialClientsPage() {
       notify('请输入 Client ID', 'warning')
       return
     }
-    let extra: Record<string, unknown> = {}
+    let extra: Record<string, unknown>
     try {
       extra = JSON.parse(extraText || '{}')
     } catch {

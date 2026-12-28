@@ -177,13 +177,12 @@ function DefaultLoginPage({
   // 门户端：按租户编码拉取已启用的三方登录入口（防抖 400ms，与旧版一致）
   useEffect(() => {
     if (target !== 'portal') return
-    let timer: ReturnType<typeof setTimeout> | undefined
     const code = (tenantCodeValue || '').trim()
     if (!code) {
       setProviders([])
       return
     }
-    timer = setTimeout(() => {
+    const timer = setTimeout(() => {
       if (typeof AbortController === 'undefined') return
       api
         .get<{ items: SocialProvider[] }>('api/v1/social/providers', { tenant_code: code })
@@ -1304,7 +1303,8 @@ export function DovetailApp({ options }: { options: DovetailOptions }) {
         else if (type === 'warning') fn.warning(msg)
         else fn.info(msg)
       })
-    const confirm = options.confirm || (async ({ message }: DovetailConfirmOptions) => window.confirm(message))
+    const confirm =
+      options.confirm || (async ({ message }: DovetailConfirmOptions) => window.confirm(message))
     return {
       target: options.target,
       api,

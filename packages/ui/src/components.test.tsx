@@ -37,7 +37,10 @@ describe('Card', () => {
   })
 })
 
-interface Row { id: string; name: string }
+interface Row {
+  id: string
+  name: string
+}
 
 function DataTableHarness() {
   const [keys, setKeys] = useState<string[]>([])
@@ -52,7 +55,13 @@ function DataTableHarness() {
   return (
     <div>
       <span data-testid="count">{keys.length}</span>
-      <DataTable data={data} columns={columns} rowKey={(r) => r.id} selectedKeys={keys} onSelectedKeysChange={setKeys} />
+      <DataTable
+        data={data}
+        columns={columns}
+        rowKey={(r) => r.id}
+        selectedKeys={keys}
+        onSelectedKeysChange={setKeys}
+      />
     </div>
   )
 }

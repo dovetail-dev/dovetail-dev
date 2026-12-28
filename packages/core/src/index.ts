@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="./virtual.d.ts" />
 export * from './contracts'
 export { ApiClient, ApiError, tokenStore, type NotifyType } from './api/client'

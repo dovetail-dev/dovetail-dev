@@ -243,7 +243,26 @@ async function main() {
   writeFileSync(path.join(projectDir, 'index.html'), indexHtml)
   writeFileSync(
     path.join(projectDir, 'tsconfig.json'),
-    JSON.stringify({ extends: undefined, compilerOptions: { target: 'ES2022', lib: ['ES2022', 'DOM', 'DOM.Iterable'], module: 'ESNext', moduleResolution: 'bundler', jsx: 'react-jsx', strict: true, noEmit: true, skipLibCheck: true, verbatimModuleSyntax: true, isolatedModules: true }, include: ['src'] }, null, 2) + '\n',
+    JSON.stringify(
+      {
+        extends: undefined,
+        compilerOptions: {
+          target: 'ES2022',
+          lib: ['ES2022', 'DOM', 'DOM.Iterable'],
+          module: 'ESNext',
+          moduleResolution: 'bundler',
+          jsx: 'react-jsx',
+          strict: true,
+          noEmit: true,
+          skipLibCheck: true,
+          verbatimModuleSyntax: true,
+          isolatedModules: true,
+        },
+        include: ['src'],
+      },
+      null,
+      2,
+    ) + '\n',
   )
   writeFileSync(
     path.join(projectDir, '.npmrc'),
