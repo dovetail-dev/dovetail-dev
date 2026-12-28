@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -48,7 +48,7 @@ function storageLabel(value: number | null): string {
 
 /** 文件列表（对齐旧版 file/list）：文件筛选、上传、下载与删除。 */
 export function FileListPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canUpload = auth.hasPermission('file:upload')
   const canDownload = auth.hasPermission('file:download')
   const canDelete = auth.hasPermission('file:delete')

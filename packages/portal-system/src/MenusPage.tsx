@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   AlertBox,
   Button,
@@ -84,7 +84,7 @@ function flattenMenuOptions(nodes: MenuItem[], depth = 0, acc: Array<{ label: st
 }
 
 export function MenusPage() {
-  const { api, auth, notify, confirm, pages } = useTessera()
+  const { api, auth, notify, confirm, pages } = useDovetail()
   const canCreate = auth.hasPermission('system:menu:create')
   const canUpdate = auth.hasPermission('system:menu:update')
   const canDelete = auth.hasPermission('system:menu:delete')

@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -46,7 +46,7 @@ const CHANGE_TYPE_TEXT: Record<string, string> = {
 }
 
 export function TenantsPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('ops:tenant:create')
   const canToggle = auth.hasPermission('ops:tenant:toggle')
   const canPlan = auth.hasPermission('ops:tenant:plan')

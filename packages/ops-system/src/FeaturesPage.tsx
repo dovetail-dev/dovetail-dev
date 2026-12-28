@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -51,7 +51,7 @@ function countNodes(nodes: MenuTemplateNode[]): number {
 }
 
 export function FeaturesPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('ops:feature:create')
   const canUpdate = auth.hasPermission('ops:feature:update')
   const canPublish = auth.hasPermission('ops:feature:publish')

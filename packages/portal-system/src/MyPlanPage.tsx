@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import { AlertBox, Empty, PagePanel, formatDateTime } from '@dovetail-dev/ui'
 import { useEffect, useMemo, useState } from 'react'
 import { errorMessage } from './common'
@@ -19,7 +19,7 @@ const STATUS_TEXT: Record<string, string> = {
 }
 
 export function MyPlanPage() {
-  const { api, notify } = useTessera()
+  const { api, notify } = useDovetail()
   const [plan, setPlan] = useState<MyPlan | null>(null)
   const [loading, setLoading] = useState(false)
 

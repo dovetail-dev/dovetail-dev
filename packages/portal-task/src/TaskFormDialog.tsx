@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import { Button, FormField, ModalDialog, SelectInput, TextArea, TextInput } from '@dovetail-dev/ui'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -72,7 +72,7 @@ export function TaskFormDialog({
   onClose: () => void
   onSaved: (id: string) => void
 }) {
-  const { api, notify } = useTessera()
+  const { api, notify } = useDovetail()
   const [form, setForm] = useState<TaskForm>(EMPTY_FORM)
   const [tagInput, setTagInput] = useState('')
   const [submitting, setSubmitting] = useState(false)

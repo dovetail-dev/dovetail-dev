@@ -3,13 +3,13 @@ import type { ApiClient, NotifyType } from './api/client'
 import type { AuthState } from './auth/store'
 
 /** 应用端：同一批可选包在门户/运营宿主按 targets 选择性装配。 */
-export type TesseraTarget = 'portal' | 'ops'
+export type DovetailTarget = 'portal' | 'ops'
 
 /**
  * 页面视图映射：key 为后端权限码。
  * 路由 path 由后端菜单管理下发，包内不写死 URL。
  */
-export interface TesseraViewMap {
+export interface DovetailViewMap {
   [permission: string]: ComponentType
 }
 
@@ -17,7 +17,7 @@ export interface TesseraViewMap {
  * 非菜单子页挂载声明（对齐旧版 viewEntries.mount）：
  * 路由路径随宿主菜单配置变化，包内不写死绝对 URL。
  */
-export interface TesseraRouteMount {
+export interface DovetailRouteMount {
   /** 稳定逻辑名，如 task:detail */
   key: string
   /** 宿主菜单权限点 */
@@ -32,7 +32,7 @@ export interface TesseraRouteMount {
 }
 
 /** 默认菜单模板：仅用于后端无菜单配置时的兜底，不含 path。 */
-export interface TesseraMenuTemplate {
+export interface DovetailMenuTemplate {
   key: string
   label: string
   group: string
@@ -41,32 +41,32 @@ export interface TesseraMenuTemplate {
   order?: number
 }
 
-export type TesseraConfirmOptions = {
+export type DovetailConfirmOptions = {
   title: string
   message: string
   danger?: boolean
 }
 
 /** 页面元信息：供菜单管理页的「页面权限点」下拉与表格展示（对齐旧版 entry.ts viewGroups）。 */
-export interface TesseraPageMeta {
+export interface DovetailPageMeta {
   permission: string
   label: string
   group: string
 }
 
 /**
- * 运行时上下文：包组件通过 useTessera() 获取。
+ * 运行时上下文：包组件通过 useDovetail() 获取。
  * notify/confirm 由宿主注入实现，包内禁止直接依赖具体 UI 库。
  */
-export interface TesseraContext {
-  target: TesseraTarget
+export interface DovetailContext {
+  target: DovetailTarget
   api: ApiClient
   auth: AuthState
   notify: (message: string, type?: NotifyType) => void
-  confirm: (options: TesseraConfirmOptions) => Promise<boolean>
+  confirm: (options: DovetailConfirmOptions) => Promise<boolean>
   config: Record<string, unknown>
   /** 当前端全部已装配包声明的页面元信息（含非菜单子页） */
-  pages: TesseraPageMeta[]
+  pages: DovetailPageMeta[]
 }
 
 /**
@@ -74,31 +74,31 @@ export interface TesseraContext {
  *
  * 开发一个 Dovetail 包：
  * 1. 独立 package，包名 `@dovetail-dev/<target>-<domain>`，package.json 声明
- *    `"tessera": { "package": true, "targets": ["portal"], "permissions": [...] }`；
- * 2. exports 提供 `"./manifest"`，导出 `satisfies TesseraPackage` 的默认对象；
+ *    `"dovetail": { "package": true, "targets": ["portal"], "permissions": [...] }`；
+ * 2. exports 提供 `"./manifest"`，导出 `satisfies DovetailPackage` 的默认对象；
  * 3. peerDependencies 锁定 `@dovetail-dev/core` 与 `@dovetail-dev/ui` 兼容主版本；
  * 4. 视觉值一律用 `var(--dovetail-*)`，包内样式用 CSS Modules 或 `dt-<pkg>-` 前缀；
  * 5. 宿主构建期自动发现并按 target 装配，无需手写注册表。
  */
-export interface TesseraPackage {
+export interface DovetailPackage {
   id: string
   name: string
   version?: string
-  targets: TesseraTarget[]
-  views?: TesseraViewMap
+  targets: DovetailTarget[]
+  views?: DovetailViewMap
   /** 非菜单子页（详情页等），挂载到宿主菜单路由之下 */
-  mounts?: TesseraRouteMount[]
+  mounts?: DovetailRouteMount[]
   /** 页面元信息：页面权限点 → 中文名与分组 */
-  pages?: TesseraPageMeta[]
-  menus?: TesseraMenuTemplate[]
+  pages?: DovetailPageMeta[]
+  menus?: DovetailMenuTemplate[]
   /** 本包声明的按钮/页面权限点，构建期输出供后端对齐 */
   permissions?: string[]
-  setup?: (ctx: TesseraContext) => void
+  setup?: (ctx: DovetailContext) => void
 }
 
 /** 宿主启动配置。 */
-export interface TesseraOptions {
-  target: TesseraTarget
+export interface DovetailOptions {
+  target: DovetailTarget
   title: string
   apiBase: string
   /** OAuth client id，默认 web */
@@ -112,5 +112,5 @@ export interface TesseraOptions {
   /** 通知实现，默认轻量 toast */
   notify?: (message: string, type?: NotifyType) => void
   /** 确认框实现，默认 window.confirm */
-  confirm?: (options: TesseraConfirmOptions) => Promise<boolean>
+  confirm?: (options: DovetailConfirmOptions) => Promise<boolean>
 }

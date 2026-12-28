@@ -8,7 +8,7 @@ const RESOLVED_ID = '\0virtual:dovetail-packages'
  * 发现 scope 下的候选包：
  * 1. pnpm workspace 本地包（cwd 下的 packages/*）
  * 2. node_modules/@dovetail-dev/*（发布后安装的包）
- * 仅收集 package.json 中 tessera.package === true 的包。
+ * 仅收集 package.json 中 dovetail.package === true 的包。
  */
 function discoverPackages(cwd, target) {
   const found = new Map()
@@ -16,7 +16,7 @@ function discoverPackages(cwd, target) {
     if (!fs.existsSync(pkgFile)) return
     try {
       const pkg = JSON.parse(fs.readFileSync(pkgFile, 'utf8'))
-      const meta = pkg.tessera
+      const meta = pkg.dovetail
       if (!pkg.name || !meta?.package) return
       const targets = meta.targets || []
       if (target && targets.length && !targets.includes(target)) return
@@ -87,7 +87,7 @@ export function dovetailPlugin(options = {}) {
     closeBundle() {
       if (!options.permissionsOutput) return
       const target = options.target || 'app'
-      const out = path.resolve(options.permissionsOutput, `tessera-permissions-${target}.json`)
+      const out = path.resolve(options.permissionsOutput, `dovetail-permissions-${target}.json`)
       fs.mkdirSync(path.dirname(out), { recursive: true })
       fs.writeFileSync(out, JSON.stringify(permissions, null, 2) + '\n', 'utf8')
     },

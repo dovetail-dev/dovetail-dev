@@ -1,4 +1,4 @@
-import type { TesseraPackage } from '@dovetail-dev/core'
+import type { DovetailPackage } from '@dovetail-dev/core'
 import { PortalAccessLogs, PortalErrorLogs, PortalOperationLogs } from './views'
 
 /** 门户端日志域包：操作日志、访问日志与错误日志。 */
@@ -18,4 +18,4 @@ export default {
     { permission: 'system:access:list', label: '访问日志', group: '系统管理' },
     { permission: 'system:error:list', label: '错误日志', group: '系统管理' },
   ],
-} satisfies TesseraPackage
+} satisfies DovetailPackage

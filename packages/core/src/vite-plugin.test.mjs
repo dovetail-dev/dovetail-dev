@@ -9,10 +9,10 @@ const RESOLVED = '\0virtual:dovetail-packages'
 let tmp
 const originalCwd = process.cwd()
 
-function writePkg(dir, name, tessera) {
+function writePkg(dir, name, dovetail) {
   const pkgDir = path.join(tmp, dir)
   fs.mkdirSync(pkgDir, { recursive: true })
-  fs.writeFileSync(path.join(pkgDir, 'package.json'), JSON.stringify({ name, tessera }), 'utf8')
+  fs.writeFileSync(path.join(pkgDir, 'package.json'), JSON.stringify({ name, dovetail }), 'utf8')
   return pkgDir
 }
 
@@ -71,7 +71,7 @@ describe('dovetailPlugin', () => {
     const plugin = dovetailPlugin({ target: 'ops', permissionsOutput: tmp })
     plugin.load(RESOLVED)
     plugin.closeBundle()
-    const file = path.join(tmp, 'tessera-permissions-ops.json')
+    const file = path.join(tmp, 'dovetail-permissions-ops.json')
     expect(JSON.parse(fs.readFileSync(file, 'utf8'))).toEqual(['ops:menu:list', 'ops:role:list'])
   })
 

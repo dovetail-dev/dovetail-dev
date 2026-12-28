@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -54,7 +54,7 @@ function toTreeOptions(items: MenuItem[]): TreeOption[] {
 }
 
 export function RolesPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('system:role:create')
   const canGrant = auth.hasPermission('system:role:grant')
   const canDelete = auth.hasPermission('system:role:delete')

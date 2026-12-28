@@ -1,11 +1,11 @@
-import { useNavigate, useTessera } from '@dovetail-dev/core'
+import { useNavigate, useDovetail } from '@dovetail-dev/core'
 import { PagePanel } from '@dovetail-dev/ui'
 import { useMemo } from 'react'
 import './dashboard.css'
 
 /** 运营台概览（对齐旧版 ops-web/views/dashboard）：身份条 + 指标卡 + 管理入口。 */
 export function OpsDashboardPage() {
-  const { auth } = useTessera()
+  const { auth } = useDovetail()
   const navigate = useNavigate()
   const user = auth.userInfo
 

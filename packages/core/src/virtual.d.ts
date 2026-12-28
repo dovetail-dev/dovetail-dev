@@ -1,6 +1,6 @@
 declare module 'virtual:dovetail-packages' {
-  import type { TesseraPackage } from './contracts'
+  import type { DovetailPackage } from './contracts'
 
-  export const packages: TesseraPackage[]
+  export const packages: DovetailPackage[]
   export const declaredPermissions: string[]
 }

@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import { ModalDialog, SelectInput, formatDateTime } from '@dovetail-dev/ui'
 import { useEffect, useMemo, useState } from 'react'
 import { PRIORITY_TEXT, errorMessage, fetchMemberOptions, fetchMyTeams } from './common'
@@ -22,7 +22,7 @@ export function TaskReassignDialog({
   onClose: () => void
   onDone?: (id: string) => void
 }) {
-  const { api, notify } = useTessera()
+  const { api, notify } = useDovetail()
   const [members, setMembers] = useState<MemberOption[]>([])
   const [myTeams, setMyTeams] = useState<TeamBrief[]>([])
   const [assigneeIds, setAssigneeIds] = useState<string[]>([])

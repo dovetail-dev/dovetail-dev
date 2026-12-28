@@ -1,4 +1,4 @@
-import type { TesseraPackage } from '@dovetail-dev/core'
+import type { DovetailPackage } from '@dovetail-dev/core'
 import {
   NotificationPage,
   ReportPage,
@@ -45,4 +45,4 @@ export default {
     { permission: 'report:view', label: '报告生成', group: '任务管理' },
     { permission: 'report-template:view', label: '报告模板', group: '任务管理' },
   ],
-} satisfies TesseraPackage
+} satisfies DovetailPackage

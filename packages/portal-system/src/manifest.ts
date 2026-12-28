@@ -1,4 +1,4 @@
-import type { TesseraPackage } from '@dovetail-dev/core'
+import type { DovetailPackage } from '@dovetail-dev/core'
 import {
   DeptPage,
   MenusPage,
@@ -54,4 +54,4 @@ export default {
     { permission: 'system:model-config:view', label: '模型配置', group: '系统管理' },
     { permission: 'system:oauth-client:list', label: 'OAuth 客户端', group: '系统管理' },
   ],
-} satisfies TesseraPackage
+} satisfies DovetailPackage

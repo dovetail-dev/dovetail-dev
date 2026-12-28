@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams, useTessera } from '@dovetail-dev/core'
+import { useNavigate, useSearchParams, useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -78,7 +78,7 @@ const VIEW_OPTIONS = [
 
 /** 任务列表（对齐旧版 task/list）：目录树形任务表 + 多条件筛选 + 行内/批量操作。 */
 export function TaskListPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const routeKey = searchParams.toString()

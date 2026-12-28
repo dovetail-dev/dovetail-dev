@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import { useEffect, useRef, type ChangeEvent, type ClipboardEvent } from 'react'
 import { uploadFile } from './common'
 import './task.css'
@@ -69,7 +69,7 @@ export function RichTextEditor({
   onChange: (html: string) => void
   placeholder?: string
 }) {
-  const { api, notify } = useTessera()
+  const { api, notify } = useDovetail()
   const editorRef = useRef<HTMLDivElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const lastEmitted = useRef(value)

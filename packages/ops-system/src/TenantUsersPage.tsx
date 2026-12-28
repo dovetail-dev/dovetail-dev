@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -60,7 +60,7 @@ const EMPTY_FORM: UserForm = {
 }
 
 export function TenantUsersPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('ops:tenant-user:create')
   const canUpdate = auth.hasPermission('ops:tenant-user:update')
   const canDelete = auth.hasPermission('ops:tenant-user:delete')

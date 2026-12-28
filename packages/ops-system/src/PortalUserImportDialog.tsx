@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import { AlertBox, Button, DataTable, ModalDialog, type Column } from '@dovetail-dev/ui'
 import { useEffect, useRef, useState } from 'react'
 import { downloadBlob, errorMessage } from './common'
@@ -24,7 +24,7 @@ export function PortalUserImportDialog({
   onClose: () => void
   onDone: () => void
 }) {
-  const { api, notify } = useTessera()
+  const { api, notify } = useDovetail()
   const inputRef = useRef<HTMLInputElement>(null)
   const [submitting, setSubmitting] = useState(false)
   const [result, setResult] = useState<PortalUserBatchResult | null>(null)

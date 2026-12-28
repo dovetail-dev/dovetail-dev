@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   AlertBox,
   Button,
@@ -45,7 +45,7 @@ const EMPTY_FORM: SocialForm = {
 }
 
 export function SocialClientsPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('system:social-client:create')
   const canUpdate = auth.hasPermission('system:social-client:update')
   const canDelete = auth.hasPermission('system:social-client:delete')

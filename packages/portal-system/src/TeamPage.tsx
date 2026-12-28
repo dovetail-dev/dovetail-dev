@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -28,7 +28,7 @@ interface TeamForm {
 const EMPTY_FORM: TeamForm = { name: '', code: '', description: '', status: 'active' }
 
 export function TeamPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const me = auth.userInfo?.sub || ''
   const isTenantAdmin = (auth.userInfo?.data_scope || auth.userInfo?.dataScope) === 'tenant'
   const canCreate = auth.hasPermission('system:team:create')

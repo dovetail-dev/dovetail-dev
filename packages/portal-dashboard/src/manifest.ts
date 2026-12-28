@@ -1,4 +1,4 @@
-import type { TesseraPackage } from '@dovetail-dev/core'
+import type { DovetailPackage } from '@dovetail-dev/core'
 import { DashboardPage } from './DashboardPage'
 
 export default {
@@ -11,4 +11,4 @@ export default {
     'dashboard:view': DashboardPage,
   },
   pages: [{ permission: 'dashboard:view', label: '概览', group: '工作台' }],
-} satisfies TesseraPackage
+} satisfies DovetailPackage

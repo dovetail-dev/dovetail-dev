@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -56,7 +56,7 @@ function countAll(items: DeptItem[]): number {
 }
 
 export function DeptPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('system:dept:create')
   const canUpdate = auth.hasPermission('system:dept:update')
   const canDelete = auth.hasPermission('system:dept:delete')

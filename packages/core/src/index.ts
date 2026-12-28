@@ -11,5 +11,5 @@ export {
   type UserInfo,
 } from './auth/strategy'
 export { useAuthStore, type AuthState } from './auth/store'
-export { DovetailApp, useTessera, flattenMenus } from './shell'
+export { DovetailApp, useDovetail, flattenMenus } from './shell'
 export { useNavigate, useLocation, useParams, useSearchParams, Link } from 'react-router'

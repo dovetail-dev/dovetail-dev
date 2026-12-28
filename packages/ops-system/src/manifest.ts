@@ -1,4 +1,4 @@
-import type { TesseraPackage } from '@dovetail-dev/core'
+import type { DovetailPackage } from '@dovetail-dev/core'
 import {
   FeaturesPage,
   OpsMenusPage,
@@ -58,4 +58,4 @@ export default {
     { permission: 'ops:role:list', label: '角色管理', group: '运营权限' },
     { permission: 'ops:menu:list', label: '菜单管理', group: '运营权限' },
   ],
-} satisfies TesseraPackage
+} satisfies DovetailPackage

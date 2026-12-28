@@ -12,7 +12,7 @@
 └─────────────────────────────────────────────┘
 ```
 
-- **core**：`DovetailApp` 宿主壳（登录页、动态菜单渲染、路由、权限门、toast）、`ApiClient`（ky 之上的 token 注入、401 single-flight 刷新重放、统一信封解包）、`AuthStrategy` 双认证策略、`useTessera` 上下文、构建期发现插件与 `dovetailPreset`。
+- **core**：`DovetailApp` 宿主壳（登录页、动态菜单渲染、路由、权限门、toast）、`ApiClient`（ky 之上的 token 注入、401 single-flight 刷新重放、统一信封解包）、`AuthStrategy` 双认证策略、`useDovetail` 上下文、构建期发现插件与 `dovetailPreset`。
 - **ui**：`--dovetail-*` 设计 tokens（含 `[data-dovetail-target='ops']` 双端主题与暗色）、基础组件、DataTable、FilterBar、FormDrawer（Radix + react-hook-form + zod）。
 - **业务包**：一个业务域一个包，声明 manifest 并提供视图组件；门户端与运营端包互不依赖。
 
@@ -23,7 +23,7 @@
 1. workspace 内 `packages/*`（monorepo 开发场景）
 2. `node_modules/@dovetail-dev/*`（外部安装场景）
 
-读取每个包 `package.json` 中的 `tessera` 字段过滤端（`targets`），并收集 manifest 的 `views`（权限码 → 组件）。匹配结果生成虚拟模块 `virtual:dovetail-packages` 注入宿主，同时输出 `tessera-permissions-<target>.json` 供权限审计。
+读取每个包 `package.json` 中的 `dovetail` 字段过滤端（`targets`），并收集 manifest 的 `views`（权限码 → 组件）。匹配结果生成虚拟模块 `virtual:dovetail-packages` 注入宿主，同时输出 `dovetail-permissions-<target>.json` 供权限审计。
 
 宿主运行时流程：
 

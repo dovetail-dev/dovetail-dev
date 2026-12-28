@@ -40,12 +40,12 @@ import { ApiClient, tokenStore } from './api/client'
 import { useAuthStore } from './auth/store'
 import { createStrategy, type LoginCredentials, type MenuNode } from './auth/strategy'
 import type {
-  TesseraConfirmOptions,
-  TesseraContext,
-  TesseraOptions,
-  TesseraPackage,
-  TesseraPageMeta,
-  TesseraRouteMount,
+  DovetailConfirmOptions,
+  DovetailContext,
+  DovetailOptions,
+  DovetailPackage,
+  DovetailPageMeta,
+  DovetailRouteMount,
 } from './contracts'
 import { packages as discoveredPackages } from 'virtual:dovetail-packages'
 import './shell.css'
@@ -64,7 +64,7 @@ function flattenMenus(nodes: MenuNode[]): Array<{ path: string; permission?: str
   return out
 }
 
-function collectViews(pkgs: TesseraPackage[], target: TesseraOptions['target'], exclude: string[] = []) {
+function collectViews(pkgs: DovetailPackage[], target: DovetailOptions['target'], exclude: string[] = []) {
   const views = new Map<string, ComponentType>()
   for (const pkg of pkgs) {
     if (exclude.includes(pkg.id) || exclude.includes(pkg.name) || !pkg.targets.includes(target)) continue
@@ -73,8 +73,8 @@ function collectViews(pkgs: TesseraPackage[], target: TesseraOptions['target'], 
   return views
 }
 
-function collectMounts(pkgs: TesseraPackage[], target: TesseraOptions['target'], exclude: string[] = []) {
-  const mounts: TesseraRouteMount[] = []
+function collectMounts(pkgs: DovetailPackage[], target: DovetailOptions['target'], exclude: string[] = []) {
+  const mounts: DovetailRouteMount[] = []
   for (const pkg of pkgs) {
     if (exclude.includes(pkg.id) || exclude.includes(pkg.name) || !pkg.targets.includes(target)) continue
     mounts.push(...(pkg.mounts || []))
@@ -82,8 +82,8 @@ function collectMounts(pkgs: TesseraPackage[], target: TesseraOptions['target'],
   return mounts
 }
 
-function collectPages(pkgs: TesseraPackage[], target: TesseraOptions['target'], exclude: string[] = []) {
-  const pages: TesseraPageMeta[] = []
+function collectPages(pkgs: DovetailPackage[], target: DovetailOptions['target'], exclude: string[] = []) {
+  const pages: DovetailPageMeta[] = []
   for (const pkg of pkgs) {
     if (exclude.includes(pkg.id) || exclude.includes(pkg.name) || !pkg.targets.includes(target)) continue
     pages.push(...(pkg.pages || []))
@@ -92,7 +92,7 @@ function collectPages(pkgs: TesseraPackage[], target: TesseraOptions['target'], 
 }
 
 /** 已解析为绝对路径的子页路由（宿主菜单存在时跟随菜单路径） */
-interface ResolvedMount extends TesseraRouteMount {
+interface ResolvedMount extends DovetailRouteMount {
   /** 实际路由 pattern（绝对路径） */
   fullPath: string
   /** 高亮的宿主菜单路径 */
@@ -100,7 +100,7 @@ interface ResolvedMount extends TesseraRouteMount {
 }
 
 function resolveMounts(
-  mounts: TesseraRouteMount[],
+  mounts: DovetailRouteMount[],
   menuRoutes: Array<{ path: string; permission?: string | null; title: string }>,
 ): ResolvedMount[] {
   const out: ResolvedMount[] = []
@@ -119,11 +119,11 @@ function resolveMounts(
   return out
 }
 
-const TesseraRuntimeContext = createContext<TesseraContext | null>(null)
+const DovetailRuntimeContext = createContext<DovetailContext | null>(null)
 
-export function useTessera(): TesseraContext {
-  const ctx = useContext(TesseraRuntimeContext)
-  if (!ctx) throw new Error('useTessera must be used within DovetailApp')
+export function useDovetail(): DovetailContext {
+  const ctx = useContext(DovetailRuntimeContext)
+  if (!ctx) throw new Error('useDovetail must be used within DovetailApp')
   // auth 从 zustand store 订阅，保证 profile/menus 加载完成后业务组件重渲染
   const auth = useAuthStore()
   return { ...ctx, auth }
@@ -162,7 +162,7 @@ function DefaultLoginPage({
   api,
 }: {
   onLogin: (creds: LoginCredentials) => Promise<void>
-  target: TesseraOptions['target']
+  target: DovetailOptions['target']
   defaultTenantCode?: string
   api: ApiClient
 }) {
@@ -800,9 +800,9 @@ function TabBar({
   )
 }
 
-function AppLayout({ options, mounts = [] }: { options: TesseraOptions; mounts?: ResolvedMount[] }) {
+function AppLayout({ options, mounts = [] }: { options: DovetailOptions; mounts?: ResolvedMount[] }) {
   const auth = useAuthStore()
-  const tessera = useTessera()
+  const dovetail = useDovetail()
   const navigate = useNavigate()
   const location = useLocation()
   const queryClient = useQueryClient()
@@ -908,7 +908,7 @@ function AppLayout({ options, mounts = [] }: { options: TesseraOptions; mounts?:
     if (switching) return
     const option = auth.tenantOptions.find((item) => item.tenant_id === tenantId)
     if (!option || option.is_current) return
-    const ok = await tessera.confirm({
+    const ok = await dovetail.confirm({
       title: '切换租户',
       message: `切换到「${option.tenant_name}（${option.tenant_code}）」后，当前会话令牌将失效，菜单和权限会重新加载。`,
       danger: true,
@@ -916,7 +916,7 @@ function AppLayout({ options, mounts = [] }: { options: TesseraOptions; mounts?:
     if (!ok) return
     setSwitching(true)
     try {
-      await auth.switchTenant(tessera.api, strategy, tenantId)
+      await auth.switchTenant(dovetail.api, strategy, tenantId)
       queryClient.clear()
       setTabs([])
       setReloadVersions({})
@@ -958,13 +958,13 @@ function AppLayout({ options, mounts = [] }: { options: TesseraOptions; mounts?:
       label: '退出登录',
       danger: true,
       onSelect: async () => {
-        const ok = await tessera.confirm({
+        const ok = await dovetail.confirm({
           title: '退出登录',
           message: '确定退出登录吗？当前会话令牌将被吊销。',
           danger: true,
         })
         if (!ok) return
-        await auth.logout(tessera.api, strategy)
+        await auth.logout(dovetail.api, strategy)
         navigate('/login', { replace: true })
       },
     },
@@ -1086,7 +1086,7 @@ function AppLayout({ options, mounts = [] }: { options: TesseraOptions; mounts?:
           </main>
         </Content>
       </Layout>
-      <ProfileDrawer open={profileOpen} api={tessera.api} onClose={() => setProfileOpen(false)} />
+      <ProfileDrawer open={profileOpen} api={dovetail.api} onClose={() => setProfileOpen(false)} />
     </Layout>
   )
 }
@@ -1103,10 +1103,10 @@ function AppShell({
   views,
   mounts,
 }: {
-  options: TesseraOptions
+  options: DovetailOptions
   api: ApiClient
   views: Map<string, ComponentType>
-  mounts: TesseraRouteMount[]
+  mounts: DovetailRouteMount[]
 }) {
   const auth = useAuthStore()
   const [ready, setReady] = useState(false)
@@ -1257,7 +1257,7 @@ function MessageBridge({ messageRef }: { messageRef: { current: SimpleMessageApi
 }
 
 /** Dovetail 宿主入口：自动装配已安装且匹配 target 的 @dovetail-dev/* 包。 */
-export function DovetailApp({ options }: { options: TesseraOptions }) {
+export function DovetailApp({ options }: { options: DovetailOptions }) {
   const messageRef = useRef<SimpleMessageApi | null>(null)
 
   useEffect(() => {
@@ -1277,15 +1277,15 @@ export function DovetailApp({ options }: { options: TesseraOptions }) {
     [options.apiBase, options.clientId, options.target],
   )
   const views = useMemo(
-    () => collectViews(discoveredPackages as TesseraPackage[], options.target, options.exclude),
+    () => collectViews(discoveredPackages as DovetailPackage[], options.target, options.exclude),
     [options.target, options.exclude],
   )
   const mounts = useMemo(
-    () => collectMounts(discoveredPackages as TesseraPackage[], options.target, options.exclude),
+    () => collectMounts(discoveredPackages as DovetailPackage[], options.target, options.exclude),
     [options.target, options.exclude],
   )
   const pages = useMemo(
-    () => collectPages(discoveredPackages as TesseraPackage[], options.target, options.exclude),
+    () => collectPages(discoveredPackages as DovetailPackage[], options.target, options.exclude),
     [options.target, options.exclude],
   )
   const queryClient = useMemo(
@@ -1293,7 +1293,7 @@ export function DovetailApp({ options }: { options: TesseraOptions }) {
     [],
   )
 
-  const ctx = useMemo<TesseraContext>(() => {
+  const ctx = useMemo<DovetailContext>(() => {
     const notify =
       options.notify ||
       ((msg: string, type = 'info') => {
@@ -1304,7 +1304,7 @@ export function DovetailApp({ options }: { options: TesseraOptions }) {
         else if (type === 'warning') fn.warning(msg)
         else fn.info(msg)
       })
-    const confirm = options.confirm || (async ({ message }: TesseraConfirmOptions) => window.confirm(message))
+    const confirm = options.confirm || (async ({ message }: DovetailConfirmOptions) => window.confirm(message))
     return {
       target: options.target,
       api,
@@ -1317,7 +1317,7 @@ export function DovetailApp({ options }: { options: TesseraOptions }) {
   }, [api, options.confirm, options.notify, options.target, pages])
 
   return (
-    <TesseraRuntimeContext.Provider value={ctx}>
+    <DovetailRuntimeContext.Provider value={ctx}>
       <QueryClientProvider client={queryClient}>
         <DovetailProvider target={options.target}>
           <MessageBridge messageRef={messageRef} />
@@ -1326,7 +1326,7 @@ export function DovetailApp({ options }: { options: TesseraOptions }) {
           </BrowserRouter>
         </DovetailProvider>
       </QueryClientProvider>
-    </TesseraRuntimeContext.Provider>
+    </DovetailRuntimeContext.Provider>
   )
 }
 

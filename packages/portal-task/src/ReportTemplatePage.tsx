@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -37,7 +37,7 @@ const SCOPE_RADIO = [
 
 /** 报告模板（对齐旧版 report/template）：模板上传/编辑/删除、预览与打印。 */
 export function ReportTemplatePage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const isAdmin = auth.hasPermission('system:model-config:view')
   const canCreate = auth.hasPermission('report-template:create')
   const canUpdate = auth.hasPermission('report-template:update')

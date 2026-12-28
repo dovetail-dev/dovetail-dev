@@ -1,4 +1,4 @@
-import { useNavigate, useParams, useTessera } from '@dovetail-dev/core'
+import { useNavigate, useParams, useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -56,7 +56,7 @@ function tlClass(log: TaskLog): string {
 
 /** 任务详情（对齐旧版 task/detail）：子任务清单、任务附件、时间线、进展编辑与侧栏信息。 */
 export function TaskDetailPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const { taskId = '' } = useParams()
   const navigate = useNavigate()
   const me = auth.userInfo?.sub ?? ''

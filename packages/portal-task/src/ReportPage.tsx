@@ -1,4 +1,4 @@
-import { useSearchParams, useTessera } from '@dovetail-dev/core'
+import { useSearchParams, useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -101,7 +101,7 @@ interface GenForm {
 
 /** 报告生成（对齐旧版 report）：左侧生成配置 + 预览面板（模板结构/生成正文）+ 历史报告列表与轮询。 */
 export function ReportPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const [searchParams] = useSearchParams()
   const reportIdParam = searchParams.get('reportId') || ''
 

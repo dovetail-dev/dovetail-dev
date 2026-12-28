@@ -1,4 +1,4 @@
-import { useNavigate, useTessera } from '@dovetail-dev/core'
+import { useNavigate, useDovetail } from '@dovetail-dev/core'
 import { Button, PagePanel, Spinner, ToolbarSpacer, formatDateTime } from '@dovetail-dev/ui'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Pager, Seg, TotalHint, errorMessage, reportPagePath, taskDetailPath } from './common'
@@ -26,7 +26,7 @@ const KIND_LABEL: Record<string, string> = Object.fromEntries(KINDS.map((k) => [
 
 /** 消息中心（对齐旧版 notification）：已读/未读与类型筛选 + 批量已读 + 点击跳转任务或报告。 */
 export function NotificationPage() {
-  const { api, auth, notify } = useTessera()
+  const { api, auth, notify } = useDovetail()
   const navigate = useNavigate()
   const canRead = auth.hasPermission('notification:read')
 

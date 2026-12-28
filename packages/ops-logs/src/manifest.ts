@@ -1,4 +1,4 @@
-import type { TesseraPackage } from '@dovetail-dev/core'
+import type { DovetailPackage } from '@dovetail-dev/core'
 import { OpsAccessLogs, OpsErrorLogs, OpsOperationLogs } from './views'
 
 /** 运营端日志域包：操作日志、访问日志与错误日志。 */
@@ -18,4 +18,4 @@ export default {
     { permission: 'ops:access-log:list', label: '访问日志', group: '运营权限' },
     { permission: 'ops:error-log:list', label: '错误日志', group: '运营权限' },
   ],
-} satisfies TesseraPackage
+} satisfies DovetailPackage

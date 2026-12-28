@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -58,7 +58,7 @@ function limitLabel(value: number): string {
 }
 
 export function PlansPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('ops:plan:create')
   const canUpdate = auth.hasPermission('ops:plan:update')
   const canToggle = auth.hasPermission('ops:plan:toggle')

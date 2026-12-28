@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -102,7 +102,7 @@ function SearchRow({
 /* ------------------------------ 操作日志 ------------------------------ */
 
 export function OpsOperationLogs() {
-  const { api } = useTessera()
+  const { api } = useDovetail()
   const [page, setPage] = useState(1)
   const [size, setSize] = useState(20)
   const [keyword, setKeyword] = useState('')
@@ -267,7 +267,7 @@ export function OpsOperationLogs() {
 /* ------------------------------ 访问日志 ------------------------------ */
 
 export function OpsAccessLogs() {
-  const { api } = useTessera()
+  const { api } = useDovetail()
   const [page, setPage] = useState(1)
   const [size, setSize] = useState(20)
   const [keyword, setKeyword] = useState('')
@@ -450,7 +450,7 @@ export function OpsAccessLogs() {
 /* ------------------------------ 错误日志 ------------------------------ */
 
 export function OpsErrorLogs() {
-  const { api } = useTessera()
+  const { api } = useDovetail()
   const [page, setPage] = useState(1)
   const [size, setSize] = useState(20)
   const [keyword, setKeyword] = useState('')

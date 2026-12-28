@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -66,7 +66,7 @@ function configSummary(row: FileConfigItem): string {
 
 /** 文件配置（对齐旧版 file/config）：存储配置增删改与设为主配置。 */
 export function FileConfigPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('file:config:create')
   const canUpdate = auth.hasPermission('file:config:update')
   const canDelete = auth.hasPermission('file:config:delete')

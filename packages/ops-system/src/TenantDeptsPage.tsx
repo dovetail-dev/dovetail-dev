@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -40,7 +40,7 @@ interface DeptForm {
 const EMPTY_FORM: DeptForm = { name: '', parent_id: null, leader_id: null, sort: 0 }
 
 export function TenantDeptsPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('ops:tenant-dept:create')
   const canUpdate = auth.hasPermission('ops:tenant-dept:update')
   const canDelete = auth.hasPermission('ops:tenant-dept:delete')

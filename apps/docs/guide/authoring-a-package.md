@@ -36,7 +36,7 @@ packages/portal-logs/
     "react-dom": "^19.0.0"
   },
   // 构建期发现插件读取此字段过滤端与权限
-  "tessera": {
+  "dovetail": {
     "package": true,
     "targets": ["portal"],
     "permissions": ["system:operation:list", "system:access:list"]
@@ -48,7 +48,7 @@ packages/portal-logs/
 ## 3. manifest：装配清单
 
 ```ts
-import type { TesseraPackage } from '@dovetail-dev/core'
+import type { DovetailPackage } from '@dovetail-dev/core'
 import { PortalOperationLogs, PortalAccessLogs } from './views'
 
 export default {
@@ -62,20 +62,20 @@ export default {
     'system:operation:list': PortalOperationLogs,
     'system:access:list': PortalAccessLogs,
   },
-} satisfies TesseraPackage
+} satisfies DovetailPackage
 ```
 
 ## 4. 视图组件
 
-视图是普通 React 组件，通过 `useTessera()` 拿到上下文（api、auth、notify、confirm、target）：
+视图是普通 React 组件，通过 `useDovetail()` 拿到上下文（api、auth、notify、confirm、target）：
 
 ```tsx
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import { DataTable } from '@dovetail-dev/ui'
 import { useQuery } from '@tanstack/react-query'
 
 export function PortalOperationLogs() {
-  const { api } = useTessera()
+  const { api } = useDovetail()
   const query = useQuery({
     queryKey: ['portal-logs', 'operation', page],
     queryFn: () => api.get<PagedLogs>('api/v1/logs/operations', { page, page_size: PAGE_SIZE }),
@@ -86,7 +86,7 @@ export function PortalOperationLogs() {
 
 要点：
 
-- **网络一律走 `useTessera().api`**（token 注入、401 刷新重放、信封解包已内置），不要自己 fetch/axios；
+- **网络一律走 `useDovetail().api`**（token 注入、401 刷新重放、信封解包已内置），不要自己 fetch/axios；
 - 数据获取用 TanStack Query；表单用 react-hook-form + zod；抽屉用 ui 的 `FormDrawer`；
 - 样式文件用独立前缀（如 `dt-plog-`），视觉值引用 `--dovetail-*` tokens，禁止硬编码颜色。
 
@@ -98,6 +98,6 @@ export function PortalOperationLogs() {
 
 ## 6. 注意事项
 
-- 权限码以后端菜单/权限点为准，`tessera.permissions` 要与后端一致；
+- 权限码以后端菜单/权限点为准，`dovetail.permissions` 要与后端一致；
 - 同一包可以注册多个权限码视图；一个包只服务一个端（`targets` 单端）；
 - 未登录直接访问深链会被重定向到 `/login`，登录后回到首个可访问页面。

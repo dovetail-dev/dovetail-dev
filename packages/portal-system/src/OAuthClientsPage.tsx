@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -62,7 +62,7 @@ const EMPTY_FORM: ClientForm = {
 }
 
 export function OAuthClientsPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('system:oauth-client:create')
   const canUpdate = auth.hasPermission('system:oauth-client:update')
   const canDelete = auth.hasPermission('system:oauth-client:delete')

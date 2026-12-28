@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   AutoCompleteInput,
   Button,
@@ -61,7 +61,7 @@ function buildTree(flat: OpsMenuItem[]): OpsMenuItem[] {
 }
 
 export function OpsMenusPage() {
-  const { api, auth, notify, confirm, pages } = useTessera()
+  const { api, auth, notify, confirm, pages } = useDovetail()
   const canCreate = auth.hasPermission('ops:menu:create')
   const canUpdate = auth.hasPermission('ops:menu:update')
   const canDelete = auth.hasPermission('ops:menu:delete')

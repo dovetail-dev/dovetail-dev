@@ -1,4 +1,4 @@
-import { useNavigate, useTessera } from '@dovetail-dev/core'
+import { useNavigate, useDovetail } from '@dovetail-dev/core'
 import { Button, NumberInput, PagePanel, Spinner } from '@dovetail-dev/ui'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Seg, errorMessage, findMenuPath, taskDetailPath } from './common'
@@ -20,7 +20,7 @@ function riskNote(item: RiskItem): string {
 
 /** 任务仪表盘（对齐旧版 task/dashboard）：指标卡钻取 + 进度趋势 + 风险预警 + 团队负载。 */
 export function TaskDashboardPage() {
-  const { api, auth, notify } = useTessera()
+  const { api, auth, notify } = useDovetail()
   const navigate = useNavigate()
   const [data, setData] = useState<DashboardData | null>(null)
   const [loading, setLoading] = useState(false)

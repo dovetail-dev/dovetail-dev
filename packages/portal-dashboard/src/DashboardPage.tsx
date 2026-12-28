@@ -1,11 +1,11 @@
-import { useNavigate, useTessera } from '@dovetail-dev/core'
+import { useNavigate, useDovetail } from '@dovetail-dev/core'
 import { AlertBox, PagePanel } from '@dovetail-dev/ui'
 import { useMemo } from 'react'
 import './dashboard.css'
 
 /** 工作台概览（对齐旧版 portal-web/views/dashboard）：身份条 + 指标卡 + 管理入口。 */
 export function DashboardPage() {
-  const { auth } = useTessera()
+  const { auth } = useDovetail()
   const navigate = useNavigate()
 
   const pageCount = useMemo(() => {

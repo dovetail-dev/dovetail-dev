@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -48,7 +48,7 @@ interface RoleForm {
 const EMPTY_FORM: RoleForm = { name: '', code: '', description: '', menu_ids: [] }
 
 export function OpsRolesPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('ops:role:create')
   const canUpdate = auth.hasPermission('ops:role:update')
   const canDelete = auth.hasPermission('ops:role:delete')

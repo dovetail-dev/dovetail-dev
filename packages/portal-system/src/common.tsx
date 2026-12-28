@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   Pagination,
@@ -132,7 +132,7 @@ export function DeptTree({
   value: string | null
   onChange: (id: string | null) => void
 }) {
-  const { api } = useTessera()
+  const { api } = useDovetail()
   const [tree, setTree] = useState<DeptItem[]>([])
   const [filter, setFilter] = useState('')
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})

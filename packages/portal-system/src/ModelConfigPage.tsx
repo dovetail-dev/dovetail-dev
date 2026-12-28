@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   DataTable,
@@ -50,7 +50,7 @@ const EMPTY_FORM: ModelForm = {
 }
 
 export function ModelConfigPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('system:model-config:create')
   const canUpdate = auth.hasPermission('system:model-config:update')
   const canDelete = auth.hasPermission('system:model-config:delete')

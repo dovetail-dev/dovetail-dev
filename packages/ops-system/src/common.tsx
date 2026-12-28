@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   Button,
   Pagination,
@@ -160,7 +160,7 @@ export function excludeSubtree<T extends { id: string; children?: T[] }>(items: 
 
 /** 拉取全部租户（一次取 200 条），默认选中第一个启用租户 */
 export function useTenants() {
-  const { api, notify } = useTessera()
+  const { api, notify } = useDovetail()
   const [tenants, setTenants] = useState<TenantItem[]>([])
   const [tenantId, setTenantId] = useState('')
 
@@ -227,7 +227,7 @@ export function DeptTree({
   value: string | null
   onChange: (id: string | null) => void
 }) {
-  const { api } = useTessera()
+  const { api } = useDovetail()
   const [tree, setTree] = useState<TenantDeptNode[]>([])
   const [filter, setFilter] = useState('')
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})

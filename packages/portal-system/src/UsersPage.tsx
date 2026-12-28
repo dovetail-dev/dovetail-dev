@@ -1,4 +1,4 @@
-import { useTessera } from '@dovetail-dev/core'
+import { useDovetail } from '@dovetail-dev/core'
 import {
   AlertBox,
   Button,
@@ -49,7 +49,7 @@ interface InviteForm {
 const EMPTY_EDIT: EditForm = { status: 'active', dept_id: null, position_id: null, role_ids: [] }
 
 export function UsersPage() {
-  const { api, auth, notify, confirm } = useTessera()
+  const { api, auth, notify, confirm } = useDovetail()
   const canCreate = auth.hasPermission('system:user:create')
   const canUpdate = auth.hasPermission('system:user:update')
   const canToggle = auth.hasPermission('system:user:toggle')
