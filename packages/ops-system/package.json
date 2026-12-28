@@ -1,0 +1,56 @@
+{
+  "name": "@dovetail-dev/ops-system",
+  "version": "0.1.0",
+  "description": "Ops console platform package: tenants, plans, features, tenant org, ops permissions, portal users and OAuth clients",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./manifest": "./src/manifest.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@dovetail-dev/core": "^0.5.1",
+    "@dovetail-dev/ui": "^2.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@dovetail-dev/core": "workspace:*",
+    "@dovetail-dev/ui": "workspace:*",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9.3"
+  },
+  "tessera": {
+    "package": true,
+    "targets": [
+      "ops"
+    ],
+    "permissions": [
+      "ops:tenant:list",
+      "ops:plan:list",
+      "ops:feature:list",
+      "ops:tenant-user:list",
+      "ops:tenant-dept:list",
+      "ops:tenant-position:list",
+      "ops:user:list",
+      "ops:role:list",
+      "ops:menu:list",
+      "ops:portal-user:list",
+      "ops:oauth-client:list"
+    ]
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dovetail-dev/dovetail-dev.git",
+    "directory": "packages/ops-system"
+  }
+}
