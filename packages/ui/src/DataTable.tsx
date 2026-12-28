@@ -27,6 +27,10 @@ export interface DataTableProps<T> {
   size?: 'small' | 'middle'
   /** 树形表格：数据行以 children 嵌套，默认展开全部 */
   tree?: boolean
+  /** 树形展开行（受控）；不传时默认展开全部 */
+  expandedRowKeys?: string[]
+  /** 树形展开行变化回调 */
+  onExpandedRowsChange?: (keys: string[]) => void
   /** 树形勾选不级联（对齐旧版 el-table 逐行勾选） */
   checkStrictly?: boolean
   /** 行点击（选中当前行等场景） */
@@ -48,6 +52,8 @@ export function DataTable<T>({
   bordered = true,
   size = 'small',
   tree = false,
+  expandedRowKeys,
+  onExpandedRowsChange,
   checkStrictly = false,
   onRowClick,
   rowClassName,
@@ -88,7 +94,17 @@ export function DataTable<T>({
               : undefined
           }
           locale={{ emptyText }}
-          expandable={tree ? { defaultExpandAllRows: true, indentSize: 20 } : undefined}
+          expandable={
+            tree
+              ? {
+                  ...(expandedRowKeys !== undefined
+                    ? { expandedRowKeys }
+                    : { defaultExpandAllRows: true }),
+                  onExpandedRowsChange: (keys) => onExpandedRowsChange?.(keys.map(String)),
+                  indentSize: 20,
+                }
+              : undefined
+          }
           rowClassName={rowClassName ? (row) => rowClassName(row) ?? '' : undefined}
           onRow={
             onRowClick
