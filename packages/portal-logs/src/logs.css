@@ -1,31 +1,7 @@
 /* 样式规范：dt-plog- 前缀，视觉值一律引用 --dovetail-* tokens */
-.dt-plog {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.dt-plog-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.dt-plog-head h3 {
-  margin: 0;
-  font-size: 16px;
-  color: var(--dovetail-text);
-}
+/* 页面骨架（.dt-page 面板 + flex 填充）由 ui 包 components.css 提供 */
 
 .dt-plog-total {
-  font-size: 13px;
-  color: var(--dovetail-text-muted);
-}
-
-.dt-plog-pager {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   font-size: 13px;
   color: var(--dovetail-text-muted);
 }

@@ -1,5 +1,6 @@
 import { Table } from 'antd'
 import type { ReactNode } from 'react'
+import './components.css'
 
 export interface Column<T> {
   key: string
@@ -23,32 +24,34 @@ export interface DataTableProps<T> {
 export function DataTable<T>({ columns, data, rowKey, loading, emptyText, selectedKeys, onSelectedKeysChange, toolbar }: DataTableProps<T>) {
   const selectable = Boolean(onSelectedKeysChange)
   return (
-    <div>
-      {toolbar}
-      <Table<T>
-        size="middle"
-        rowKey={(row) => rowKey(row, data.indexOf(row))}
-        columns={columns.map((c) => ({
-          key: c.key,
-          dataIndex: c.key,
-          title: c.title,
-          width: c.width,
-          render: c.render
-            ? (_: unknown, row: T, index: number) => c.render!(row, index)
-            : undefined,
-        }))}
-        dataSource={data}
-        loading={loading}
-        pagination={false}
-        rowSelection={selectable
-          ? {
-              selectedRowKeys: selectedKeys ?? [],
-              onChange: (keys) => onSelectedKeysChange!(keys.map(String)),
-              columnWidth: 40,
-            }
-          : undefined}
-        locale={{ emptyText }}
-      />
+    <div className="dt-dtable">
+      {toolbar && <div className="dt-dtable-toolbar">{toolbar}</div>}
+      <div className="dt-dtable-body">
+        <Table<T>
+          size="middle"
+          rowKey={(row) => rowKey(row, data.indexOf(row))}
+          columns={columns.map((c) => ({
+            key: c.key,
+            dataIndex: c.key,
+            title: c.title,
+            width: c.width,
+            render: c.render
+              ? (_: unknown, row: T, index: number) => c.render!(row, index)
+              : undefined,
+          }))}
+          dataSource={data}
+          loading={loading}
+          pagination={false}
+          rowSelection={selectable
+            ? {
+                selectedRowKeys: selectedKeys ?? [],
+                onChange: (keys) => onSelectedKeysChange!(keys.map(String)),
+                columnWidth: 40,
+              }
+            : undefined}
+          locale={{ emptyText }}
+        />
+      </div>
     </div>
   )
 }

@@ -386,7 +386,7 @@ function AppShell({ options, api, views }: { options: TesseraOptions; api: ApiCl
     navigateRef.current?.(next === '/' ? firstPath : next, { replace: true })
   }, [api, strategy, auth, firstPath])
 
-  if (!ready) return <div className="dt-boot"><Spin tip="正在加载工作台…" /></div>
+  if (!ready) return <div className="dt-boot"><Spin description="正在加载工作台…" /></div>
 
   const renderLogin = (): ReactNode => {
     if (options.loginPage) {

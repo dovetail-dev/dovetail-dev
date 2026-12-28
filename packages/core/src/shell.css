@@ -1,9 +1,13 @@
 /* Dovetail 壳样式：antd 承担组件样式，这里只做布局壳与登录页分屏视觉 */
 
+/* 一屏式布局：html/body/挂载点撑满视口，整页不出现 body 级滚动 */
+html, body, #root { height: 100%; }
 body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
 
 /* ---------------- 布局 ---------------- */
-.dt-layout { min-height: 100vh; }
+.dt-layout { height: 100vh; overflow: hidden; }
+/* 右侧纵向 Layout：头部 / 页签条 / 内容区三段 flex 布局 */
+.dt-layout > .ant-layout { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
 .dt-sider { display: flex; flex-direction: column; }
 .dt-sider > .ant-layout-sider-children { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .dt-brand {
@@ -25,27 +29,110 @@ body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang S
 }
 .dt-brand-text { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 0.02em; white-space: nowrap; }
 .dt-sider .ant-menu { border-inline-end: none; flex: 1; overflow-y: auto; overflow-x: hidden; }
+/* 侧栏菜单圆角胶囊化（设计稿「侧边栏圆润化」）：菜单项左右内缩 + 8px 圆角，选中指示条为内缩胶囊 */
+.dt-sider .ant-menu-item,
+.dt-sider .ant-menu-submenu-title { margin-inline: 10px; width: calc(100% - 20px); border-radius: 8px; }
+.dt-sider .ant-menu-item-selected { background: rgba(255, 255, 255, 0.09); }
+.dt-sider .ant-menu-item-selected::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 25%;
+  width: 3px; height: 50%;
+  border-radius: 2px;
+  background: var(--dovetail-primary, #3a55c6);
+}
 .dt-aside-foot { padding: 14px 18px; font-size: 12px; color: rgba(255, 255, 255, 0.45); white-space: nowrap; }
 
-.dt-header { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid #e5e9f1; }
+.dt-header { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid var(--dovetail-border, #e5e7eb); flex-shrink: 0; }
 .dt-header-left { display: flex; align-items: center; gap: 10px; }
 .dt-collapse-btn { font-size: 16px; font-weight: 600; }
-.dt-crumb { font-size: 14px; font-weight: 500; color: #121a2b; }
+.dt-crumb { font-size: 14px; font-weight: 500; color: var(--dovetail-text, #121a2b); }
 .dt-header-right { display: flex; align-items: center; gap: 14px; }
 .dt-tenant-tag { margin-inline-end: 0; }
-.dt-user-trigger { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; color: #39455e; }
+.dt-user-trigger { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; color: var(--dovetail-text-muted, #39455e); }
 .dt-user-avatar { background: var(--dovetail-primary, #3a55c6); color: #fff; font-weight: 600; }
-.dt-content-wrap { min-height: 0; }
-.dt-content { padding: 16px 20px 20px; }
-.dt-tabbar { background: #fff; border-bottom: 1px solid #e5e9f1; padding: 6px 12px 0; }
-.dt-tabbar .ant-tabs-nav { margin: 0; }
-.dt-tabbar .ant-tabs-tab { padding: 5px 14px !important; font-size: 13px; }
+
+/* 页签条：40px 高的标签式页签，激活项浅底 + 主色下划线（对齐旧版） */
+.dt-tabbar {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 12px;
+  background: var(--dovetail-surface, #fff);
+  border-bottom: 1px solid var(--dovetail-border, #e5e7eb);
+  overflow: hidden;
+}
+.dt-tabbar .ant-tabs { height: 100%; }
+.dt-tabbar .ant-tabs-nav { margin: 0; padding: 0; height: 100%; }
+.dt-tabbar .ant-tabs-nav::before { content: none; }
+.dt-tabbar .ant-tabs-nav-wrap { height: 100%; }
+.dt-tabbar .ant-tabs-nav-list { height: 100%; align-items: stretch; }
+.dt-tabbar .ant-tabs-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border: none;
+  border-radius: 0;
+  border-right: 1px solid var(--dovetail-border, #e5e7eb);
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font-size: 12px;
+  color: var(--dovetail-text-muted, #6b7280);
+  transition: none;
+}
+.dt-tabbar .ant-tabs-tab:first-child { border-left: 1px solid var(--dovetail-border, #e5e7eb); }
+.dt-tabbar .ant-tabs-tab .ant-tabs-tab-btn { color: inherit; height: 100%; display: flex; align-items: center; }
+.dt-tabbar .ant-tabs-tab:hover { color: var(--dovetail-text, #111827); background: var(--dovetail-muted, #f0f1f4); }
+.dt-tabbar .ant-tabs-tab-active {
+  color: var(--dovetail-primary, #3a55c6);
+  background: var(--dovetail-muted, #f0f1f4);
+  border-bottom-color: var(--dovetail-primary, #3a55c6);
+  font-weight: 600;
+}
+.dt-tabbar .ant-tabs-tab-active:hover { color: var(--dovetail-primary, #3a55c6); }
+.dt-tabbar .ant-tabs-tab-active .ant-tabs-tab-btn { color: var(--dovetail-primary, #3a55c6); }
+.dt-tabbar .ant-tabs-ink-bar { display: none; }
+/* 关闭按钮常显（对齐旧版：非激活页签也有关闭 ×） */
+.dt-tabbar .ant-tabs-tab-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 4px;
+  font-size: 11px;
+  border-radius: 50%;
+  color: inherit;
+  opacity: 0.6;
+}
+.dt-tabbar .ant-tabs-tab-remove:hover { background: var(--dovetail-primary-surface, #edf1ff); opacity: 1; }
+.dt-tabbar .ant-tabs-extra-content {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0 0 12px;
+  border-left: 1px solid var(--dovetail-border, #e5e7eb);
+}
 .dt-tab-refresh { font-size: 15px; }
-.dt-boot { min-height: 100vh; display: grid; place-items: center; color: #6b7280; }
-.dt-error-page { min-height: 60vh; display: grid; place-items: center; color: #6b7280; font-size: 15px; }
+
+/* 内容区：flex 布局铺满剩余高度，页面在内部滚动，body 永远一屏 */
+.dt-content-wrap { flex: 1; min-height: 0; overflow: hidden; }
+.dt-content {
+  height: 100%;
+  padding: 14px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+/* 无对应业务视图的提示页 / 权限页在内容区内垂直居中 */
+.dt-content > .ant-result { flex: 1 0 auto; display: grid; place-items: center; margin: auto 0; }
+.dt-boot { height: 100vh; display: grid; place-items: center; color: var(--dovetail-text-muted, #6b7280); }
+.dt-error-page { height: 100%; display: grid; place-items: center; color: var(--dovetail-text-muted, #6b7280); font-size: 15px; }
 
 /* ---------------- 登录页（对齐旧版分屏） ---------------- */
-.dt-login-page { display: flex; min-height: 100vh; background: #f7f9fc; }
+.dt-login-page { display: flex; height: 100vh; overflow: hidden; background: #f7f9fc; }
 .dt-brand-pane {
   width: 52%;
   background: #111a2e;

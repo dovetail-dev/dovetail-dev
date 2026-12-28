@@ -5,3 +5,40 @@
 .dt-filterbar { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .dt-batchbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 8px 12px; background: var(--dovetail-primary-surface, #eff6ff); border-radius: 6px; font-size: 13px; }
 .dt-batchbar-count { color: var(--dovetail-primary, #2563eb); font-weight: 600; }
+
+/* ---------------- 一屏式页面容器（对齐旧版 PagePanel） ---------------- */
+/* 页面主体：白色圆角面板，flex 纵向布局铺满内容区剩余高度 */
+.dt-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--dovetail-surface, #fff);
+  border: 1px solid var(--dovetail-border, #e5e7eb);
+  border-radius: var(--dovetail-radius, 8px);
+  padding: 14px 16px;
+  overflow: hidden;
+}
+.dt-page-head { flex-shrink: 0; display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.dt-page-foot { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; padding-top: 12px; }
+
+/* ---------------- DataTable 自动高度 ---------------- */
+/* 表格区域 flex 撑满剩余高度：工具栏/页脚固定，表体内部滚动、表头吸顶 */
+.dt-dtable { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dt-dtable-toolbar { flex-shrink: 0; }
+.dt-dtable-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dt-dtable-body > .ant-table-wrapper { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* antd 6 的 Table 包裹层是 .ant-spin（v5 为 .ant-spin-nested-loading），两个选择器都兜住 */
+.dt-dtable-body .ant-spin { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dt-dtable-body .ant-spin-nested-loading { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dt-dtable-body .ant-spin-container { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dt-dtable-body .ant-table { flex: 1; min-height: 0; }
+.dt-dtable-body .ant-table-container { height: 100%; display: flex; flex-direction: column; }
+.dt-dtable-body .ant-table-content { flex: 1; min-height: 0; overflow: auto; }
+.dt-dtable-body .ant-table-content > table { min-width: 100%; margin: 0; }
+.dt-dtable-body .ant-table-content thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--dovetail-muted, #fafafa);
+}

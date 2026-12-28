@@ -1,4 +1,4 @@
-import { Button as AntButton, Card as AntCard, Empty as AntEmpty, Input as AntInput, Select as AntSelect, Spin, Tag } from 'antd'
+import { Button as AntButton, Card as AntCard, Empty as AntEmpty, Input as AntInput, Pagination as AntPagination, Select as AntSelect, Spin, Tag } from 'antd'
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
 import './components.css'
 
@@ -125,3 +125,6 @@ export function Spinner() {
 export function Empty({ text = '暂无数据' }: { text?: string }) {
   return <AntEmpty description={text} image={AntEmpty.PRESENTED_IMAGE_SIMPLE} />
 }
+
+/** 分页器：对齐旧版表格页脚（右下角、含总数）。业务包经此使用，避免直接依赖 antd。 */
+export const Pagination = AntPagination
