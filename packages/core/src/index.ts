@@ -1,3 +1,4 @@
+/// <reference path="./virtual.d.ts" />
 export * from './contracts'
 export { ApiClient, ApiError, tokenStore, type NotifyType } from './api/client'
 export {

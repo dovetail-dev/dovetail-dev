@@ -222,7 +222,7 @@ function AppShell({ options, api, views }: { options: TesseraOptions; api: ApiCl
         })}
         <Route index element={<div className="dt-error-page">暂无可访问页面</div>} />
       </Route>
-      <Route path="*" element={<div className="dt-error-page">404 · 页面不存在</div>} />
+      <Route path="*" element={auth.token ? <div className="dt-error-page">404 · 页面不存在</div> : <Navigate to="/login" replace />} />
     </Routes>
   )
 }

@@ -13,7 +13,7 @@ hero:
       link: /guide/architecture
 features:
   - title: 底座 + 可选包
-    details: @dovetail-dev/core 与 @dovetail-dev/ui 是唯一底座，业务按 portal-* / ops-* 前缀分域、按业务域拆包。
+    details: "@dovetail-dev/core 与 @dovetail-dev/ui 是唯一底座，业务按 portal-* / ops-* 前缀分域、按业务域拆包。"
   - title: 安装即装配
     details: 构建期自动发现已安装的 @dovetail-dev/* 包，宿主无需手写注册表；权限清单按端输出，互不污染。
   - title: 双端复用底座
