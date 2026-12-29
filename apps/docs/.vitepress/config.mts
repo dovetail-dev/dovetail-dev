@@ -83,7 +83,10 @@ export default defineConfig({
         },
         {
           text: '运营前端',
-          items: [{ text: '运营前端总览', link: '/domains/ops/frontend/index' }],
+          items: [
+            { text: '运营前端总览', link: '/domains/ops/frontend/index' },
+            { text: '运营台概览 ops-dashboard', link: '/domains/ops/frontend/dashboard' },
+          ],
         },
       ],
     },
