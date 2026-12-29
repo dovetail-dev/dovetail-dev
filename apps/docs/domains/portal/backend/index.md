@@ -95,7 +95,7 @@ node scripts/dev-watch.mjs portal # 保存即重启（停旧进程后 cargo run�
 
 后续按域逐一补齐（每篇覆盖域内每个模块的原理、表设计与使用场景）：
 
-- 认证与会话 `auth`
+- [认证与会话 auth](/domains/portal/backend/auth)
 - 身份与权限 `identity`
 - 任务管理 `task`
 - 虚拟团队 `team`
