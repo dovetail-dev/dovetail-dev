@@ -106,4 +106,4 @@ node scripts/dev-watch.mjs portal # 保存即重启（停旧进程后 cargo run�
 - [OAuth 客户端 oauth_client](/domains/portal/backend/oauth_client)
 - [SSO 授权 sso](/domains/portal/backend/sso)
 - [社交登录 social](/domains/portal/backend/social)
-- 租户初始化 `internal`
+- [租户初始化 internal](/domains/portal/backend/internal)

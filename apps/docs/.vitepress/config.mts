@@ -47,6 +47,7 @@ export default defineConfig({
             { text: 'OAuth 客户端 oauth_client', link: '/domains/portal/backend/oauth_client' },
             { text: 'SSO 授权 sso', link: '/domains/portal/backend/sso' },
             { text: '社交登录 social', link: '/domains/portal/backend/social' },
+            { text: '租户初始化 internal', link: '/domains/portal/backend/internal' },
           ],
         },
         {
