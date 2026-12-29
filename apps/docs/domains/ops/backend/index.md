@@ -55,4 +55,17 @@ node scripts/dev-watch.mjs ops   # 保存即重启
 
 ## 域文档索引
 
-后续按域逐一补齐：auth、user、role、menu、tenant、tenant_department、tenant_position、tenant_user、portal_user、plan、feature、catalog、oauth_client、log。
+- [运营认证 auth](/domains/ops/backend/auth)
+- 运营用户 `user`
+- 运营角色 `role`
+- 运营菜单 `menu`
+- 租户管理 `tenant`
+- 租户部门 `tenant_department`
+- 租户岗位 `tenant_position`
+- 租户成员 `tenant_user`
+- 门户用户 `portal_user`
+- 套餐管理 `plan`
+- 功能字典 `feature`
+- 权限目录 `catalog`
+- OAuth 客户端 `oauth_client`
+- 日志审计 `log`
