@@ -52,7 +52,10 @@ export default defineConfig({
         },
         {
           text: '门户前端',
-          items: [{ text: '门户前端总览', link: '/domains/portal/frontend/index' }],
+          items: [
+            { text: '门户前端总览', link: '/domains/portal/frontend/index' },
+            { text: '工作台概览 dashboard', link: '/domains/portal/frontend/dashboard' },
+          ],
         },
         {
           text: '运营后端',

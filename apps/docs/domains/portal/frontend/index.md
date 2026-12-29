@@ -34,4 +34,8 @@
 
 ## 域文档索引
 
-后续按包逐一补齐：dashboard、task、file、logs、system。
+- [工作台概览 dashboard](/domains/portal/frontend/dashboard)
+- 任务工作台 `task`
+- 文件管理 `file`
+- 日志审计 `logs`
+- 系统管理 `system`
