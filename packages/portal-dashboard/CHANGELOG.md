@@ -1,5 +1,17 @@
 # @dovetail-dev/portal-dashboard
 
+## 4.1.0
+
+### Minor Changes
+
+- [`f9a0f3d`](https://github.com/dovetail-dev/dovetail-dev/commit/f9a0f3db23e21c34cfcc89d19f76532d93911a6c) - 门户概览页对齐旧版工作台：补充页面元信息声明，展示账号与可访问页面统计、快捷入口并适配一屏布局与自动高度面板。
+
+### Patch Changes
+
+- Updated dependencies [[`1a8727b`](https://github.com/dovetail-dev/dovetail-dev/commit/1a8727b8fabb70d989b9ddfa8264155d6a33ce32), [`43262ab`](https://github.com/dovetail-dev/dovetail-dev/commit/43262abe0c3c0e1b1f303bd74de7ee71093d7c7b)]:
+  - @dovetail-dev/core@0.6.0
+  - @dovetail-dev/ui@2.2.0
+
 ## 4.0.0
 
 ### Patch Changes

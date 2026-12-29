@@ -1,5 +1,17 @@
 # @dovetail-dev/ops-logs
 
+## 4.1.0
+
+### Minor Changes
+
+- [`251f2e4`](https://github.com/dovetail-dev/dovetail-dev/commit/251f2e45dce58dd53d026ea7177b8e1d3e1a99af) - 运营端操作日志、访问日志与错误日志页对齐旧版：补齐筛选查询、分页、详情抽屉与错误堆栈查看，并补充页面元信息声明。
+
+### Patch Changes
+
+- Updated dependencies [[`1a8727b`](https://github.com/dovetail-dev/dovetail-dev/commit/1a8727b8fabb70d989b9ddfa8264155d6a33ce32), [`43262ab`](https://github.com/dovetail-dev/dovetail-dev/commit/43262abe0c3c0e1b1f303bd74de7ee71093d7c7b)]:
+  - @dovetail-dev/core@0.6.0
+  - @dovetail-dev/ui@2.2.0
+
 ## 4.0.0
 
 ### Patch Changes

@@ -1,5 +1,18 @@
 # @dovetail-dev/core
 
+## 0.6.0
+
+### Minor Changes
+
+- [`1a8727b`](https://github.com/dovetail-dev/dovetail-dev/commit/1a8727b8fabb70d989b9ddfa8264155d6a33ce32) - 对齐旧版宿主与设计系统能力：新增非菜单子页挂载（mounts）与页面元信息（pages）契约，宿主壳按菜单权限解析子页路由与页签标题；设计系统补齐表单、对话框、面板等基础组件及日期、文件大小格式化工具，DataTable 支持行点击、行类名与树形逐行勾选；统一请求成功信封解包与登录用户字段归一化，抽屉改用 antd 新属性消除废弃警告。
+
+- [`43262ab`](https://github.com/dovetail-dev/dovetail-dev/commit/43262abe0c3c0e1b1f303bd74de7ee71093d7c7b) - 页签条补齐旧版能力：页签可固定/取消固定（工作台页签始终固定且不可关闭）；右键菜单（刷新当前、关闭当前、关闭左侧、关闭右侧、关闭其他、关闭全部、固定/取消固定）；右侧「更多」操作下拉；左右滚动按钮按溢出状态显隐；刷新改为按页签独立版本号重挂载，不影响其他页签。页签条从 antd Tabs 切换为自研实现，视觉规范不变。
+
+### Patch Changes
+
+- Updated dependencies [[`1a8727b`](https://github.com/dovetail-dev/dovetail-dev/commit/1a8727b8fabb70d989b9ddfa8264155d6a33ce32)]:
+  - @dovetail-dev/ui@2.2.0
+
 ## 0.5.1
 
 ### Patch Changes

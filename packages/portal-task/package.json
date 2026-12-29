@@ -1,6 +1,6 @@
 {
   "name": "@dovetail-dev/portal-task",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Portal task workbench package: task dashboard, task list and detail, notifications, report generation and templates",
   "license": "MIT",
   "type": "module",

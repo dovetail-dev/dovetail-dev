@@ -1,5 +1,17 @@
 # @dovetail-dev/ops-dashboard
 
+## 4.1.0
+
+### Minor Changes
+
+- [`6e001ac`](https://github.com/dovetail-dev/dovetail-dev/commit/6e001ac47015c878587ee9b4cde81dd248d71c21) - 运营概览页对齐旧版控制台：补充页面元信息声明，展示账号权限概览与管理入口快捷跳转，适配一屏布局。
+
+### Patch Changes
+
+- Updated dependencies [[`1a8727b`](https://github.com/dovetail-dev/dovetail-dev/commit/1a8727b8fabb70d989b9ddfa8264155d6a33ce32), [`43262ab`](https://github.com/dovetail-dev/dovetail-dev/commit/43262abe0c3c0e1b1f303bd74de7ee71093d7c7b)]:
+  - @dovetail-dev/core@0.6.0
+  - @dovetail-dev/ui@2.2.0
+
 ## 4.0.0
 
 ### Patch Changes

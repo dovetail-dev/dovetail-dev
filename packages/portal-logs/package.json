@@ -1,6 +1,6 @@
 {
   "name": "@dovetail-dev/portal-logs",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Portal log domain package: operation and access log views for tenant portals",
   "license": "MIT",
   "type": "module",

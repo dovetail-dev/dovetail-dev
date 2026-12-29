@@ -1,5 +1,17 @@
 # @dovetail-dev/portal-logs
 
+## 4.1.0
+
+### Minor Changes
+
+- [`5e09690`](https://github.com/dovetail-dev/dovetail-dev/commit/5e0969056169821d8cc194ac0c44ef181af2cc47) - 门户审计日志页对齐旧版：操作日志、访问日志与错误日志支持筛选查询、分页、详情抽屉与请求/错误信息查看，并补充页面元信息声明。
+
+### Patch Changes
+
+- Updated dependencies [[`1a8727b`](https://github.com/dovetail-dev/dovetail-dev/commit/1a8727b8fabb70d989b9ddfa8264155d6a33ce32), [`43262ab`](https://github.com/dovetail-dev/dovetail-dev/commit/43262abe0c3c0e1b1f303bd74de7ee71093d7c7b)]:
+  - @dovetail-dev/core@0.6.0
+  - @dovetail-dev/ui@2.2.0
+
 ## 4.0.0
 
 ### Patch Changes
