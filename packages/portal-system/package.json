@@ -39,6 +39,8 @@
       "system:position:list",
       "system:team:list",
       "system:my-plan:view",
+      "system:session:list",
+      "system:session:revoke",
       "system:social-client:list",
       "system:model-config:view",
       "system:oauth-client:list"
