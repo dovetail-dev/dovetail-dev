@@ -37,6 +37,7 @@ export default defineConfig({
           items: [
             { text: '门户后端总览', link: '/domains/portal/backend/index' },
             { text: '认证与会话 auth', link: '/domains/portal/backend/auth' },
+            { text: '身份与权限 identity', link: '/domains/portal/backend/identity' },
           ],
         },
         {
