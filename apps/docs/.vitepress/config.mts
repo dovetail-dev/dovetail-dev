@@ -71,6 +71,7 @@ export default defineConfig({
             { text: '运营菜单 menu', link: '/domains/ops/backend/menu' },
             { text: '租户管理 tenant', link: '/domains/ops/backend/tenant' },
             { text: '租户部门 tenant_department', link: '/domains/ops/backend/tenant_department' },
+            { text: '租户岗位 tenant_position', link: '/domains/ops/backend/tenant_position' },
           ],
         },
         {
