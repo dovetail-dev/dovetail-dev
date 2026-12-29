@@ -5,9 +5,10 @@ import { MfaCard } from './MfaCard'
 import { PasswordCard } from './PasswordCard'
 import { ProfileBasicsCard } from './ProfileBasicsCard'
 import { SessionsCard } from './SessionsCard'
+import { SocialBindingsCard } from './SocialBindingsCard'
 import './profile.css'
 
-type SectionKey = 'profile' | 'password' | 'sessions' | 'mfa'
+type SectionKey = 'profile' | 'password' | 'sessions' | 'mfa' | 'social'
 
 interface ProfileSection {
   key: SectionKey
@@ -20,6 +21,7 @@ const SECTIONS: ProfileSection[] = [
   { key: 'password', label: '修改密码', caption: '登录密码维护' },
   { key: 'sessions', label: '已登录客户端', caption: '在线会话与强制下线' },
   { key: 'mfa', label: '二次验证', caption: 'TOTP 动态口令' },
+  { key: 'social', label: '三方绑定', caption: '社交账号绑定与解绑' },
 ]
 
 /** 个人中心：头像下拉静态入口，无需菜单权限，所有登录用户均可访问。 */
@@ -64,6 +66,7 @@ export function PersonalCenterPage() {
         {active === 'password' && <PasswordCard />}
         {active === 'sessions' && <SessionsCard />}
         {active === 'mfa' && <MfaCard />}
+        {active === 'social' && <SocialBindingsCard />}
       </div>
     </PagePanel>
   )

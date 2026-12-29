@@ -135,4 +135,62 @@ describe('profileApi', () => {
     expect(JSON.parse(calls[2].body || '{}')).toEqual({ code: '123456' })
     expect(JSON.parse(calls[3].body || '{}')).toEqual({ code: '654321' })
   })
+
+  it('查询与解绑三方账号、发起绑定并交换回调授权码', async () => {
+    const calls: Array<{ url: string; method: string; body?: string }> = []
+    const api = makeClient(
+      vi.fn(async (input: RequestInfo | URL) => {
+        const req = input as Request
+        calls.push({
+          url: req.url,
+          method: req.method,
+          body: req.method === 'GET' ? undefined : await req.clone().text(),
+        })
+        if (req.url.includes('/social/accounts')) {
+          return okJson({
+            code: 0,
+            data: req.method === 'GET' ? { items: [{ provider: 'github' }] } : { message: '已解绑' },
+          })
+        }
+        if (req.url.includes('/social/providers')) {
+          return okJson({ code: 0, data: { items: [{ provider: 'gitee', name: 'Gitee' }] } })
+        }
+        if (req.url.includes('/bind/')) {
+          return okJson({ code: 0, data: { authorization_url: 'https://github.com/login/oauth/authorize' } })
+        }
+        return okJson({
+          code: 0,
+          data: {
+            bound: true,
+            provider: 'github',
+            access_token: null,
+            refresh_token: null,
+            expires_in: null,
+            token_type: 'Bearer',
+            message: '绑定成功',
+          },
+        })
+      }),
+    )
+    await expect(profileApi.listSocialAccounts(api)).resolves.toMatchObject({
+      items: [{ provider: 'github' }],
+    })
+    await profileApi.unbindSocialAccount(api, 'github')
+    await expect(profileApi.listSocialProviders(api, 'demo')).resolves.toMatchObject({
+      items: [{ provider: 'gitee' }],
+    })
+    await expect(profileApi.socialBindAuthorize(api, 'gitee')).resolves.toMatchObject({
+      authorization_url: 'https://github.com/login/oauth/authorize',
+    })
+    await expect(profileApi.socialExchange(api, 'code-1', 'state-1')).resolves.toMatchObject({
+      bound: true,
+    })
+    expect(calls[0].url).toBe('http://api.test/api/v1/social/accounts')
+    expect(calls[1].url).toBe('http://api.test/api/v1/social/accounts/github')
+    expect(calls[1].method).toBe('DELETE')
+    expect(calls[2].url).toBe('http://api.test/api/v1/social/providers?tenant_code=demo')
+    expect(calls[3].url).toBe('http://api.test/api/v1/social/bind/gitee/authorize')
+    expect(calls[4].url).toBe('http://api.test/api/v1/social/exchange')
+    expect(JSON.parse(calls[4].body || '{}')).toEqual({ code: 'code-1', state: 'state-1' })
+  })
 })

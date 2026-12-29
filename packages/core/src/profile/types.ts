@@ -20,6 +20,30 @@ export interface ChangePasswordBody {
   new_password: string
 }
 
+export interface SocialAccount {
+  provider: string
+  provider_name: string
+  nickname: string | null
+  avatar: string | null
+  bound: boolean
+}
+
+export interface SocialProviderItem {
+  provider: string
+  name: string
+  authorize_url: string
+}
+
+export interface SocialExchangeOut {
+  bound: boolean
+  provider: string
+  access_token: string | null
+  refresh_token: string | null
+  expires_in: number | null
+  token_type: string
+  message: string
+}
+
 export interface MfaStatusOut {
   enabled: boolean
 }

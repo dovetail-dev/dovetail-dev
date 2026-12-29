@@ -6,6 +6,9 @@ import type {
   ProfileOut,
   ProfileUpdateBody,
   SessionOut,
+  SocialAccount,
+  SocialExchangeOut,
+  SocialProviderItem,
 } from './types'
 
 /** 个人中心请求封装：所有端点均为门户端，不依赖菜单权限。 */
@@ -23,4 +26,15 @@ export const profileApi = {
   mfaSetup: (api: ApiClient) => api.post<MfaSetupOut>('api/v1/auth/mfa/setup'),
   mfaEnable: (api: ApiClient, code: string) => api.post<MfaStatusOut>('api/v1/auth/mfa/enable', { code }),
   mfaDisable: (api: ApiClient, code: string) => api.post<MfaStatusOut>('api/v1/auth/mfa/disable', { code }),
+  listSocialAccounts: (api: ApiClient) => api.get<{ items: SocialAccount[] }>('api/v1/social/accounts'),
+  unbindSocialAccount: (api: ApiClient, provider: string) =>
+    api.delete<{ message: string }>(`api/v1/social/accounts/${encodeURIComponent(provider)}`),
+  listSocialProviders: (api: ApiClient, tenantCode: string) =>
+    api.get<{ items: SocialProviderItem[] }>('api/v1/social/providers', {
+      tenant_code: tenantCode,
+    }),
+  socialBindAuthorize: (api: ApiClient, provider: string) =>
+    api.get<{ authorization_url: string }>(`api/v1/social/bind/${encodeURIComponent(provider)}/authorize`),
+  socialExchange: (api: ApiClient, code: string, state: string) =>
+    api.post<SocialExchangeOut>('api/v1/social/exchange', { code, state }),
 }

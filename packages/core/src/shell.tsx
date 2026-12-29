@@ -39,7 +39,7 @@ import { DovetailProvider, Dropdown, Button, type MenuItem } from '@dovetail-dev
 import { ApiClient, tokenStore } from './api/client'
 import { useAuthStore } from './auth/store'
 import { createStrategy, type LoginCredentials, type MenuNode } from './auth/strategy'
-import { PersonalCenterPage } from './profile'
+import { PersonalCenterPage, SocialCallbackPage } from './profile'
 import type {
   DovetailConfirmOptions,
   DovetailContext,
@@ -1177,6 +1177,9 @@ function AppShell({
 
   return (
     <Routes>
+      {options.target === 'portal' && (
+        <Route path="/social/callback" element={<SocialCallbackPage api={api} strategy={strategy} />} />
+      )}
       <Route path="/login" element={auth.token ? <Navigate to={firstPath} replace /> : renderLogin()} />
       <Route
         element={
