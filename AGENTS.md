@@ -55,7 +55,7 @@ pnpm format:check                # Prettier
 - 业务包 `package.json` 必须声明 `"dovetail": { "package": true, "targets": ["portal"|"ops"], "permissions": [...] }`，并导出 `"./manifest": "./src/manifest.ts"`；`peerDependencies` 锁定 `@dovetail-dev/core` 与 `@dovetail-dev/ui` 兼容主版本。
 - manifest 用 `satisfies DovetailPackage` 默认导出：`views` 是「**权限码 → 组件**」映射，**禁止写死路由 path**；路由 path 由后端 `/api/v1/auth/menus` 下发，宿主按菜单 `permission` 匹配组件。非菜单子页（详情页等）用 `mounts` 挂到宿主菜单之下，`pages` 供菜单管理页的权限点下拉使用。
 - 一个包只服务一个端；权限码以后端菜单/权限点为准，`dovetail.permissions` 必须与后端注册的权限码一致。新增页面权限码时须与 `rust-backends` 同步（后端权限点 + 菜单数据），并与 `task-workbench-mcp` 的工具清单同步（若适合暴露为 MCP 工具）。
-- 构建期插件扫描 `packages/*` 与 `node_modules/@dovetail-dev/*`，按 `targets` 自动装配并输出 `dist/dovetail-permissions-<target>.json`。**不要在宿主手写路由注册表**。未安装页面显示「页面未安装：<权限码>」，无权限显示 403。
+- 构建期插件从 `cwd` 向上扫描 `packages/*` 与各级 `node_modules/@dovetail-dev/*`，按 `targets` 自动装配并输出 `dist/dovetail-permissions-<target>.json`。**不要在宿主手写路由注册表**，业务页面也不放宿主 `src/`：`create-app` 生成的项目默认就是 pnpm workspace（`packages/<target>-demo/` 本地工作区包）。未安装页面显示「页面未安装：<权限码>」，无权限显示 403。
 - 业务包 `src/` 统一按功能点组织：`pages/<feature>/` 放该功能的页面与私有组件/样式；跨页面共享放 `components/`、`hooks/`、`api/`、`utils/`、`styles/`、`types.ts`（共享层不得反向引用 `pages/`）；`manifest.ts`、`views.tsx`、`index.ts` 固定在 `src/` 根。详见 `apps/docs/guide/authoring-a-package.md`。
 
 ### 网络与状态

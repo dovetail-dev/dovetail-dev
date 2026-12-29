@@ -2,6 +2,19 @@
 
 以 `portal-logs` 为例走一遍完整流程。业务包只依赖 `@dovetail-dev/core` 与 `@dovetail-dev/ui`，**不直接发起网络请求以外的任何框架配置**。
 
+## 0. 开发位置：本地工作区包（推荐起步）
+
+新功能一律写在业务包里，**不要写进宿主 `src/`**：构建期装配插件只发现声明了 `dovetail.package` 的包
+（项目根的 `packages/*` 与 `node_modules/@dovetail-dev/*`），宿主 `src/` 只保留 `main.tsx` 启动壳。
+
+- **独立项目**：`npm create @dovetail-dev/app my-portal -- --target portal` 生成的项目默认已是 pnpm workspace
+  （`pnpm-workspace.yaml` + `packages/portal-demo/` 示例包，宿主依赖写 `workspace:*`）。按下面的骨架在
+  `packages/<target>-<domain>/` 里开发，`pnpm dev` 直接生效，不需要先发布或构建该包。
+- **本 monorepo 内**：直接建 `packages/<target>-<domain>/`，在 `apps/<target>/package.json` 声明
+  `"@dovetail-dev/<target>-<domain>": "workspace:*"`。
+- **对外分发**：本地包稳定后删除 `private: true`、改成带 scope 的包名发布，宿主依赖改为版本号；
+  包内代码无需改动。
+
 ## 1. 包骨架
 
 业务包统一按**功能点文件夹 + 共享层**组织：页面与私有组件放 `pages/<feature>/`，跨页面复用的内容放共享层，避免所有文件平铺在 `src/` 根。
@@ -109,13 +122,21 @@ export function PortalOperationLogs() {
 
 ## 5. 接入与验证
 
-1. 在宿主（或 monorepo 内的 `apps/portal`）`package.json` 声明依赖；
-2. `pnpm dev` 后登录，检查该权限码对应的菜单项渲染你的组件；
-3. `pnpm turbo run typecheck test build` 全绿后再提 changeset；
-4. **同步文档（发版/发新包必做）**：更新 `apps/docs/guide/packages.md`、`apps/docs/.vitepress/config.mts` 与对应象限 `apps/docs/domains/<portal|ops>/frontend/index.md`，并按四象限模板新建该包的扫盲文档；提交前跑 `pnpm -C apps/docs exec vitepress build --outDir ../../.tmp-vp-dist-release` 确认无死链。详见 [发布流程](./release) 的「发布前的文档检查」。
+1. **让宿主装配该包**：把包放进宿主项目根的 `packages/` 并在宿主 `package.json` 的 `dependencies` 声明
+   `"<pkg>": "workspace:*"`（create-app 生成的项目已内置 `packages/<target>-demo/` 与该依赖），执行一次
+   `pnpm install`；对外发布的包则直接写版本号依赖，如 `"@dovetail-dev/portal-logs": "^4.0.0"`；
+2. **对接后端菜单与权限点**：路由 path 与菜单不在前端写死，由后端 `/api/v1/auth/menus` 下发。在后端权限
+   目录注册 `dovetail.permissions` 中的权限码，并新增菜单（path 自定、permission 与权限码一致）授权给角色后，
+   重新登录才能在侧栏看到页面；权限码不一致会显示「页面未安装」；
+3. `pnpm dev` 后登录，检查该权限码对应的菜单项渲染你的组件、`dist/dovetail-permissions-<target>.json`
+   包含声明的权限码；
+4. `pnpm typecheck && pnpm test && pnpm build` 全绿后再提 changeset（生成项目里 `pnpm typecheck` 同时检查
+   宿主与 `packages/*` 全部本地包）；
+5. **同步文档（发版/发新包必做）**：更新 `apps/docs/guide/packages.md`、`apps/docs/.vitepress/config.mts` 与对应象限 `apps/docs/domains/<portal|ops>/frontend/index.md`，并按四象限模板新建该包的扫盲文档；提交前跑 `pnpm -C apps/docs exec vitepress build --outDir ../../.tmp-vp-dist-release` 确认无死链。详见 [发布流程](./release) 的「发布前的文档检查」。
 
 ## 6. 注意事项
 
 - 权限码以后端菜单/权限点为准，`dovetail.permissions` 要与后端一致；
 - 同一包可以注册多个权限码视图；一个包只服务一个端（`targets` 单端）；
+- 自建业务包 / 本地工作区包**不要求** `@dovetail-dev` scope，任意合法包名均可（如 `portal-demo`、`@acme/portal-crm`），只要 `package.json`、`manifest.ts`、`views` 三处权限码一致；
 - 未登录直接访问深链会被重定向到 `/login`，登录后回到首个可访问页面。

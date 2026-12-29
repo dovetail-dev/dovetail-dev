@@ -18,12 +18,12 @@
 
 ## 装配机制（构建期自动发现）
 
-`core` 的 Vite 插件在构建/启动时扫描两类位置：
+`core` 的 Vite 插件在构建/启动时从 `cwd` 向上扫描两类位置：
 
-1. workspace 内 `packages/*`（monorepo 开发场景）
-2. `node_modules/@dovetail-dev/*`（外部安装场景）
+1. 项目根（或向上找到的首个）workspace 的 `packages/*`——monorepo 开发场景与 create-app 生成项目里的本地工作区包（如 `packages/portal-demo/`）
+2. 各级 `node_modules/@dovetail-dev/*`（外部安装场景）
 
-读取每个包 `package.json` 中的 `dovetail` 字段过滤端（`targets`），并收集 manifest 的 `views`（权限码 → 组件）。匹配结果生成虚拟模块 `virtual:dovetail-packages` 注入宿主，同时输出 `dovetail-permissions-<target>.json` 供权限审计。
+读取每个包 `package.json` 中的 `dovetail` 字段过滤端（`targets`），并收集 manifest 的 `views`（权限码 → 组件）。匹配结果生成虚拟模块 `virtual:dovetail-packages` 注入宿主，同时输出 `dovetail-permissions-<target>.json` 供权限审计。**宿主自身 `src/` 不参与装配**：宿主只做依赖声明与启动入口，业务页面一律写在声明了 `dovetail.package` 的包内。
 
 宿主运行时流程：
 
