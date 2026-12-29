@@ -73,6 +73,7 @@ export default defineConfig({
             { text: '租户部门 tenant_department', link: '/domains/ops/backend/tenant_department' },
             { text: '租户岗位 tenant_position', link: '/domains/ops/backend/tenant_position' },
             { text: '租户成员 tenant_user', link: '/domains/ops/backend/tenant_user' },
+            { text: '门户用户 portal_user', link: '/domains/ops/backend/portal_user' },
           ],
         },
         {
