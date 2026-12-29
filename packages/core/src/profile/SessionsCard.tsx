@@ -94,7 +94,10 @@ export function SessionsCard() {
             <span className="dt-profile-mono">{value}</span>
             {row.is_current && <Badge type="info">当前会话</Badge>}
           </div>
-          <span className="dt-profile-muted">{row.user_agent || '未知设备'}</span>
+          <span className="dt-profile-muted" title={row.user_agent || ''}>
+            {(row.user_agent || '未知设备').slice(0, 52)}
+            {(row.user_agent || '').length > 52 ? '…' : ''}
+          </span>
         </div>
       ),
     },
@@ -176,7 +179,6 @@ export function SessionsCard() {
           dataSource={sessions}
           pagination={false}
           locale={{ emptyText: '暂无登录会话' }}
-          scroll={{ x: 860 }}
         />
       )}
     </Card>
