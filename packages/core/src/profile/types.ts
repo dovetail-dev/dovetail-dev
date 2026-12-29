@@ -20,6 +20,17 @@ export interface ChangePasswordBody {
   new_password: string
 }
 
+export interface OAuthGrant {
+  id: string
+  clientId: string
+  clientName: string
+  description: string
+  logoUrl: string
+  scopes: string
+  createdAt: string
+  updatedAt: string
+}
+
 export interface SocialAccount {
   provider: string
   provider_name: string

@@ -258,6 +258,14 @@
   font-size: 13px;
 }
 
+.dt-profile-scope {
+  padding: 1px 6px;
+  border-radius: var(--dovetail-radius);
+  background: var(--dovetail-primary-surface);
+  color: var(--dovetail-primary);
+  font-size: 11px;
+}
+
 .dt-profile-callback {
   display: flex;
   flex-direction: column;

@@ -12,4 +12,5 @@ export type {
   SocialAccount,
   SocialProviderItem,
   SocialExchangeOut,
+  OAuthGrant,
 } from './types'

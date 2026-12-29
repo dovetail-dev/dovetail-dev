@@ -3,6 +3,7 @@ import type {
   ChangePasswordBody,
   MfaSetupOut,
   MfaStatusOut,
+  OAuthGrant,
   ProfileOut,
   ProfileUpdateBody,
   SessionOut,
@@ -37,4 +38,9 @@ export const profileApi = {
     api.get<{ authorization_url: string }>(`api/v1/social/bind/${encodeURIComponent(provider)}/authorize`),
   socialExchange: (api: ApiClient, code: string, state: string) =>
     api.post<SocialExchangeOut>('api/v1/social/exchange', { code, state }),
+  listOAuthGrants: (api: ApiClient) => api.get<{ items: OAuthGrant[] }>('api/v1/oauth-grants'),
+  removeOAuthGrant: (api: ApiClient, id: string) =>
+    api.delete<{ id: string }>(`api/v1/oauth-grants/${encodeURIComponent(id)}`),
+  revokeOAuthGrant: (api: ApiClient, id: string) =>
+    api.post<{ id: string; revoked: number }>(`api/v1/oauth-grants/${encodeURIComponent(id)}/revoke`),
 }

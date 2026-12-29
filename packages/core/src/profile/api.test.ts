@@ -193,4 +193,36 @@ describe('profileApi', () => {
     expect(calls[4].url).toBe('http://api.test/api/v1/social/exchange')
     expect(JSON.parse(calls[4].body || '{}')).toEqual({ code: 'code-1', state: 'state-1' })
   })
+
+  it('列出已授权应用并移除记忆/取消授权', async () => {
+    const calls: Array<{ url: string; method: string }> = []
+    const api = makeClient(
+      vi.fn(async (input: RequestInfo | URL) => {
+        const req = input as Request
+        calls.push({ url: req.url, method: req.method })
+        return okJson({
+          code: 0,
+          data:
+            req.method === 'GET'
+              ? { items: [{ id: 'grant-1', clientId: 'mcp', clientName: 'MCP' }] }
+              : req.url.endsWith('/revoke')
+                ? { id: 'grant-1', revoked: 2 }
+                : { id: 'grant-1' },
+        })
+      }),
+    )
+    await expect(profileApi.listOAuthGrants(api)).resolves.toMatchObject({
+      items: [{ id: 'grant-1' }],
+    })
+    await profileApi.removeOAuthGrant(api, 'grant-1')
+    await expect(profileApi.revokeOAuthGrant(api, 'grant-1')).resolves.toEqual({
+      id: 'grant-1',
+      revoked: 2,
+    })
+    expect(calls.map((c) => `${c.method} ${c.url}`)).toEqual([
+      'GET http://api.test/api/v1/oauth-grants',
+      'DELETE http://api.test/api/v1/oauth-grants/grant-1',
+      'POST http://api.test/api/v1/oauth-grants/grant-1/revoke',
+    ])
+  })
 })
