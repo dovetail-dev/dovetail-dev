@@ -41,6 +41,30 @@ git commit --allow-empty -m "chore: release [release]" && git push
 git pull                # 4. 拉回自动生成的 version commit
 ```
 
+## 发布前的文档检查（必做）
+
+**发布版本（`[release]` / `workflow_dispatch`）或发布新包时，必须先检查是否需要更新或编写文档，需要则在同一发布提交中同步完成，不允许只发代码不发文档。** 逐项核对：
+
+| 检查项 | 触发条件 | 需要同步的内容 |
+|---|---|---|
+| `apps/docs/guide/packages.md` | 新增包、包职责或权限码变化 | 包清单行、权限码、说明与对应域文档链接 |
+| `apps/docs/.vitepress/config.mts` | 新包、新域或新文档页 | 导航与 `/domains/` 侧边栏条目 |
+| `apps/docs/domains/<portal\|ops>/<frontend\|backend>/` | 新业务包、新后端域、模块/接口/表/权限变化 | 按四象限模板新建或更新域文档（原理、逐模块职责、数据库表设计、接口清单、使用场景、协作、常见坑），并更新象限 `index.md` 索引 |
+| `apps/docs/guide/architecture.md`、`authoring-a-package.md` | 装配机制、契约、认证策略或建包流程变化 | 对应章节与示例 |
+| `apps/docs/guide/release.md` | 版本或发布流程本身变化 | 本节与版本号规则 |
+| 根 / 子项目 `AGENTS.md` | 目录结构、端口、契约、发布约定变化 | 对应入口指引 |
+
+新包额外核对：
+- `package.json` 的 `dovetail.targets` / `permissions` 与 `manifest.ts`、`views` 一致，且后端已注册相同权限码与菜单；
+- 若适合暴露为 MCP 工具，按根 `AGENTS.md` 的 MCP 同步约定补齐 `task-workbench-mcp` 侧代码与 README 工具清单；
+- 在对应象限新建一篇包级扫盲文档，并挂到侧栏与象限索引（可参照 `ops-dashboard`、`portal-task` 等既有文档）。
+
+提交前验证文档站构建通过且无死链（输出目录用临时目录避免 safe-delete 冲突）：
+
+```bash
+pnpm -C apps/docs exec vitepress build --outDir ../../.tmp-vp-dist-release
+```
+
 ## 已发布版本核对
 
 Release 完成后到仓库 Actions 页确认 `Release` run 为 success，或直接查询：

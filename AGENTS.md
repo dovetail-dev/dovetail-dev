@@ -75,7 +75,7 @@ pnpm format:check                # Prettier
 2. 在对应 `packages/<target>-<domain>` 中实现视图，更新 `manifest.ts` 的 `views`/`mounts`/`pages`/`permissions`；新包则按 `authoring-a-package.md` 建骨架。
 3. 在宿主 `apps/portal` 或 `apps/ops` 的 `package.json` 声明依赖（monorepo 内用 `workspace:*`），必要时更新锁文件。
 4. 跑 `pnpm typecheck && pnpm test && pnpm build`，浏览器登录验证菜单、权限与样式。
-5. 涉及对外发版或包版本变化时补 changeset；每个功能一次 commit（沿用 `feat(scope): ...` / `fix(scope): ...` 风格）。
+5. 涉及对外发版或包版本变化时补 changeset；**发布版本或发布新包时必须先检查是否需要更新/编写文档，需要则在同一发布提交中同步处理**（检查清单见 `apps/docs/guide/release.md`「发布前的文档检查」）；每个功能一次 commit（沿用 `feat(scope): ...` / `fix(scope): ...` 风格）。
 
 ## 常见坑
 
@@ -86,3 +86,5 @@ pnpm format:check                # Prettier
 ## 文档维护
 
 当目录结构、端口、契约、设计 token 或装配机制变化时，**在同一提交中更新本文件与 `apps/docs/guide/` 对应文档**，确保后续 Agent 拿到的指引与代码一致。
+
+**发布同步约定（用户要求）**：后续每次发布版本或发布新包，必须检查并按需同步包清单、文档站导航/侧栏、四象限功能域文档与 Agent 入口；文档站 VitePress 构建通过且无死链后才算发布准备完成。

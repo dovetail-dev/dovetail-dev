@@ -94,7 +94,8 @@ export function PortalOperationLogs() {
 
 1. 在宿主（或 monorepo 内的 `apps/portal`）`package.json` 声明依赖；
 2. `pnpm dev` 后登录，检查该权限码对应的菜单项渲染你的组件；
-3. `pnpm turbo run typecheck test build` 全绿后再提 changeset。
+3. `pnpm turbo run typecheck test build` 全绿后再提 changeset；
+4. **同步文档（发版/发新包必做）**：更新 `apps/docs/guide/packages.md`、`apps/docs/.vitepress/config.mts` 与对应象限 `apps/docs/domains/<portal|ops>/frontend/index.md`，并按四象限模板新建该包的扫盲文档；提交前跑 `pnpm -C apps/docs exec vitepress build --outDir ../../.tmp-vp-dist-release` 确认无死链。详见 [发布流程](./release) 的「发布前的文档检查」。
 
 ## 6. 注意事项
 
