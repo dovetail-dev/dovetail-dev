@@ -89,3 +89,5 @@ pnpm format:check                # Prettier
 当目录结构、端口、契约、设计 token 或装配机制变化时，**在同一提交中更新本文件与 `apps/docs/guide/` 对应文档**，确保后续 Agent 拿到的指引与代码一致。
 
 **发布同步约定（用户要求）**：后续每次发布版本或发布新包，必须检查并按需同步包清单、文档站导航/侧栏、四象限功能域文档与 Agent 入口；文档站 VitePress 构建通过且无死链后才算发布准备完成。
+
+**GitHub Release 约定（用户要求）**：发布包后必须为每个本次升级的包创建 GitHub Release 并写明 changelog——tag/标题为 `<包名>@<版本>`，正文取该包 `CHANGELOG.md` 对应版本段落。发布工作流在 `changeset publish` 成功后通过 `.github/scripts/create-releases.mjs` 自动完成（已存在同名 Release 会跳过，可本地 `--dry-run` 预览）；若需手工补发，发布完成后执行同一脚本即可。
