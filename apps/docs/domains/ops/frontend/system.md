@@ -21,32 +21,32 @@
 |---|---|
 | `manifest.ts` | `targets: ['ops']`；声明 11 个菜单权限码，`views` 把权限码映射到 11 个页面组件，`pages` 以「平台管理」「运营权限」两组登记菜单权限点下拉选项 |
 | `views.tsx` / `index.ts` | 集中导出 11 个页面组件 |
-| `common.tsx` | 公共组件与工具：`Pager`、`TotalHint`、`SearchTail`、`errorMessage`、`previewLabels`、`skippedText`、`STATUS_OPTIONS`、`USER_STATUS_OPTIONS`；树工具 `toTreeNodes`、`filterTree`、`countTree`、`excludeSubtree`；租户 `useTenants` / `TenantSelect`；部门树 `DeptTree`；`downloadBlob`、`collectDeptIds`、`useRowSelection` |
+| `components/`、`hooks/`、`utils/` | 公共组件与工具：`Pager`、`TotalHint`、`SearchTail`、`errorMessage`、`previewLabels`、`skippedText`、`STATUS_OPTIONS`、`USER_STATUS_OPTIONS`；树工具 `toTreeNodes`、`filterTree`、`countTree`、`excludeSubtree`；租户 `useTenants` / `TenantSelect`；部门树 `DeptTree`；`downloadBlob`、`collectDeptIds`、`useRowSelection` |
 | `types.ts` | 全包 TypeScript 类型：分页、批量结果、租户、套餐/功能/订阅、租户用户与组织、运营用户/角色/菜单、门户用户与绑定、OAuth 客户端 |
-| `system.css` | 页面样式与 `dt-ops-*` 前缀 |
+| `styles/system.css` | 页面样式与 `dt-ops-*` 前缀 |
 
 ### 11 个页面组件
 
 | 文件 | 权限码 | 主要后端接口与功能 |
 |---|---|---|
-| `TenantsPage.tsx` | `ops:tenant:list` | `/tenants` 列表/创建/编辑、`/tenants/{id}/status` 启停、`/tenants/batch-status`、`/tenants/batch-delete`、`/tenants/{id}/subscription` 套餐变更、`/tenants/{id}/subscriptions` 订阅历史；按钮权限 `ops:tenant:create/toggle/plan/delete` |
-| `PlansPage.tsx` | `ops:plan:list` | `/plans` CRUD、`/plans/{id}/status`、`/plans/batch-status`、`/plans/batch-delete`、`/features/options` 功能勾选；配额字段与 `log_retention_days`；按钮权限 `ops:plan:create/update/toggle/delete` |
-| `FeaturesPage.tsx` | `ops:feature:list` | `/features` CRUD、`/features/{id}/status`、`/features/batch-status`、`/features/batch-delete`、`/portal-catalog` 与 `/portal-catalog/refresh` 权限点目录；集成 `FeatureMenuEditor` |
-| `TenantDeptsPage.tsx` | `ops:tenant-dept:list` | `/tenant-departments` 树形 CRUD 与批量操作（Query `tenant_id`）；`excludeSubtree` 防止父级选到自己或子节点 |
-| `TenantPositionsPage.tsx` | `ops:tenant-position:list` | `/tenant-positions` CRUD 与批量操作（Query `tenant_id`），可按部门筛选 |
-| `TenantUsersPage.tsx` | `ops:tenant-user:list` | `/tenant-users` 成员 CRUD/启停/批量操作、`/tenant-users/dept-tree` 左侧部门树、`/tenant-users/position-options` 岗位下拉、`collectDeptIds` 按部门子树联动筛选 |
-| `PortalUsersPage.tsx` | `ops:portal-user:list` | `/portal-users` 全局用户 CRUD、重置密码、批量删除、CSV 导入导出、`/portal-users/{id}` 详情与 `/portal-users/binding-options` 绑定选项；按钮权限 `create/update/delete/reset-pwd/import/export/bind/unbind` |
-| `OpsUsersPage.tsx` | `ops:user:list` | `/users` 运营账号 CRUD、重置密码、启停、批量操作；按钮权限 `ops:user:create/update/delete/reset-pwd/toggle` |
-| `OpsRolesPage.tsx` | `ops:role:list` | `/roles` 角色 CRUD、`/roles/{id}` 详情（含 `menu_ids`）、启停、批量操作；内置角色不可删由后端返回 `skipped` |
-| `OpsMenusPage.tsx` | `ops:menu:list` | `/menus` 扁平列表前端 `buildTree` 组树、CRUD/启停/删除、`/menus/permissions` 按钮权限点清单；页面权限下拉直接来自 `useDovetail().pages` |
-| `OpsOAuthClientsPage.tsx` | `ops:oauth-client:list` | `/oauth-clients` 按租户列表/创建/更新/软删/启停、`/oauth-clients/defaults` 全局 TTL 预填；按钮权限 `ops:oauth-client:create/update/delete/toggle` |
+| `pages/tenants/TenantsPage.tsx` | `ops:tenant:list` | `/tenants` 列表/创建/编辑、`/tenants/{id}/status` 启停、`/tenants/batch-status`、`/tenants/batch-delete`、`/tenants/{id}/subscription` 套餐变更、`/tenants/{id}/subscriptions` 订阅历史；按钮权限 `ops:tenant:create/toggle/plan/delete` |
+| `pages/plans/PlansPage.tsx` | `ops:plan:list` | `/plans` CRUD、`/plans/{id}/status`、`/plans/batch-status`、`/plans/batch-delete`、`/features/options` 功能勾选；配额字段与 `log_retention_days`；按钮权限 `ops:plan:create/update/toggle/delete` |
+| `pages/features/FeaturesPage.tsx` | `ops:feature:list` | `/features` CRUD、`/features/{id}/status`、`/features/batch-status`、`/features/batch-delete`、`/portal-catalog` 与 `/portal-catalog/refresh` 权限点目录；集成 `FeatureMenuEditor` |
+| `pages/tenant-depts/TenantDeptsPage.tsx` | `ops:tenant-dept:list` | `/tenant-departments` 树形 CRUD 与批量操作（Query `tenant_id`）；`excludeSubtree` 防止父级选到自己或子节点 |
+| `pages/tenant-positions/TenantPositionsPage.tsx` | `ops:tenant-position:list` | `/tenant-positions` CRUD 与批量操作（Query `tenant_id`），可按部门筛选 |
+| `pages/tenant-users/TenantUsersPage.tsx` | `ops:tenant-user:list` | `/tenant-users` 成员 CRUD/启停/批量操作、`/tenant-users/dept-tree` 左侧部门树、`/tenant-users/position-options` 岗位下拉、`collectDeptIds` 按部门子树联动筛选 |
+| `pages/portal-users/PortalUsersPage.tsx` | `ops:portal-user:list` | `/portal-users` 全局用户 CRUD、重置密码、批量删除、CSV 导入导出、`/portal-users/{id}` 详情与 `/portal-users/binding-options` 绑定选项；按钮权限 `create/update/delete/reset-pwd/import/export/bind/unbind` |
+| `pages/ops-users/OpsUsersPage.tsx` | `ops:user:list` | `/users` 运营账号 CRUD、重置密码、启停、批量操作；按钮权限 `ops:user:create/update/delete/reset-pwd/toggle` |
+| `pages/ops-roles/OpsRolesPage.tsx` | `ops:role:list` | `/roles` 角色 CRUD、`/roles/{id}` 详情（含 `menu_ids`）、启停、批量操作；内置角色不可删由后端返回 `skipped` |
+| `pages/ops-menus/OpsMenusPage.tsx` | `ops:menu:list` | `/menus` 扁平列表前端 `buildTree` 组树、CRUD/启停/删除、`/menus/permissions` 按钮权限点清单；页面权限下拉直接来自 `useDovetail().pages` |
+| `pages/ops-oauth-clients/OpsOAuthClientsPage.tsx` | `ops:oauth-client:list` | `/oauth-clients` 按租户列表/创建/更新/软删/启停、`/oauth-clients/defaults` 全局 TTL 预填；按钮权限 `ops:oauth-client:create/update/delete/toggle` |
 
 ### 专用编辑器与对话框
 
 | 文件 | 职责 |
 |---|---|
-| `FeatureMenuEditor.tsx` | 功能默认菜单模板可视化编辑器：支持 `directory/menu/button/link` 四种节点、增删子节点、`move` 上下排序并重算 `sort`、`fullRoute` 按父路径拼接路由、`stripEmptyTemplate` 清理空字段、`collectPermissions` 从全树汇总权限点、`validateMenuTemplate` 前端校验（最多 5 层、key 唯一、页面必填 path/permission、外链必填 URL）；权限点下拉来源于门户目录，模板中已填但未在目录声明的历史权限点会标注「代码清单中未声明，建议核对」 |
-| `PortalUserImportDialog.tsx` | CSV 批量导入弹窗：仅接受 `.csv` 且 ≤2MB，读取文本并去除 BOM（`\uFEFF`），`POST /portal-users/import` 提交 `{content}`；展示 `total/created/skipped/failed` 与 `duplicates`/`failures` 明细表；「下载模板」调 `getBlob('api/v1/portal-users/import-template')` 并用 `downloadBlob` 触发浏览器下载 |
+| `pages/features/FeatureMenuEditor.tsx` | 功能默认菜单模板可视化编辑器：支持 `directory/menu/button/link` 四种节点、增删子节点、`move` 上下排序并重算 `sort`、`fullRoute` 按父路径拼接路由、`stripEmptyTemplate` 清理空字段、`collectPermissions` 从全树汇总权限点、`validateMenuTemplate` 前端校验（最多 5 层、key 唯一、页面必填 path/permission、外链必填 URL）；权限点下拉来源于门户目录，模板中已填但未在目录声明的历史权限点会标注「代码清单中未声明，建议核对」 |
+| `pages/portal-users/PortalUserImportDialog.tsx` | CSV 批量导入弹窗：仅接受 `.csv` 且 ≤2MB，读取文本并去除 BOM（`\uFEFF`），`POST /portal-users/import` 提交 `{content}`；展示 `total/created/skipped/failed` 与 `duplicates`/`failures` 明细表；「下载模板」调 `getBlob('api/v1/portal-users/import-template')` 并用 `downloadBlob` 触发浏览器下载 |
 
 ## 实现原理与关键流程
 
@@ -72,7 +72,7 @@ FeaturesPage + FeatureMenuEditor
 
 ### 4. 部门树与成员联动
 
-`common.tsx` 提供两套树工具：
+`utils/tree.ts` 提供两套树工具：
 - `toTreeNodes` / `filterTree` / `countTree` / `excludeSubtree` 用于下拉树与部门父级选择；
 - `DeptTree` 组件请求 `/tenant-users/dept-tree`，支持关键字过滤、单个节点展开/收起、全部展开/收起、点击选中及「全部」清空；`TenantUsersPage` 用它 + `collectDeptIds` 实现按部门子树筛选成员，岗位下拉随部门变化刷新。
 

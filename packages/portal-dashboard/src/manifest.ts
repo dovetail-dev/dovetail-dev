@@ -1,5 +1,5 @@
 import type { DovetailPackage } from '@dovetail-dev/core'
-import { DashboardPage } from './DashboardPage'
+import { DashboardPage } from './pages/dashboard/DashboardPage'
 
 export default {
   id: 'portal-dashboard',

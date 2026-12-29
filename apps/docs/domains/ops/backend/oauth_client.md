@@ -119,7 +119,7 @@
 
 ## 与前端和其他域的协作
 
-- 运营前端 `packages/ops-system/src/OpsOAuthClientsPage.tsx`：租户选择器 + 列表 + 新增/编辑弹窗 + 启停/删除，表单预填来自 `/defaults`；
+- 运营前端 `packages/ops-system/src/pages/ops-oauth-clients/OpsOAuthClientsPage.tsx`：租户选择器 + 列表 + 新增/编辑弹窗 + 启停/删除，表单预填来自 `/defaults`；
 - 门户端 `app/oauth_client` 是这些客户端在运行时的消费方：授权服务器按 `tenant_id` + `client_id` 反查客户端，校验 `is_active`、`redirect_uris`、`grant_types`、`scopes` 与 TTL（见 [门户 OAuth 客户端域](/domains/portal/backend/oauth_client)）；
 - 门户端「个人资料 → 已授权应用」可移除记忆授权或取消授权，取消授权会吊销该客户端签发的 jti/refresh/code（见 [门户 SSO 域](/domains/portal/backend/sso)）。
 

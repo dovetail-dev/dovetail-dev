@@ -132,7 +132,7 @@
 ## 与前端和其他域的协作
 
 - 运营前端 `packages/ops-logs` 包提供 `OpsOperationLogs`、`OpsAccessLogs`、`OpsErrorLogs` 三个视图，并在 `manifest.ts` 中通过 `views` 映射到 `ops:log:list`、`ops:access-log:list`、`ops:error-log:list`；
-- `packages/ops-dashboard/src/OpsDashboardPage.tsx` 用 `ops:log:list` 控制「操作日志」快捷入口；
+- `packages/ops-dashboard/src/pages/dashboard/OpsDashboardPage.tsx` 用 `ops:log:list` 控制「操作日志」快捷入口；
 - 门户端的 `portal_log_*` 三表由 [门户日志域](/domains/portal/backend/log) 维护并按租户 `log_retention_days` 截断，与本域的表和权限完全独立。
 
 ## 常见坑与扩展指引

@@ -4,18 +4,35 @@
 
 ## 1. 包骨架
 
+业务包统一按**功能点文件夹 + 共享层**组织：页面与私有组件放 `pages/<feature>/`，跨页面复用的内容放共享层，避免所有文件平铺在 `src/` 根。
+
 ```
 packages/portal-logs/
 ├── package.json
 ├── tsconfig.json          # extends ../../tsconfig.base.json, include: ["src"]
 └── src/
-    ├── configs.tsx        # 数据源 + 列定义（装配配置）
-    ├── LogsView.tsx       # 通用视图组件
-    ├── views.tsx          # 具体页面（薄封装）
+    ├── pages/             # 功能点文件夹：每个功能一个目录，只放自己的
+    │   └── logs/
+    │       ├── LogsView.tsx   # 页面组件
+    │       ├── configs.tsx    # 本功能专用的类型 + 列定义 / 配置
+    │       └── logs.css       # 本功能样式（dt-<pkg>- 前缀）
+    ├── components/        # 跨页面共享组件（如 Pager、SearchTail）
+    ├── hooks/             # 跨页面共享 hooks（按需）
+    ├── api/               # 接口调用封装（按需）
+    ├── utils/             # 纯函数工具（按需）
+    ├── styles/            # 跨页面共享样式（按需）
+    ├── types.ts           # 共享 DTO 类型
+    ├── views.tsx          # 权限码对应页面组件导出（汇总 pages/）
     ├── manifest.ts        # 装配清单（被构建期插件读取）
-    ├── logs.css           # 样式（dt-<pkg>- 前缀）
-    └── index.ts           # 导出
+    └── index.ts           # 包公开出口
 ```
+
+目录约定：
+
+- `pages/<feature>/`：一个功能点一个文件夹，页面私有的子组件、配置、样式都放在该文件夹内；不要被其他页面引用的文件挪去 `components/`。
+- `components/`、`hooks/`、`api/`、`utils/`、`styles/`、`types.ts` 是跨功能共享层，**不得反向引用 `pages/`**。
+- `manifest.ts`、`views.tsx`、`index.ts` 固定在 `src/` 根；`package.json` 的 `exports` 只指向 `./src/index.ts` 与 `./src/manifest.ts`，外部不直接依赖内部路径。
+- 共享样式（如 `styles/system.css`）在 `views.tsx` 顶部统一引入一次，页面内不再重复 import。
 
 ## 2. package.json 契约
 

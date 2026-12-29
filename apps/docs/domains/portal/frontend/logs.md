@@ -11,10 +11,10 @@
 | 文件 | 职责 |
 |---|---|
 | `manifest.ts` | `permissions` 与 `views` 映射：`system:operation:list → PortalOperationLogs`、`system:access:list → PortalAccessLogs`、`system:error:list → PortalErrorLogs`；`pages` 登记「操作/访问/错误日志 · 系统管理」 |
-| `configs.tsx` | 三种日志的数据类型 `OperationLogItem` / `AccessLogItem` / `ErrorLogItem` / `ErrorLogDetail`、`PageData<T>`、标签色工具 `ToneTag`、`statusTone`（2xx 绿 / 4xx 橙 / 5xx 红）、`methodTone`、`levelTone`、筛选下拉 `STATUS_OPTIONS` / `METHOD_OPTIONS` |
-| `LogsView.tsx` | 三个页面组件：`PortalOperationLogs`、`PortalAccessLogs`、`PortalErrorLogs`；封装查询状态、筛选行、表格列与详情抽屉 |
+| `pages/logs/configs.tsx` | 三种日志的数据类型 `OperationLogItem` / `AccessLogItem` / `ErrorLogItem` / `ErrorLogDetail`、`PageData<T>`、标签色工具 `ToneTag`、`statusTone`（2xx 绿 / 4xx 橙 / 5xx 红）、`methodTone`、`levelTone`、筛选下拉 `STATUS_OPTIONS` / `METHOD_OPTIONS` |
+| `pages/logs/LogsView.tsx` | 三个页面组件：`PortalOperationLogs`、`PortalAccessLogs`、`PortalErrorLogs`；封装查询状态、筛选行、表格列与详情抽屉 |
 | `views.tsx` / `index.ts` | 导出页面组件 |
-| `logs.css` | `dt-logs-` 前缀样式，引用 `var(--dovetail-*)` |
+| `pages/logs/logs.css` | `dt-logs-` 前缀样式，引用 `var(--dovetail-*)` |
 
 ## 实现原理与使用场景
 

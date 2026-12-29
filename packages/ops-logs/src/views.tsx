@@ -1,1 +1,1 @@
-export { OpsAccessLogs, OpsErrorLogs, OpsOperationLogs } from './LogsView'
+export { OpsAccessLogs, OpsErrorLogs, OpsOperationLogs } from './pages/logs/LogsView'

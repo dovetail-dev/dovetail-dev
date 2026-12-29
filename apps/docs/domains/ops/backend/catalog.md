@@ -80,7 +80,7 @@ WHERE deleted_at IS NULL AND status='active'
 
 ## 与前端和其他域的协作
 
-- `packages/ops-system/src/FeaturesPage.tsx` 加载 `api/v1/portal-catalog` 作为权限点数据来源，并在 `syncCatalog()` 中调用 `POST /portal-catalog/refresh`；
+- `packages/ops-system/src/pages/features/FeaturesPage.tsx` 加载 `api/v1/portal-catalog` 作为权限点数据来源，并在 `syncCatalog()` 中调用 `POST /portal-catalog/refresh`；
 - [功能字典域](/domains/ops/backend/feature) 写入 `common_tenant_features.permission_codes`，本域负责聚合对外；
 - 门户端 `internal` 域在租户 bootstrap 时把功能模板落地为菜单与角色权限；门户前端 `views` 映射的键正是这些权限码（见 [门户前端总览](/domains/portal/frontend/index)）。
 

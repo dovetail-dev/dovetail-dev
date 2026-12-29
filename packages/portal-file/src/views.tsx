@@ -1,5 +1,5 @@
-import './file.css'
-import { FileConfigPage } from './FileConfigPage'
-import { FileListPage } from './FileListPage'
+import './styles/file.css'
+import { FileConfigPage } from './pages/file-config/FileConfigPage'
+import { FileListPage } from './pages/file-list/FileListPage'
 
 export { FileConfigPage, FileListPage }

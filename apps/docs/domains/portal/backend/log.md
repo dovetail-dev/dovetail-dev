@@ -107,7 +107,7 @@
 
 ## 与前端和其他域的协作
 
-- 门户前端 `portal-logs` 包通过 `LogsView.tsx` + `configs.tsx` 复用同一套表格视图渲染三类日志；
+- 门户前端 `portal-logs` 包通过 `pages/logs/LogsView.tsx` + `pages/logs/configs.tsx` 复用同一套表格视图渲染三类日志；
 - 日志写入由中间件与各业务域的写操作触发；`log_retention_days` 由运营端套餐管理维护（见运营后端 `plan` 域）。
 
 ## 常见坑与扩展指引

@@ -1,1 +1,1 @@
-export { OpsDashboardPage } from './OpsDashboardPage'
+export { OpsDashboardPage } from './pages/dashboard/OpsDashboardPage'

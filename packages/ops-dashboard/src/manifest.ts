@@ -1,5 +1,5 @@
 import type { DovetailPackage } from '@dovetail-dev/core'
-import { OpsDashboardPage } from './OpsDashboardPage'
+import { OpsDashboardPage } from './pages/dashboard/OpsDashboardPage'
 
 export default {
   id: 'ops-dashboard',

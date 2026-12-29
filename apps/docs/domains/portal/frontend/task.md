@@ -20,7 +20,7 @@ mounts:
   component: TaskDetailPage, title: '任务详情', fallbackPath: 'task/detail/:taskId'
 ```
 
-详情页不写死绝对 URL：通过 `common.tsx` 的 `findMenuPath(menus, 'task:list:view')` + `taskDetailPath(menus, taskId)` 从后端下发菜单动态拼接，菜单缺失时用 `fallbackPath`。`pages` 数组供菜单管理页的「页面权限点」下拉选择。
+详情页不写死绝对 URL：通过 `utils/menu-path.ts` 的 `findMenuPath(menus, 'task:list:view')` + `taskDetailPath(menus, taskId)` 从后端下发菜单动态拼接，菜单缺失时用 `fallbackPath`。`pages` 数组供菜单管理页的「页面权限点」下拉选择。
 
 ## 模块清单
 
@@ -28,17 +28,17 @@ mounts:
 |---|---|
 | `manifest.ts` | 装配清单：5 个 `views`、1 个 `mounts`、5 条 `pages`、权限码数组 |
 | `types.ts` | 任务、执行人、进展日志、附件、通知、仪表盘、报告、模板等全部 DTO 类型 |
-| `common.tsx` | 公共工具：`Pager`、`TotalHint`、`SearchTail`、`errorMessage`、`useRowSelection`、状态/优先级文案与样式、`assigneeLabel`、`dueLabel`、`isAssigneeOf`、`findMenuPath`/`taskDetailPath`/`reportPagePath` |
-| `TaskListPage.tsx` | 任务列表（752 行）：筛选、分页、软删删除线、创建/指派/接纳/拒绝/改派/进展/完成/归档等快捷操作 |
-| `TaskDetailPage.tsx` | 任务详情（1074 行）：任务信息、子任务列表、时间线式进展日志、评论/阶段汇报、附件上传下载、操作菜单 |
-| `TaskFormDialog.tsx` | 新建/编辑任务弹窗：标题、描述（富文本）、优先级、标签、截止日、多执行人、子任务归属 |
-| `TaskReassignDialog.tsx` | 改派弹窗：对比原执行人集合，提交新执行人并填写原因 |
-| `RichTextEditor.tsx` | 富文本编辑器：图片压缩后转 data URI、粘贴与上传处理、空内容判定（后端 `sanitize_html` 白名单过滤） |
-| `TaskDashboardPage.tsx` | 任务仪表盘：统计卡、成员负载、趋势图与风险任务（长期无进展/逾期预警） |
-| `NotificationPage.tsx` | 消息中心：按类型展示指派/接纳/拒绝/评论/汇报/临期/逾期/归档通知，支持单条与全部已读 |
-| `ReportPage.tsx` | 报告生成（852 行）：范围/周期/输入粒度/模板/格式/模型选择、生成提交、队列状态每 4 秒轮询、重生成、md/html/docx 下载 |
-| `ReportTemplatePage.tsx` | 报告模板管理：预置/租户/个人模板、md/html/docx 上传、变量清单与预览 |
-| `task.css` | `dt-task-` 前缀样式，引用 `var(--dovetail-*)` |
+| `components/`、`hooks/`、`utils/`、`api/` | 公共组件与工具`Pager`、`TotalHint`、`SearchTail`、`errorMessage`、`useRowSelection`、状态/优先级文案与样式、`assigneeLabel`、`dueLabel`、`isAssigneeOf`、`findMenuPath`/`taskDetailPath`/`reportPagePath` |
+| `pages/task-list/TaskListPage.tsx` | 任务列表（752 行）：筛选、分页、软删删除线、创建/指派/接纳/拒绝/改派/进展/完成/归档等快捷操作 |
+| `pages/task-detail/TaskDetailPage.tsx` | 任务详情（1074 行）：任务信息、子任务列表、时间线式进展日志、评论/阶段汇报、附件上传下载、操作菜单 |
+| `components/TaskFormDialog.tsx` | 新建/编辑任务弹窗：标题、描述（富文本）、优先级、标签、截止日、多执行人、子任务归属 |
+| `components/TaskReassignDialog.tsx` | 改派弹窗：对比原执行人集合，提交新执行人并填写原因 |
+| `components/RichTextEditor.tsx` | 富文本编辑器：图片压缩后转 data URI、粘贴与上传处理、空内容判定（后端 `sanitize_html` 白名单过滤） |
+| `pages/task-dashboard/TaskDashboardPage.tsx` | 任务仪表盘：统计卡、成员负载、趋势图与风险任务（长期无进展/逾期预警） |
+| `pages/notification/NotificationPage.tsx` | 消息中心：按类型展示指派/接纳/拒绝/评论/汇报/临期/逾期/归档通知，支持单条与全部已读 |
+| `pages/report/ReportPage.tsx` | 报告生成（852 行）：范围/周期/输入粒度/模板/格式/模型选择、生成提交、队列状态每 4 秒轮询、重生成、md/html/docx 下载 |
+| `pages/report-template/ReportTemplatePage.tsx` | 报告模板管理：预置/租户/个人模板、md/html/docx 上传、变量清单与预览 |
+| `styles/task.css` | `dt-task-` 前缀样式，引用 `var(--dovetail-*)` |
 | `views.tsx` / `index.ts` | 导出六个页面组件与类型 |
 
 ## 按钮权限矩阵

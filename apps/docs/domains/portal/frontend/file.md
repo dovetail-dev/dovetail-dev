@@ -13,10 +13,10 @@
 | `manifest.ts` | `views` 映射 `file:list:view → FileListPage`、`file:config:view → FileConfigPage`；`pages` 登记「文件列表/文件配置 · 文件管理」 |
 | `views.tsx` / `index.ts` | 导出两个页面组件与类型定义 |
 | `types.ts` | `FileItem`、`FilePage`、`FileQuery`、`FileUploadResult`、`FileS3Config`、`FileConfigItem`、`FileConfigPayload` 等契约类型 |
-| `common.tsx` | 复用组件与工具：`Pager`（基于 `@dovetail-dev/ui` 的 `Pagination`）、`TotalHint`、`errorMessage`、`downloadBlob`、`readBase64`、`uploadFile`（base64 上传） |
-| `FileListPage.tsx` | 文件列表页：筛选、分页、拖拽/选择上传、下载、单删与批量删除 |
-| `FileConfigPage.tsx` | 存储配置页：本地/S3 表单、关键字与存储类型筛选、主配置切换、内置保护 |
-| `file.css` | `dt-file-` 前缀样式，视觉值用 `var(--dovetail-*)` |
+| `components/`、`utils/`、`api/` | 复用组件与工具：`Pager`（基于 `@dovetail-dev/ui` 的 `Pagination`）、`TotalHint`、`errorMessage`、`downloadBlob`、`readBase64`、`uploadFile`（base64 上传） |
+| `pages/file-list/FileListPage.tsx` | 文件列表页：筛选、分页、拖拽/选择上传、下载、单删与批量删除 |
+| `pages/file-config/FileConfigPage.tsx` | 存储配置页：本地/S3 表单、关键字与存储类型筛选、主配置切换、内置保护 |
+| `styles/file.css` | `dt-file-` 前缀样式，视觉值用 `var(--dovetail-*)` |
 
 ## 权限控制（按钮级）
 

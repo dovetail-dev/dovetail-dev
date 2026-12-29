@@ -12,9 +12,9 @@
 |---|---|
 | `manifest.ts` | `targets: ['ops']`、`permissions: ['ops:log:list','ops:access-log:list','ops:error-log:list']`，`views` 把三个权限码分别映射到 `OpsOperationLogs` / `OpsAccessLogs` / `OpsErrorLogs`，`pages` 登记权限点下拉选项 |
 | `views.tsx` / `index.ts` | 统一导出三个视图组件 |
-| `LogsView.tsx` | 三个页面组件共用 `SearchRow`、`Pager` 与 `pretty()` 工具；TanStack Query 管理列表与详情请求 |
-| `configs.tsx` | 数据类型 `OpsLog` / `OpsLogDetail` / `OpsAccessLog` / `OpsErrorLog` / `OpsErrorLogDetail` / `PageData<T>`，以及 `ToneTag`、`statusTone`、`methodTone`、`levelTone`、`STATUS_OPTIONS`、`METHOD_OPTIONS` |
-| `logs.css` | 页面样式（等宽字体、diff 卡片、堆栈框，引用 `var(--dovetail-*)`） |
+| `pages/logs/LogsView.tsx` | 三个页面组件共用 `SearchRow`、`Pager` 与 `pretty()` 工具；TanStack Query 管理列表与详情请求 |
+| `pages/logs/configs.tsx` | 数据类型 `OpsLog` / `OpsLogDetail` / `OpsAccessLog` / `OpsErrorLog` / `OpsErrorLogDetail` / `PageData<T>`，以及 `ToneTag`、`statusTone`、`methodTone`、`levelTone`、`STATUS_OPTIONS`、`METHOD_OPTIONS` |
+| `pages/logs/logs.css` | 页面样式（等宽字体、diff 卡片、堆栈框，引用 `var(--dovetail-*)`） |
 
 ## 实现原理与使用场景
 

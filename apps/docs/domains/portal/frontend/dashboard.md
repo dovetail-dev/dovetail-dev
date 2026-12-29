@@ -11,8 +11,8 @@
 | 文件 | 职责 |
 |---|---|
 | `manifest.ts` | 声明 `id: 'portal-dashboard'`、`targets: ['portal']`、`permissions: ['dashboard:view']`，`views['dashboard:view'] = DashboardPage`，`pages` 登记「概览/工作台」 |
-| `DashboardPage.tsx` | 页面主组件：身份条、四张指标卡、管理入口快捷卡片 |
-| `dashboard.css` | 页面样式（`dt-dash-` 前缀，引用 `var(--dovetail-*)`） |
+| `pages/dashboard/DashboardPage.tsx` | 页面主组件：身份条、四张指标卡、管理入口快捷卡片 |
+| `pages/dashboard/dashboard.css` | 页面样式（`dt-dash-` 前缀，引用 `var(--dovetail-*)`） |
 | `index.ts` | 导出 `DashboardPage` |
 
 ## 实现原理与使用场景
