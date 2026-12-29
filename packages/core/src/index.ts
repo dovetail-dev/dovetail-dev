@@ -13,4 +13,5 @@ export {
 } from './auth/strategy'
 export { useAuthStore, type AuthState } from './auth/store'
 export { DovetailApp, useDovetail, flattenMenus } from './shell'
+export { PersonalCenterPage, profileApi } from './profile'
 export { useNavigate, useLocation, useParams, useSearchParams, Link } from 'react-router'

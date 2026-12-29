@@ -1,0 +1,168 @@
+/* 个人中心：样式值一律取设计 token，禁止硬编码颜色/圆角/间距。 */
+
+.dt-profile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.dt-profile-nav-title {
+  padding: 4px 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--dovetail-text-muted);
+}
+
+.dt-profile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--dovetail-radius);
+  background: transparent;
+  color: var(--dovetail-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.dt-profile-nav-item:hover {
+  background: var(--dovetail-muted);
+}
+
+.dt-profile-nav-item.active {
+  background: var(--dovetail-primary-surface);
+  border-color: var(--dovetail-primary);
+}
+
+.dt-profile-nav-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dt-profile-nav-item.active .dt-profile-nav-label {
+  color: var(--dovetail-primary);
+}
+
+.dt-profile-nav-caption {
+  font-size: 12px;
+  color: var(--dovetail-text-muted);
+}
+
+.dt-profile-main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.dt-profile-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dt-profile-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--dovetail-primary);
+  margin-bottom: 4px;
+}
+
+.dt-profile-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--dovetail-text);
+}
+
+.dt-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--dovetail-text-muted);
+}
+
+.dt-profile-tenant {
+  padding: 2px 8px;
+  border-radius: var(--dovetail-radius);
+  background: var(--dovetail-muted);
+}
+
+.dt-profile-card {
+  max-width: 640px;
+}
+
+.dt-profile-card .ant-card-body {
+  padding: 20px 24px;
+}
+
+.dt-profile-hint {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dovetail-text-muted);
+}
+
+.dt-profile-form {
+  max-width: 420px;
+}
+
+.dt-profile-readonly {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  border-radius: var(--dovetail-radius);
+  background: var(--dovetail-muted);
+  font-size: 13px;
+}
+
+.dt-profile-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px 16px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--dovetail-border);
+  border-radius: var(--dovetail-radius);
+  font-size: 13px;
+}
+
+.dt-profile-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dt-profile-label {
+  color: var(--dovetail-text-muted);
+}
+
+.dt-profile-mono {
+  font-family: var(--dovetail-font-mono);
+  color: var(--dovetail-text);
+}
+
+.dt-profile-loading {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+}
+
+.dt-profile-muted {
+  font-size: 13px;
+  color: var(--dovetail-text-muted);
+}

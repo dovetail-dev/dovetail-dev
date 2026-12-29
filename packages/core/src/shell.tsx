@@ -39,6 +39,7 @@ import { DovetailProvider, Dropdown, Button, type MenuItem } from '@dovetail-dev
 import { ApiClient, tokenStore } from './api/client'
 import { useAuthStore } from './auth/store'
 import { createStrategy, type LoginCredentials, type MenuNode } from './auth/strategy'
+import { PersonalCenterPage } from './profile'
 import type {
   DovetailConfirmOptions,
   DovetailContext,
@@ -439,7 +440,7 @@ interface ProfileMe {
   tenant_id?: string
 }
 
-/** 个人资料抽屉：展示 /auth/me 的账号详情。 */
+/** 运营端个人资料抽屉：展示 /auth/me 的账号详情（门户端使用 /profile 个人中心页）。 */
 function ProfileDrawer({ open, api, onClose }: { open: boolean; api: ApiClient; onClose: () => void }) {
   const [me, setMe] = useState<ProfileMe | null>(null)
   const [loading, setLoading] = useState(false)
@@ -820,7 +821,10 @@ function AppLayout({ options, mounts = [] }: { options: DovetailOptions; mounts?
   const items = toMenuItems(auth.menus)
   const activeMount = mounts.find((m) => matchPath({ path: m.fullPath, end: true }, location.pathname))
   const current =
-    menuEntries.find((m) => m.path === location.pathname)?.title || activeMount?.title || activeMount?.key
+    (location.pathname === '/profile' ? '个人中心' : undefined) ||
+    menuEntries.find((m) => m.path === location.pathname)?.title ||
+    activeMount?.title ||
+    activeMount?.key
   const selectedKey = activeMount?.hostPath || location.pathname
   const workspaceKey = menuEntries[0]?.path
   const userInfo = auth.userInfo
@@ -951,7 +955,11 @@ function AppLayout({ options, mounts = [] }: { options: DovetailOptions; mounts?
   const userMenu: MenuItem[] = [
     { key: 'username', label: userInfo?.username || '-', disabled: true },
     { key: 'roles', label: roles.join(' / ') || userInfo?.name || '—', disabled: true },
-    { key: 'profile', label: '个人资料', onSelect: () => setProfileOpen(true) },
+    {
+      key: 'profile',
+      label: options.target === 'portal' ? '个人中心' : '个人资料',
+      onSelect: () => (options.target === 'portal' ? navigate('/profile') : setProfileOpen(true)),
+    },
     {
       key: 'logout',
       label: '退出登录',
@@ -1179,6 +1187,7 @@ function AppShell({
           )
         }
       >
+        {options.target === 'portal' && <Route path="/profile" element={<PersonalCenterPage />} />}
         {menuRoutes.map((m) => {
           const Comp = (m.permission && views.get(m.permission)) || null
           return (
