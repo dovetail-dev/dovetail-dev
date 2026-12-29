@@ -39,6 +39,7 @@ export default defineConfig({
             { text: '认证与会话 auth', link: '/domains/portal/backend/auth' },
             { text: '身份与权限 identity', link: '/domains/portal/backend/identity' },
             { text: '任务管理 task', link: '/domains/portal/backend/task' },
+            { text: '虚拟团队 team', link: '/domains/portal/backend/team' },
           ],
         },
         {
