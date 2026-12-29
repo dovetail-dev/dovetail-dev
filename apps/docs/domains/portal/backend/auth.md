@@ -79,7 +79,7 @@
 
 所有查询与更新都带 `tenant_id = JWT.tenant_id` 条件，跨租户 `jti` 不可见且返回 404；撤销时同时写 `portal_auth_oauth_revoked_tokens` 黑名单。**管理员当前登录会话会被跳过或拒绝撤销**（单会话撤销返回 400「当前会话请通过退出登录结束」），避免误把自己锁在外面；响应统一为 `{ revoked, skipped }`。
 
-菜单与按钮权限为 `system:session:list`（菜单 `/system/sessions`「会话管理」）+ `system:session:revoke`（按钮「强制退出」），内置 `tenant_admin` 角色默认授权。存量租户通过幂等脚本 `rust-backends/scripts/2026-12-29-session-menu.sql` 补建，新租户在 `internal/handler.rs` 的 bootstrap 中调用 `ensure_session_menu` 自动补建。
+菜单与按钮权限为 `system:session:list`（三级菜单 `/system/sessions`「会话管理」，位于「系统管理 / OAuth」目录下）+ `system:session:revoke`（按钮「强制退出」），内置 `tenant_admin` 角色默认授权。存量租户通过幂等脚本 `rust-backends/scripts/2026-12-29-session-menu.sql` 与 `rust-backends/scripts/2026-12-29-oauth-menu-group.sql` 补建/重组，新租户在 `internal/handler.rs` 的 bootstrap 中调用 `ensure_session_menu` 自动补建「OAuth」二级目录及「应用管理」「会话管理」三级菜单。
 
 ### 7. 租户切换与实时权限
 

@@ -8,19 +8,21 @@
 
 ## 装配契约（manifest.ts）
 
-| 权限码                      | 页面                | 中文名 / 分组           |
-| --------------------------- | ------------------- | ----------------------- |
-| `system:user:list`          | `UsersPage`         | 用户管理 / 系统管理     |
-| `system:role:list`          | `RolesPage`         | 角色管理 / 系统管理     |
-| `system:menu:list`          | `MenusPage`         | 菜单管理 / 系统管理     |
-| `system:dept:list`          | `DeptPage`          | 部门管理 / 系统管理     |
-| `system:position:list`      | `PositionPage`      | 岗位管理 / 系统管理     |
-| `system:team:list`          | `TeamPage`          | 团队管理 / 系统管理     |
-| `system:my-plan:view`       | `MyPlanPage`        | 我的套餐 / 系统管理     |
-| `system:session:list`       | `SessionsPage`      | 会话管理 / 系统管理     |
-| `system:social-client:list` | `SocialClientsPage` | 三方登录 / 系统管理     |
-| `system:model-config:view`  | `ModelConfigPage`   | 模型配置 / 系统管理     |
-| `system:oauth-client:list`  | `OAuthClientsPage`  | OAuth 客户端 / 系统管理 |
+| 权限码                      | 页面                | 中文名 / 分组               |
+| --------------------------- | ------------------- | --------------------------- |
+| `system:user:list`          | `UsersPage`         | 用户管理 / 系统管理         |
+| `system:role:list`          | `RolesPage`         | 角色管理 / 系统管理         |
+| `system:menu:list`          | `MenusPage`         | 菜单管理 / 系统管理         |
+| `system:dept:list`          | `DeptPage`          | 部门管理 / 系统管理         |
+| `system:position:list`      | `PositionPage`      | 岗位管理 / 系统管理         |
+| `system:team:list`          | `TeamPage`          | 团队管理 / 系统管理         |
+| `system:my-plan:view`       | `MyPlanPage`        | 我的套餐 / 系统管理         |
+| `system:session:list`       | `SessionsPage`      | 会话管理 / OAuth / 系统管理 |
+| `system:social-client:list` | `SocialClientsPage` | 三方登录 / 系统管理         |
+| `system:model-config:view`  | `ModelConfigPage`   | 模型配置 / 系统管理         |
+| `system:oauth-client:list`  | `OAuthClientsPage`  | 应用管理 / OAuth / 系统管理 |
+
+侧栏菜单为三级结构：「系统管理」→「OAuth」（目录 `/system/oauth`，无权限码）→「应用管理」（`/system/oauth-client`）与「会话管理」（`/system/sessions`）。目录由后端 bootstrap 与存量迁移幂等建立，权限码与页面路由保持不变。
 
 ## 逐模块说明
 
