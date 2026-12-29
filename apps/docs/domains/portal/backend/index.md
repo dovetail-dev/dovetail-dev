@@ -99,7 +99,7 @@ node scripts/dev-watch.mjs portal # 保存即重启（停旧进程后 cargo run�
 - [身份与权限 identity](/domains/portal/backend/identity)
 - [任务管理 task](/domains/portal/backend/task)
 - [虚拟团队 team](/domains/portal/backend/team)
-- 文件管理 `file`
+- [文件管理 file](/domains/portal/backend/file)
 - 报告生成 `report`
 - 日志审计 `log`
 - 套餐与权限目录 `plan`

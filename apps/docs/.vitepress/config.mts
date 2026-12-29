@@ -40,6 +40,7 @@ export default defineConfig({
             { text: '身份与权限 identity', link: '/domains/portal/backend/identity' },
             { text: '任务管理 task', link: '/domains/portal/backend/task' },
             { text: '虚拟团队 team', link: '/domains/portal/backend/team' },
+            { text: '文件管理 file', link: '/domains/portal/backend/file' },
           ],
         },
         {
