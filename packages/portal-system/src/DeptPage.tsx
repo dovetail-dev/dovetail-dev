@@ -91,7 +91,7 @@ export function DeptPage() {
 
   useEffect(() => {
     api
-      .get<{ items: UserItem[] }>('api/v1/users', { page: 1, size: 200 })
+      .get<{ items: UserItem[] }>('api/v1/users', { page_no: 1, page_size: 200 })
       .then((data) => setUsers(data.items || []))
       .catch(() => setUsers([]))
   }, [api])

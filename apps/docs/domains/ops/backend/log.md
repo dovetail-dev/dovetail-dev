@@ -117,10 +117,10 @@
 
 | 方法与路径 | 权限码 | 说明 |
 |---|---|---|
-| `GET /logs` | `ops:log:list` | 操作日志分页列表，支持 `keyword`、`action`、`page_no`、`page_size` |
+| `GET /logs` | `ops:log:list` | 操作日志分页列表，支持 `keyword`、`action`、`start_time`、`end_time`、`page_no`、`page_size` |
 | `GET /logs/{id}` | `ops:log:list` | 操作日志详情，`detail` 解析为 JSON；不存在返回 404 |
-| `GET /access-logs` | `ops:access-log:list` | 访问日志分页列表，支持 `keyword`、`method`、`status` |
-| `GET /error-logs` | `ops:error-log:list` | 错误日志分页列表，支持 `keyword`、`level`、`status`；不含 `stack_trace` |
+| `GET /access-logs` | `ops:access-log:list` | 访问日志分页列表，支持 `keyword`、`method`、`status`、`start_time`、`end_time`、`page_no`、`page_size` |
+| `GET /error-logs` | `ops:error-log:list` | 错误日志分页列表，支持 `keyword`、`level`、`status`、`start_time`、`end_time`、`page_no`、`page_size`；不含 `stack_trace` |
 | `GET /error-logs/{id}` | `ops:error-log:list` | 错误日志详情，附加 `stack_trace`；不存在返回 404 |
 
 ## 使用场景
@@ -142,3 +142,4 @@
 3. `status` 过滤中无法识别的值会被静默忽略（返回全部），前端下拉应限定为 `2xx/3xx/4xx/5xx` 或精确三位状态码。
 4. `keyword` 匹配是大小写敏感的子串匹配，与 `oauth_client` 域的小写包含匹配不同；中文关键字不受影响，英文大小写需留意。
 5. 详情接口按需包含 `detail` 解析结果和 `stack_trace`，不要为了省事在列表接口返回堆栈，否则列表响应会显著膨胀。
+6. `LogQuery` 的分页字段为 `page_no`/`page_size`（`#[serde(alias = "page")]` / `alias = "size"` 兼容旧调用方）。Axum `Query` 会静默忽略未声明字段，新增筛选条件时必须同步在 `dto.rs` 声明并在 `handler.rs` 实现过滤，否则前端发了请求也不会生效。

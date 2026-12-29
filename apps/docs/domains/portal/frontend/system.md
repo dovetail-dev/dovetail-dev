@@ -62,3 +62,4 @@
 1. 菜单管理页的权限点下拉来自后端代码扫描清单；新增页面/按钮权限时须先更新后端权限目录与 `manifest.permissions`，否则这里无法配置。
 2. 团队成员是整体替换语义；OAuth 客户端 TTL 单位是分钟，0 表示清空回退全局默认值。
 3. 新增系统管理页面时按「建组件 → `views.tsx` 导出 → `manifest.ts` 登记 views/pages/permissions → 后端菜单与权限点」的顺序接入，并在同一提交中更新对应文档。
+4. `UsersPage`、`RolesPage` 与 `DeptPage` 调 `api/v1/users`、`api/v1/roles` 时须传 `page_no`/`page_size`（后端 `UserListQuery` 字段；`DeptPage` 用 `page_no:1, page_size:200` 拉取用户下拉）。传 `page`/`size` 会被 Axum 静默忽略，导致翻页无变化或下拉只显示 20 条。

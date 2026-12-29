@@ -101,8 +101,8 @@ export function UsersPage() {
     setLoading(true)
     api
       .get<{ items: UserItem[]; total: number }>('api/v1/users', {
-        page: applied.page,
-        size: applied.size,
+        page_no: applied.page,
+        page_size: applied.size,
         keyword: applied.keyword || undefined,
         status: applied.status || undefined,
         dept_id: applied.deptId ?? undefined,

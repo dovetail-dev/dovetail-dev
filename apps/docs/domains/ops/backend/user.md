@@ -43,7 +43,7 @@
 
 | 方法与路径 | 权限码 | 说明 |
 |---|---|---|
-| `GET /users` | `ops:user:list` | 分页列表 |
+| `GET /users` | `ops:user:list` | 分页列表，支持 `keyword`、`status`、`role_id`、`page_no`/`page_size`（兼容 `page`/`size` 别名） |
 | `GET/PUT/DELETE /users/{id}` | `ops:user:list/update/delete` | 详情、更新、软删 |
 | `POST /users` | `ops:user:create` | 新建并分配角色 |
 | `PATCH /users/{id}/status` | `ops:user:toggle` | 启停（Query 参数） |

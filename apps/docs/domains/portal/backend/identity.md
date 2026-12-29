@@ -185,3 +185,4 @@ portal_system_user_roles (按租户+用户)
 2. 软删表重建记录依赖 `vk_*` 生成列；新增唯一业务键时同步设计对应 `vk_*` 列与唯一索引，不要直接在真实列上加 UNIQUE。
 3. `navigation_tree` 中目录节点只有存在可访问子节点才保留；`/auth/menus` 返回的是导航树（剔除按钮），而 `/menus/tree` 返回完整管理树。
 4. 用户列表脱敏在 `enrich_user` 完成，新增用户输出字段时检查是否需要按权限脱敏。
+5. `GET /users` 与 `GET /roles` 共用 `UserListQuery`，分页字段为 `page_no`/`page_size`（同时通过 `#[serde(alias = "page")]` / `alias = "size"` 兼容 `page`/`size`）。Axum `Query` 会静默忽略未声明字段，前端传错参数名不会报错，但会恒定返回第 1 页；新增筛选条件时须前后端同提交对齐。

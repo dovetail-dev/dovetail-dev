@@ -54,7 +54,7 @@
 
 ## 常见坑与扩展指引
 
-1. **时间范围筛选当前不生效**：访问日志与错误日志会把 `start_time`/`end_time` 传给后端，但 Rust `LogQuery` 未声明这两个参数，Axum 默认忽略未知查询字段；若要真正生效，需同步在后端 `dto.rs` 与 `handler.rs` 增加时间过滤。
+1. **查询参数必须与后端 DTO 同名**：Axum 的 `Query` 提取器默认忽略未声明的查询字段，传错名字不会报错，只会静默失效。本包统一使用 `page_no`/`page_size`（后端 `LogQuery` 兼容 `page`/`size` 别名），访问/错误日志的 `start_time`/`end_time` 由后端 `LogQuery` + `handler.rs` 的时间过滤实现（格式 `YYYY-MM-DDTHH:mm:ss`）。新增筛选条件时须前后端同提交对齐。
 2. 操作日志后端支持 `action` 过滤，但前端筛选行未暴露该条件；需要按动作排查时可在 `OpsOperationLogs` 的 `applied` 中追加 `action`。
 3. 详情请求用 `enabled: Boolean(detailRow?.id)` 控制，只有在选中行后才触发；不要改成列表预加载所有详情，否则 `detail` 与 `stack_trace` 会显著放大请求体积。
 4. 所有色调封装在 `configs.tsx` 的 `ToneTag` 与 `*Tone` 函数中，新增日志级别或状态码段时只需扩展这些纯函数，业务组件不硬编码颜色。
