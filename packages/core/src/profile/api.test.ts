@@ -102,4 +102,37 @@ describe('profileApi', () => {
     expect(JSON.parse(calls[1].body || '{}')).toEqual({ jti: 'jti-1' })
     expect(calls[2].url).toBe('http://api.test/api/v1/auth/sessions/revoke-others')
   })
+
+  it('查询 MFA 状态、生成密钥并凭动态口令开关', async () => {
+    const calls: Array<{ url: string; method: string; body?: string }> = []
+    const api = makeClient(
+      vi.fn(async (input: RequestInfo | URL) => {
+        const req = input as Request
+        calls.push({
+          url: req.url,
+          method: req.method,
+          body: req.method === 'GET' ? undefined : await req.clone().text(),
+        })
+        if (req.url.endsWith('/auth/mfa/setup')) {
+          return okJson({
+            code: 0,
+            data: { enabled: false, secret: 'JBSWY3DPEHPK3PXP', otpauth_uri: 'otpauth://totp/demo' },
+          })
+        }
+        return okJson({ code: 0, data: { enabled: !req.url.endsWith('/disable') } })
+      }),
+    )
+    await expect(profileApi.mfaStatus(api)).resolves.toEqual({ enabled: true })
+    await expect(profileApi.mfaSetup(api)).resolves.toMatchObject({ secret: 'JBSWY3DPEHPK3PXP' })
+    await profileApi.mfaEnable(api, '123456')
+    await profileApi.mfaDisable(api, '654321')
+    expect(calls.map((c) => c.url)).toEqual([
+      'http://api.test/api/v1/auth/mfa',
+      'http://api.test/api/v1/auth/mfa/setup',
+      'http://api.test/api/v1/auth/mfa/enable',
+      'http://api.test/api/v1/auth/mfa/disable',
+    ])
+    expect(JSON.parse(calls[2].body || '{}')).toEqual({ code: '123456' })
+    expect(JSON.parse(calls[3].body || '{}')).toEqual({ code: '654321' })
+  })
 })

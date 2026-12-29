@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { PagePanel } from '@dovetail-dev/ui'
 import { useDovetail } from '../shell'
+import { MfaCard } from './MfaCard'
 import { PasswordCard } from './PasswordCard'
 import { ProfileBasicsCard } from './ProfileBasicsCard'
 import { SessionsCard } from './SessionsCard'
 import './profile.css'
 
-type SectionKey = 'profile' | 'password' | 'sessions'
+type SectionKey = 'profile' | 'password' | 'sessions' | 'mfa'
 
 interface ProfileSection {
   key: SectionKey
@@ -18,6 +19,7 @@ const SECTIONS: ProfileSection[] = [
   { key: 'profile', label: '基本资料', caption: '姓名、手机与邮箱' },
   { key: 'password', label: '修改密码', caption: '登录密码维护' },
   { key: 'sessions', label: '已登录客户端', caption: '在线会话与强制下线' },
+  { key: 'mfa', label: '二次验证', caption: 'TOTP 动态口令' },
 ]
 
 /** 个人中心：头像下拉静态入口，无需菜单权限，所有登录用户均可访问。 */
@@ -61,6 +63,7 @@ export function PersonalCenterPage() {
         {active === 'profile' && <ProfileBasicsCard />}
         {active === 'password' && <PasswordCard />}
         {active === 'sessions' && <SessionsCard />}
+        {active === 'mfa' && <MfaCard />}
       </div>
     </PagePanel>
   )

@@ -20,6 +20,16 @@ export interface ChangePasswordBody {
   new_password: string
 }
 
+export interface MfaStatusOut {
+  enabled: boolean
+}
+
+export interface MfaSetupOut {
+  enabled: boolean
+  secret: string
+  otpauth_uri: string
+}
+
 export interface SessionOut {
   jti: string
   tenant_id: string
