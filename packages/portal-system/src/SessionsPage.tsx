@@ -132,7 +132,7 @@ export function SessionsPage() {
     {
       key: 'user',
       title: '用户',
-      width: 160,
+      width: 140,
       render: (r) => (
         <div className="dt-sys-session-user">
           <span>{r.real_name || r.username || '—'}</span>
@@ -143,20 +143,20 @@ export function SessionsPage() {
     {
       key: 'client_id',
       title: '客户端',
-      width: 140,
+      width: 120,
       ellipsis: true,
       render: (r) => <span className="dt-mono">{r.client_id}</span>,
     },
     {
       key: 'ip',
       title: 'IP 地址',
-      width: 130,
+      width: 110,
       render: (r) => <span className="dt-mono dt-sys-muted">{r.ip || '—'}</span>,
     },
     {
       key: 'user_agent',
-      title: '设备 / User-Agent',
-      width: 200,
+      title: '设备 / UA',
+      width: 160,
       ellipsis: true,
       render: (r) => (
         <span className="dt-sys-session-ua" title={r.user_agent || ''}>
@@ -166,26 +166,25 @@ export function SessionsPage() {
     },
     {
       key: 'created_at',
-      title: '登录时间',
-      width: 170,
-      render: (r) => <span className="dt-mono dt-sys-muted">{formatDateTime(r.created_at)}</span>,
-    },
-    {
-      key: 'last_used_at',
-      title: '最近活跃',
-      width: 170,
-      render: (r) => <span className="dt-mono dt-sys-muted">{formatDateTime(r.last_used_at)}</span>,
+      title: '登录 / 最近活跃',
+      width: 165,
+      render: (r) => (
+        <div className="dt-sys-session-time">
+          <span className="dt-mono dt-sys-muted">{formatDateTime(r.created_at)}</span>
+          <span className="dt-mono dt-sys-muted">活跃 {formatDateTime(r.last_used_at)}</span>
+        </div>
+      ),
     },
     {
       key: 'expires_at',
       title: '过期时间',
-      width: 170,
+      width: 150,
       render: (r) => <span className="dt-mono dt-sys-muted">{formatDateTime(r.expires_at)}</span>,
     },
     {
       key: 'status',
       title: '状态',
-      width: 90,
+      width: 75,
       render: (r) =>
         r.status === 'active' ? (
           <TagBox color="green">在线</TagBox>
@@ -200,7 +199,7 @@ export function SessionsPage() {
           {
             key: 'actions',
             title: '操作',
-            width: 180,
+            width: 150,
             render: (r: AdminSessionItem) => (
               <>
                 {r.status === 'active' && (
@@ -274,7 +273,7 @@ export function SessionsPage() {
         rowKey={(r) => r.jti}
         loading={loading}
         selectedKeys={canRevoke ? selectedKeys : undefined}
-        onSelectionChange={canRevoke ? (keys) => setSelectedKeys(keys) : undefined}
+        onSelectedKeysChange={canRevoke ? setSelectedKeys : undefined}
         emptyText="暂无会话记录"
       />
     </PagePanel>

@@ -49,6 +49,12 @@
   font-size: 12px;
   color: var(--dovetail-text-muted, #6b7280);
 }
+.dt-sys-session-time {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
 
 /* 左侧部门树 */
 .dt-dept-tree {
