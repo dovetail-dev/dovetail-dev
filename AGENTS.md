@@ -30,6 +30,7 @@ packages/
 3. `apps/docs/guide/authoring-a-package.md` — 开发一个业务包的完整流程
 4. `apps/docs/guide/packages.md` — 现有包清单与职责
 5. `apps/docs/guide/release.md` — changeset 与 GitHub Packages 发布流程
+6. `apps/docs/domains/index.md` — 门户/运营 × 前端/后端四象限功能域扫盲文档索引（逐模块原理、数据库表与使用场景）
 
 契约源头是 `packages/core/src/contracts.ts`（`DovetailPackage`、`DovetailViewMap`、`DovetailRouteMount`、`DovetailPageMeta`），改动契约必须同步上述文档。
 
