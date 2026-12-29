@@ -104,8 +104,30 @@
   max-width: 640px;
 }
 
+.dt-profile-card-wide {
+  max-width: 1080px;
+}
+
 .dt-profile-card .ant-card-body {
   padding: 20px 24px;
+}
+
+.dt-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dt-profile-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dt-profile-row-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .dt-profile-hint {

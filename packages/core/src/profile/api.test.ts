@@ -73,4 +73,33 @@ describe('profileApi', () => {
       new_password: 'new-pass',
     })
   })
+
+  it('列出并吊销登录会话', async () => {
+    const calls: Array<{ url: string; method: string; body?: string }> = []
+    const api = makeClient(
+      vi.fn(async (input: RequestInfo | URL) => {
+        const req = input as Request
+        calls.push({
+          url: req.url,
+          method: req.method,
+          body: req.method === 'GET' ? undefined : await req.clone().text(),
+        })
+        return okJson({
+          code: 0,
+          message: 'ok',
+          data:
+            req.method === 'GET'
+              ? [{ jti: 'jti-1', client_id: 'web', status: 'active', is_current: false }]
+              : { revoked: 1 },
+        })
+      }),
+    )
+    await expect(profileApi.listSessions(api)).resolves.toMatchObject([{ jti: 'jti-1' }])
+    await expect(profileApi.revokeSession(api, 'jti-1')).resolves.toEqual({ revoked: 1 })
+    await expect(profileApi.revokeOtherSessions(api)).resolves.toEqual({ revoked: 1 })
+    expect(calls[0].url).toBe('http://api.test/api/v1/auth/sessions')
+    expect(calls[1].url).toBe('http://api.test/api/v1/auth/sessions/revoke')
+    expect(JSON.parse(calls[1].body || '{}')).toEqual({ jti: 'jti-1' })
+    expect(calls[2].url).toBe('http://api.test/api/v1/auth/sessions/revoke-others')
+  })
 })

@@ -20,6 +20,19 @@ export interface ChangePasswordBody {
   new_password: string
 }
 
+export interface SessionOut {
+  jti: string
+  tenant_id: string
+  client_id: string
+  ip: string | null
+  user_agent: string | null
+  created_at: string
+  last_used_at: string
+  expires_at: string
+  is_current: boolean
+  status: 'active' | 'revoked' | 'expired'
+}
+
 /** 统一取后端错误文案，避免把 [object Object] 弹给用户。 */
 export function errorMessage(err: unknown, fallback = '操作失败'): string {
   if (err instanceof Error && err.message.trim()) return err.message

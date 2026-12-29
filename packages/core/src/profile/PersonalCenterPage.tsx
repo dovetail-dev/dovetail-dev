@@ -3,9 +3,10 @@ import { PagePanel } from '@dovetail-dev/ui'
 import { useDovetail } from '../shell'
 import { PasswordCard } from './PasswordCard'
 import { ProfileBasicsCard } from './ProfileBasicsCard'
+import { SessionsCard } from './SessionsCard'
 import './profile.css'
 
-type SectionKey = 'profile' | 'password'
+type SectionKey = 'profile' | 'password' | 'sessions'
 
 interface ProfileSection {
   key: SectionKey
@@ -16,6 +17,7 @@ interface ProfileSection {
 const SECTIONS: ProfileSection[] = [
   { key: 'profile', label: '基本资料', caption: '姓名、手机与邮箱' },
   { key: 'password', label: '修改密码', caption: '登录密码维护' },
+  { key: 'sessions', label: '已登录客户端', caption: '在线会话与强制下线' },
 ]
 
 /** 个人中心：头像下拉静态入口，无需菜单权限，所有登录用户均可访问。 */
@@ -58,6 +60,7 @@ export function PersonalCenterPage() {
         </div>
         {active === 'profile' && <ProfileBasicsCard />}
         {active === 'password' && <PasswordCard />}
+        {active === 'sessions' && <SessionsCard />}
       </div>
     </PagePanel>
   )
