@@ -7,12 +7,13 @@ import {
   OAuthClientsPage,
   PositionPage,
   RolesPage,
+  SessionsPage,
   SocialClientsPage,
   TeamPage,
   UsersPage,
 } from './views'
 
-/** 门户端系统管理域包：用户、角色、菜单、部门、岗位、团队、套餐、三方登录、模型与 OAuth 客户端。 */
+/** 门户端系统管理域包：用户、角色、菜单、部门、岗位、团队、套餐、会话、三方登录、模型与 OAuth 客户端。 */
 export default {
   id: 'portal-system',
   name: '@dovetail-dev/portal-system',
@@ -26,6 +27,8 @@ export default {
     'system:position:list',
     'system:team:list',
     'system:my-plan:view',
+    'system:session:list',
+    'system:session:revoke',
     'system:social-client:list',
     'system:model-config:view',
     'system:oauth-client:list',
@@ -38,6 +41,7 @@ export default {
     'system:position:list': PositionPage,
     'system:team:list': TeamPage,
     'system:my-plan:view': MyPlanPage,
+    'system:session:list': SessionsPage,
     'system:social-client:list': SocialClientsPage,
     'system:model-config:view': ModelConfigPage,
     'system:oauth-client:list': OAuthClientsPage,
@@ -50,6 +54,7 @@ export default {
     { permission: 'system:position:list', label: '岗位管理', group: '系统管理' },
     { permission: 'system:team:list', label: '团队管理', group: '系统管理' },
     { permission: 'system:my-plan:view', label: '我的套餐', group: '系统管理' },
+    { permission: 'system:session:list', label: '会话管理', group: '系统管理' },
     { permission: 'system:social-client:list', label: '三方登录', group: '系统管理' },
     { permission: 'system:model-config:view', label: '模型配置', group: '系统管理' },
     { permission: 'system:oauth-client:list', label: 'OAuth 客户端', group: '系统管理' },

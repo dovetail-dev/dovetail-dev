@@ -374,3 +374,25 @@ export interface OAuthClientPayload {
   enabled?: boolean
   isActive?: boolean
 }
+
+/* ------------------------------ 会话管理（管理员） ------------------------------ */
+
+export interface AdminSessionItem {
+  jti: string
+  user_id: string
+  username: string
+  real_name: string
+  tenant_id: string
+  client_id: string
+  ip: string | null
+  user_agent: string | null
+  created_at: string
+  last_used_at: string
+  expires_at: string
+  status: 'active' | 'expired' | 'revoked'
+}
+
+export interface RevokeSessionsResult {
+  revoked: number
+  skipped: number
+}
