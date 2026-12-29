@@ -101,7 +101,7 @@ node scripts/dev-watch.mjs portal # 保存即重启（停旧进程后 cargo run�
 - [虚拟团队 team](/domains/portal/backend/team)
 - [文件管理 file](/domains/portal/backend/file)
 - [报告生成 report](/domains/portal/backend/report)
-- 日志审计 `log`
+- [日志审计 log](/domains/portal/backend/log)
 - 套餐与权限目录 `plan`
 - OAuth 客户端 `oauth_client`
 - SSO 授权 `sso`

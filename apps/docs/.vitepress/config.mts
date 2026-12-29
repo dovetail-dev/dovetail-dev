@@ -42,6 +42,7 @@ export default defineConfig({
             { text: '虚拟团队 team', link: '/domains/portal/backend/team' },
             { text: '文件管理 file', link: '/domains/portal/backend/file' },
             { text: '报告生成 report', link: '/domains/portal/backend/report' },
+            { text: '日志审计 log', link: '/domains/portal/backend/log' },
           ],
         },
         {
