@@ -45,6 +45,7 @@ export default defineConfig({
             { text: '日志审计 log', link: '/domains/portal/backend/log' },
             { text: '套餐与目录 plan', link: '/domains/portal/backend/plan' },
             { text: 'OAuth 客户端 oauth_client', link: '/domains/portal/backend/oauth_client' },
+            { text: 'SSO 授权 sso', link: '/domains/portal/backend/sso' },
           ],
         },
         {
