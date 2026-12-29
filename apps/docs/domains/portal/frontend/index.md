@@ -36,6 +36,6 @@
 
 - [工作台概览 dashboard](/domains/portal/frontend/dashboard)
 - 任务工作台 `task`
-- 文件管理 `file`
+- [文件管理 file](/domains/portal/frontend/file)
 - 日志审计 `logs`
 - 系统管理 `system`

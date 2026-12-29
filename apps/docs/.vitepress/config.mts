@@ -55,6 +55,7 @@ export default defineConfig({
           items: [
             { text: '门户前端总览', link: '/domains/portal/frontend/index' },
             { text: '工作台概览 dashboard', link: '/domains/portal/frontend/dashboard' },
+            { text: '文件管理 file', link: '/domains/portal/frontend/file' },
           ],
         },
         {
