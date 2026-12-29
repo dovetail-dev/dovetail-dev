@@ -11,7 +11,7 @@
 1. 运营定义「任务管理」「文件管理」「报告生成」等功能，配置其默认菜单树与权限点，先以 `draft` 草稿保存，校验通过后发布为 `active`；
 2. 在套餐编辑页勾选已发布功能，形成 `common_tenant_plan_features` 关联（见 [套餐管理域](/domains/ops/backend/plan)）；
 3. 门户端租户开通/变更套餐时读取功能字典，把菜单模板落地为 `portal_system_menus` 与 `portal_system_role_menus`（见 [门户内部域](/domains/portal/backend/internal)）；
-4. 运营端查看门户权限契约快照（见 门户目录域 `catalog`），确认前端声明的权限点与功能字典一致。
+4. 运营端查看门户权限契约快照（见 [门户目录域](/domains/ops/backend/catalog)），确认前端声明的权限点与功能字典一致。
 
 ## 核心原理
 
@@ -121,7 +121,7 @@
 
 - 前端 `ops-system` 的 `FeaturesPage.tsx` 与 `PlansPage.tsx` 分别维护功能字典、套餐功能勾选；
 - [套餐管理域](/domains/ops/backend/plan) 通过 `common_tenant_plan_features` 把功能挂到套餐；
-- 门户目录域 `catalog` 汇总所有 `active` 功能的 `permission_codes`，生成版本化的门户权限契约快照；
+- [门户目录域](/domains/ops/backend/catalog) 汇总所有 `active` 功能的 `permission_codes`，生成版本化的门户权限契约快照；
 - 门户端 `internal` 域在租户 bootstrap 时按套餐功能落地菜单与权限，`identity` 域再据此计算用户可访问菜单与权限码。
 
 ## 常见坑与扩展指引
