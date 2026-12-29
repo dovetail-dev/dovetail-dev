@@ -56,7 +56,7 @@ node scripts/dev-watch.mjs ops   # 保存即重启
 ## 域文档索引
 
 - [运营认证 auth](/domains/ops/backend/auth)
-- 运营用户 `user`
+- [运营用户 user](/domains/ops/backend/user)
 - 运营角色 `role`
 - 运营菜单 `menu`
 - 租户管理 `tenant`
