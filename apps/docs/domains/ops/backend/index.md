@@ -57,9 +57,9 @@ node scripts/dev-watch.mjs ops   # 保存即重启
 
 - [运营认证 auth](/domains/ops/backend/auth)
 - [运营用户 user](/domains/ops/backend/user)
-- 运营角色 `role`
-- 运营菜单 `menu`
-- 租户管理 `tenant`
+- [运营角色 role](/domains/ops/backend/role)
+- [运营菜单 menu](/domains/ops/backend/menu)
+- [租户管理 tenant](/domains/ops/backend/tenant)
 - 租户部门 `tenant_department`
 - 租户岗位 `tenant_position`
 - 租户成员 `tenant_user`

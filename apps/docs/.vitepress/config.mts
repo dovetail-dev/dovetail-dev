@@ -67,6 +67,9 @@ export default defineConfig({
             { text: '运营后端总览', link: '/domains/ops/backend/index' },
             { text: '运营认证 auth', link: '/domains/ops/backend/auth' },
             { text: '运营用户 user', link: '/domains/ops/backend/user' },
+            { text: '运营角色 role', link: '/domains/ops/backend/role' },
+            { text: '运营菜单 menu', link: '/domains/ops/backend/menu' },
+            { text: '租户管理 tenant', link: '/domains/ops/backend/tenant' },
           ],
         },
         {
