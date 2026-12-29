@@ -28,11 +28,6 @@ export function ProfileBasicsCard() {
         if (!alive) return
         setProfile(data)
         setSummary(me)
-        form.setFieldsValue({
-          real_name: data.real_name,
-          phone: data.phone || '',
-          email: data.email || '',
-        })
       })
       .catch((err) => notify(errorMessage(err, '加载个人资料失败'), 'error'))
       .finally(() => {
@@ -41,7 +36,17 @@ export function ProfileBasicsCard() {
     return () => {
       alive = false
     }
-  }, [api, form, notify])
+  }, [api, notify])
+
+  // Form 挂载后再回填，避免未连接表单实例时调用 setFieldsValue 产生 React 警告
+  useEffect(() => {
+    if (loading || !profile) return
+    form.setFieldsValue({
+      real_name: profile.real_name,
+      phone: profile.phone || '',
+      email: profile.email || '',
+    })
+  }, [loading, profile, form])
 
   async function submit(values: ProfileUpdateBody) {
     setSaving(true)
