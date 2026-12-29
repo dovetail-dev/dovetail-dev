@@ -68,4 +68,4 @@ node scripts/dev-watch.mjs ops   # 保存即重启
 - [功能字典 feature](/domains/ops/backend/feature)
 - [门户权限目录 catalog](/domains/ops/backend/catalog)
 - [OAuth 客户端 oauth_client](/domains/ops/backend/oauth_client)
-- 日志审计 `log`
+- [日志审计 log](/domains/ops/backend/log)

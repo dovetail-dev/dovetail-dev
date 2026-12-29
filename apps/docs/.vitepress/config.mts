@@ -78,6 +78,7 @@ export default defineConfig({
             { text: '功能字典 feature', link: '/domains/ops/backend/feature' },
             { text: '门户权限目录 catalog', link: '/domains/ops/backend/catalog' },
             { text: 'OAuth 客户端 oauth_client', link: '/domains/ops/backend/oauth_client' },
+            { text: '日志审计 log', link: '/domains/ops/backend/log' },
           ],
         },
         {
