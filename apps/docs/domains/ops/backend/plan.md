@@ -34,7 +34,7 @@
 | `description` | text NULL | 套餐说明 |
 | `vk_code` / `vk_id` / `created_at` / `updated_at` / `deleted_at` | — | 虚拟唯一键与时间戳 |
 
-索引：`uq_system_plans_vk_code(vk_code) UNIQUE`。套餐-功能关联见 `common_tenant_plan_features`（由 [功能字典域](/domains/ops/backend/feature) 维护）。
+索引：`uq_system_plans_vk_code(vk_code) UNIQUE`。套餐-功能关联见 `common_tenant_plan_features`（由功能字典域维护）。
 
 ## 接口清单
 

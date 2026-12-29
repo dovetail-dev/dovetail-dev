@@ -65,7 +65,7 @@ node scripts/dev-watch.mjs ops   # 保存即重启
 - [租户成员 tenant_user](/domains/ops/backend/tenant_user)
 - [门户用户 portal_user](/domains/ops/backend/portal_user)
 - [套餐管理 plan](/domains/ops/backend/plan)
-- 功能字典 `feature`
+- [功能字典 feature](/domains/ops/backend/feature)
 - 权限目录 `catalog`
 - OAuth 客户端 `oauth_client`
 - 日志审计 `log`

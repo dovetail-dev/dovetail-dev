@@ -75,6 +75,7 @@ export default defineConfig({
             { text: '租户成员 tenant_user', link: '/domains/ops/backend/tenant_user' },
             { text: '门户用户 portal_user', link: '/domains/ops/backend/portal_user' },
             { text: '套餐管理 plan', link: '/domains/ops/backend/plan' },
+            { text: '功能字典 feature', link: '/domains/ops/backend/feature' },
           ],
         },
         {
