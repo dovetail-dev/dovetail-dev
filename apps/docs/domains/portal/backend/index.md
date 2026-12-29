@@ -58,20 +58,20 @@ rust-backends/
 
 ## 业务域与数据库表速查
 
-| 业务域 | 目录 | 负责什么 | 主要数据库表 |
-|---|---|---|---|
-| 认证与会话 | `app/auth` | 登录、OAuth 令牌、MFA、会话吊销、邀请注册 | `portal_auth_sessions`、`portal_auth_login_attempts`、`portal_auth_mfa_settings`、`portal_auth_oauth_refresh_tokens`、`portal_auth_oauth_revoked_tokens` |
-| 身份与权限 | `app/identity` | 用户、角色、菜单、部门、岗位、租户成员与邀请 | `portal_system_users`、`portal_system_roles`、`portal_system_menus`、`portal_system_user_roles`、`portal_system_role_menus`、`portal_system_user_tenants`、`portal_system_user_invitations`、`portal_system_departments`、`portal_system_positions` |
-| 任务管理 | `app/task` | 任务主表、执行人、进展日志、附件、站内通知、仪表盘与逾期调度 | `portal_task_tasks`、`portal_task_assignees`、`portal_task_progress_logs`、`portal_task_attachments`、`portal_task_notifications` |
-| 虚拟团队 | `app/team` | 跨部门虚拟团队、成员维护与业务域生命周期钩子 | `portal_system_teams`、`portal_system_team_members` |
-| 文件管理 | `app/file` | 存储配置（LOCAL/S3）、文件上传下载与配额 | `portal_file_configs`、`portal_file_files` |
-| 报告生成 | `app/report` | 模型配置、报告模板、匿名化与异步生成、导出 | `portal_system_model_configs`、`portal_task_report_templates`、`portal_task_report_reports` |
-| 日志审计 | `app/log` | 操作日志、访问日志、错误日志查询 | `portal_log_operation_logs`、`portal_log_access_logs`、`portal_log_error_logs` |
-| 套餐与权限目录 | `app/plan` | 当前租户套餐、配额与可用功能点 | `common_tenant_plans`、`common_tenant_plan_features`、`common_tenant_plan_subscriptions`、`common_tenant_features`、`common_tenant_tenants` |
-| OAuth 客户端 | `app/oauth_client` | 租户级第三方接入客户端配置与默认值 | `portal_auth_oauth_clients` |
-| SSO 授权 | `app/sso` | 授权码、PKCE、同意页、记忆授权与取消授权 | `portal_auth_oauth_authorization_codes`、`portal_auth_oauth_authorization_grants` |
-| 社交登录 | `app/social` | GitHub/微信/钉钉三方登录与账号绑定 | `portal_auth_social_clients`、`portal_auth_social_users`、`portal_auth_social_bindings`、`portal_auth_social_states` |
-| 租户初始化 | `app/internal` | 新租户 bootstrap 数据初始化（内部调用） | 复用上述各域表 |
+| 业务域         | 目录               | 负责什么                                                               | 主要数据库表                                                                                                                                                                                                                                        |
+| -------------- | ------------------ | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 认证与会话     | `app/auth`         | 登录、OAuth 令牌、MFA、会话吊销、邀请注册                              | `portal_auth_sessions`、`portal_auth_login_attempts`、`portal_auth_mfa_settings`、`portal_auth_oauth_refresh_tokens`、`portal_auth_oauth_revoked_tokens`                                                                                            |
+| 身份与权限     | `app/identity`     | 用户、角色、菜单、部门、岗位、租户成员与邀请、管理员会话查询与强制退出 | `portal_system_users`、`portal_system_roles`、`portal_system_menus`、`portal_system_user_roles`、`portal_system_role_menus`、`portal_system_user_tenants`、`portal_system_user_invitations`、`portal_system_departments`、`portal_system_positions` |
+| 任务管理       | `app/task`         | 任务主表、执行人、进展日志、附件、站内通知、仪表盘与逾期调度           | `portal_task_tasks`、`portal_task_assignees`、`portal_task_progress_logs`、`portal_task_attachments`、`portal_task_notifications`                                                                                                                   |
+| 虚拟团队       | `app/team`         | 跨部门虚拟团队、成员维护与业务域生命周期钩子                           | `portal_system_teams`、`portal_system_team_members`                                                                                                                                                                                                 |
+| 文件管理       | `app/file`         | 存储配置（LOCAL/S3）、文件上传下载与配额                               | `portal_file_configs`、`portal_file_files`                                                                                                                                                                                                          |
+| 报告生成       | `app/report`       | 模型配置、报告模板、匿名化与异步生成、导出                             | `portal_system_model_configs`、`portal_task_report_templates`、`portal_task_report_reports`                                                                                                                                                         |
+| 日志审计       | `app/log`          | 操作日志、访问日志、错误日志查询                                       | `portal_log_operation_logs`、`portal_log_access_logs`、`portal_log_error_logs`                                                                                                                                                                      |
+| 套餐与权限目录 | `app/plan`         | 当前租户套餐、配额与可用功能点                                         | `common_tenant_plans`、`common_tenant_plan_features`、`common_tenant_plan_subscriptions`、`common_tenant_features`、`common_tenant_tenants`                                                                                                         |
+| OAuth 客户端   | `app/oauth_client` | 租户级第三方接入客户端配置与默认值                                     | `portal_auth_oauth_clients`                                                                                                                                                                                                                         |
+| SSO 授权       | `app/sso`          | 授权码、PKCE、同意页、记忆授权与取消授权                               | `portal_auth_oauth_authorization_codes`、`portal_auth_oauth_authorization_grants`                                                                                                                                                                   |
+| 社交登录       | `app/social`       | GitHub/微信/钉钉三方登录与账号绑定                                     | `portal_auth_social_clients`、`portal_auth_social_users`、`portal_auth_social_bindings`、`portal_auth_social_states`                                                                                                                                |
+| 租户初始化     | `app/internal`     | 新租户 bootstrap 数据初始化（内部调用）                                | 复用上述各域表                                                                                                                                                                                                                                      |
 
 ## 数据库设计通用约定
 

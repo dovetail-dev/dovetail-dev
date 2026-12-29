@@ -4,40 +4,42 @@
 
 ## 这个包解决什么问题
 
-门户端「租户自助管理」的全部页面集合：租户管理员在本包维护用户、角色、菜单、部门、岗位、虚拟团队，查看自己的套餐，配置三方登录、LLM 模型与 OAuth 客户端。十个菜单页面按后端权限码装配，对应后端 [身份与权限域](/domains/portal/backend/identity)、[虚拟团队域](/domains/portal/backend/team)、[套餐域](/domains/portal/backend/plan)、[OAuth 客户端域](/domains/portal/backend/oauth_client)、[社交登录域](/domains/portal/backend/social) 与 [报告生成域](/domains/portal/backend/report)。
+门户端「租户自助管理」的全部页面集合：租户管理员在本包维护用户、角色、菜单、部门、岗位、虚拟团队，查看本租户会话并强制退出用户，查看自己的套餐，配置三方登录、LLM 模型与 OAuth 客户端。十一个菜单页面按后端权限码装配，对应后端 [身份与权限域](/domains/portal/backend/identity)、[认证与会话域](/domains/portal/backend/auth)、[虚拟团队域](/domains/portal/backend/team)、[套餐域](/domains/portal/backend/plan)、[OAuth 客户端域](/domains/portal/backend/oauth_client)、[社交登录域](/domains/portal/backend/social) 与 [报告生成域](/domains/portal/backend/report)。
 
 ## 装配契约（manifest.ts）
 
-| 权限码 | 页面 | 中文名 / 分组 |
-|---|---|---|
-| `system:user:list` | `UsersPage` | 用户管理 / 系统管理 |
-| `system:role:list` | `RolesPage` | 角色管理 / 系统管理 |
-| `system:menu:list` | `MenusPage` | 菜单管理 / 系统管理 |
-| `system:dept:list` | `DeptPage` | 部门管理 / 系统管理 |
-| `system:position:list` | `PositionPage` | 岗位管理 / 系统管理 |
-| `system:team:list` | `TeamPage` | 团队管理 / 系统管理 |
-| `system:my-plan:view` | `MyPlanPage` | 我的套餐 / 系统管理 |
-| `system:social-client:list` | `SocialClientsPage` | 三方登录 / 系统管理 |
-| `system:model-config:view` | `ModelConfigPage` | 模型配置 / 系统管理 |
-| `system:oauth-client:list` | `OAuthClientsPage` | OAuth 客户端 / 系统管理 |
+| 权限码                      | 页面                | 中文名 / 分组           |
+| --------------------------- | ------------------- | ----------------------- |
+| `system:user:list`          | `UsersPage`         | 用户管理 / 系统管理     |
+| `system:role:list`          | `RolesPage`         | 角色管理 / 系统管理     |
+| `system:menu:list`          | `MenusPage`         | 菜单管理 / 系统管理     |
+| `system:dept:list`          | `DeptPage`          | 部门管理 / 系统管理     |
+| `system:position:list`      | `PositionPage`      | 岗位管理 / 系统管理     |
+| `system:team:list`          | `TeamPage`          | 团队管理 / 系统管理     |
+| `system:my-plan:view`       | `MyPlanPage`        | 我的套餐 / 系统管理     |
+| `system:session:list`       | `SessionsPage`      | 会话管理 / 系统管理     |
+| `system:social-client:list` | `SocialClientsPage` | 三方登录 / 系统管理     |
+| `system:model-config:view`  | `ModelConfigPage`   | 模型配置 / 系统管理     |
+| `system:oauth-client:list`  | `OAuthClientsPage`  | OAuth 客户端 / 系统管理 |
 
 ## 逐模块说明
 
-| 文件 | 职责与关键交互 |
-|---|---|
-| `UsersPage.tsx` | 用户列表（姓名/手机按 `data_scope` 脱敏）、编辑资料、批量启停/删除、`POST /users/invitations` 生成 7 天邀请链接（含 `/invite/{token}` 路径与有效期） |
-| `RolesPage.tsx` | 角色列表与 CRUD、`data_scope` 选择（`self/team/dept/tenant`）、复制角色、菜单与按钮权限勾选、批量启停/删除；内置角色不可删 |
-| `MenusPage.tsx` | 菜单树管理（目录/菜单/按钮）、权限点来自 `GET /menus/permissions`（后端代码扫描清单）、套餐功能模板 `GET /menus/available-features` 与 `POST /menus/from-feature`、回收站 `GET /menus/recyclable` 与 `POST /menus/{id}/restore`；删除父菜单须先删子级 |
-| `DeptPage.tsx` | 部门树（`GET /departments/tree`）、新建/编辑/删除、批量启停/删除；支撑 `dept` 数据范围与任务部门隔离 |
-| `PositionPage.tsx` | 岗位列表与选项（`GET /positions/options`）、按部门关联、批量操作 |
-| `TeamPage.tsx` | 虚拟团队列表/我参与的团队、新建/编辑/删除、可选成员 `GET /teams/available-users`、`PUT /teams/{id}/members` 整体替换成员、`POST /teams/{id}/transfer` 转移所有者 |
-| `MyPlanPage.tsx` | 只读展示 `GET /auth/plan`：当前套餐、配额上限、包含功能、订阅状态与到期时间 |
-| `SocialClientsPage.tsx` | 三方登录应用配置（github/gitee/wechat/dingtalk/oidc）：`client_id`、密钥（不回显）、`extra_config`、`auto_register`、`enabled` |
-| `ModelConfigPage.tsx` | 租户 LLM 模型配置：OpenAI 兼容 `base_url`、`model_name`、`api_key`（脱敏不回显）、`temperature`、`max_tokens`、`timeout_seconds`、默认模型、备用模型与 `POST /model-configs/{id}/test` 连通性测试 |
-| `OAuthClientsPage.tsx` | 租户级 OAuth 客户端：名称/说明/图标/logo、公开或机密类型、`redirect_uris`、`grant_types`、`scopes`、`consent_required`、access/refresh TTL（分钟，0 沿用全局）、启停；公开客户端隐藏密钥，内置客户端不可删/停用 |
-| `common.tsx` | 通用分页器、筛选行、错误提示、树构造与表单辅助组件 |
-| `types.ts` | 各页面请求/响应 DTO 类型 |
-| `manifest.ts` / `views.tsx` / `index.ts` / `system.css` | 装配清单、导出与 `dt-sys-` 前缀样式 |
+| 文件                                                    | 职责与关键交互                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `UsersPage.tsx`                                         | 用户列表（姓名/手机按 `data_scope` 脱敏）、编辑资料、批量启停/删除、`POST /users/invitations` 生成 7 天邀请链接（含 `/invite/{token}` 路径与有效期）                                                                                                                                  |
+| `RolesPage.tsx`                                         | 角色列表与 CRUD、`data_scope` 选择（`self/team/dept/tenant`）、复制角色、菜单与按钮权限勾选、批量启停/删除；内置角色不可删                                                                                                                                                            |
+| `MenusPage.tsx`                                         | 菜单树管理（目录/菜单/按钮）、权限点来自 `GET /menus/permissions`（后端代码扫描清单）、套餐功能模板 `GET /menus/available-features` 与 `POST /menus/from-feature`、回收站 `GET /menus/recyclable` 与 `POST /menus/{id}/restore`；删除父菜单须先删子级                                 |
+| `DeptPage.tsx`                                          | 部门树（`GET /departments/tree`）、新建/编辑/删除、批量启停/删除；支撑 `dept` 数据范围与任务部门隔离                                                                                                                                                                                  |
+| `PositionPage.tsx`                                      | 岗位列表与选项（`GET /positions/options`）、按部门关联、批量操作                                                                                                                                                                                                                      |
+| `TeamPage.tsx`                                          | 虚拟团队列表/我参与的团队、新建/编辑/删除、可选成员 `GET /teams/available-users`、`PUT /teams/{id}/members` 整体替换成员、`POST /teams/{id}/transfer` 转移所有者                                                                                                                      |
+| `MyPlanPage.tsx`                                        | 只读展示 `GET /auth/plan`：当前套餐、配额上限、包含功能、订阅状态与到期时间                                                                                                                                                                                                           |
+| `SessionsPage.tsx`                                      | 本租户会话管理（`GET /sessions` 分页、关键字/状态/用户过滤、查询/重置）：行操作「强制退出」（`POST /sessions/revoke`）与「下线该用户」（`POST /sessions/revoke-user`）、勾选批量「强制退出所选」（`POST /sessions/batch-revoke`）；按钮权限 `system:session:revoke`，当前会话自动跳过 |
+| `SocialClientsPage.tsx`                                 | 三方登录应用配置（github/gitee/wechat/dingtalk/oidc）：`client_id`、密钥（不回显）、`extra_config`、`auto_register`、`enabled`                                                                                                                                                        |
+| `ModelConfigPage.tsx`                                   | 租户 LLM 模型配置：OpenAI 兼容 `base_url`、`model_name`、`api_key`（脱敏不回显）、`temperature`、`max_tokens`、`timeout_seconds`、默认模型、备用模型与 `POST /model-configs/{id}/test` 连通性测试                                                                                     |
+| `OAuthClientsPage.tsx`                                  | 租户级 OAuth 客户端：名称/说明/图标/logo、公开或机密类型、`redirect_uris`、`grant_types`、`scopes`、`consent_required`、access/refresh TTL（分钟，0 沿用全局）、启停；公开客户端隐藏密钥，内置客户端不可删/停用                                                                       |
+| `common.tsx`                                            | 通用分页器、筛选行、错误提示、树构造与表单辅助组件                                                                                                                                                                                                                                    |
+| `types.ts`                                              | 各页面请求/响应 DTO 类型                                                                                                                                                                                                                                                              |
+| `manifest.ts` / `views.tsx` / `index.ts` / `system.css` | 装配清单、导出与 `dt-sys-` 前缀样式                                                                                                                                                                                                                                                   |
 
 ## 权限与交互约定
 
@@ -48,14 +50,15 @@
 
 ## 与后端和其他域的协作
 
-| 页面 | 后端文档 |
-|---|---|
-| 用户/角色/菜单/部门/岗位 | [身份与权限域](/domains/portal/backend/identity) |
-| 团队 | [虚拟团队域](/domains/portal/backend/team) |
-| 我的套餐 | [套餐与权限目录域](/domains/portal/backend/plan) |
-| OAuth 客户端 | [OAuth 客户端域](/domains/portal/backend/oauth_client) |
-| 三方登录 | [社交登录域](/domains/portal/backend/social) |
-| 模型配置 | [报告生成域](/domains/portal/backend/report) |
+| 页面                     | 后端文档                                               |
+| ------------------------ | ------------------------------------------------------ |
+| 用户/角色/菜单/部门/岗位 | [身份与权限域](/domains/portal/backend/identity)       |
+| 会话管理                 | [认证与会话域](/domains/portal/backend/auth)           |
+| 团队                     | [虚拟团队域](/domains/portal/backend/team)             |
+| 我的套餐                 | [套餐与权限目录域](/domains/portal/backend/plan)       |
+| OAuth 客户端             | [OAuth 客户端域](/domains/portal/backend/oauth_client) |
+| 三方登录                 | [社交登录域](/domains/portal/backend/social)           |
+| 模型配置                 | [报告生成域](/domains/portal/backend/report)           |
 
 ## 常见坑与扩展指引
 

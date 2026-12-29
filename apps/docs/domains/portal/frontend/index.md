@@ -4,13 +4,13 @@
 
 ## 包清单与职责
 
-| 包                               | 权限码                                                                                              | 业务域           | 主要页面                                                                           |
-| -------------------------------- | --------------------------------------------------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------- |
-| `@dovetail-dev/portal-dashboard` | `dashboard:view`                                                                                    | 工作台概览       | 概览统计                                                                           |
-| `@dovetail-dev/portal-task`      | `task:dashboard:view`、`task:list:view`、`notification:view`、`report:view`、`report-template:view` | 任务、通知、报告 | 任务仪表盘、任务列表与详情、消息中心、报告生成、报告模板                           |
-| `@dovetail-dev/portal-file`      | `file:list:view`、`file:config:view`                                                                | 文件管理         | 文件列表、存储配置                                                                 |
-| `@dovetail-dev/portal-logs`      | `system:operation:list`、`system:access:list`、`system:error:list`                                  | 日志审计         | 操作日志、访问日志、错误日志                                                       |
-| `@dovetail-dev/portal-system`    | 用户/角色/菜单/部门/岗位/团队/模型配置/套餐/OAuth/社交等                                            | 租户设置         | 用户、角色、菜单、部门、岗位、团队、模型配置、我的套餐、OAuth 客户端、社交登录配置 |
+| 包                               | 权限码                                                                                              | 业务域           | 主要页面                                                                                     |
+| -------------------------------- | --------------------------------------------------------------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------- |
+| `@dovetail-dev/portal-dashboard` | `dashboard:view`                                                                                    | 工作台概览       | 概览统计                                                                                     |
+| `@dovetail-dev/portal-task`      | `task:dashboard:view`、`task:list:view`、`notification:view`、`report:view`、`report-template:view` | 任务、通知、报告 | 任务仪表盘、任务列表与详情、消息中心、报告生成、报告模板                                     |
+| `@dovetail-dev/portal-file`      | `file:list:view`、`file:config:view`                                                                | 文件管理         | 文件列表、存储配置                                                                           |
+| `@dovetail-dev/portal-logs`      | `system:operation:list`、`system:access:list`、`system:error:list`                                  | 日志审计         | 操作日志、访问日志、错误日志                                                                 |
+| `@dovetail-dev/portal-system`    | 用户/角色/菜单/部门/岗位/团队/会话/模型配置/套餐/OAuth/社交等                                       | 租户设置         | 用户、角色、菜单、部门、岗位、团队、会话管理、模型配置、我的套餐、OAuth 客户端、社交登录配置 |
 
 ## 所有业务包共同遵守的约定
 

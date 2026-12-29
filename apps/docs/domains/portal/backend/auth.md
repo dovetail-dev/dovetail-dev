@@ -29,12 +29,12 @@
 
 `oauth_token_inner` 先按 `grant_type` 推断 `tenant_hint`，再调用 `AuthService::verify_client` 校验客户端（**租户级客户端优先，找不到才回退平台级内置客户端**；`confidential` 类型必须校验 `client_secret` 的 bcrypt 哈希）。随后分派：
 
-| grant_type | 流程要点 |
-|---|---|
-| `password` | 按 `tenant_code` 查租户与成员关系，bcrypt 校验密码，检查登录锁定与 MFA，再签发令牌 |
+| grant_type           | 流程要点                                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------------------- |
+| `password`           | 按 `tenant_code` 查租户与成员关系，bcrypt 校验密码，检查登录锁定与 MFA，再签发令牌                       |
 | `authorization_code` | 查授权码哈希 → 校验客户端、`redirect_uri` 精确匹配、一次性、未过期、PKCE S256 `code_verifier` → 签发令牌 |
-| `refresh_token` | 查刷新令牌哈希 → 校验客户端与过期 → 轮换签发新令牌并吊销旧令牌 |
-| `client_credentials` | 面向系统间调用，按 `tenant_id` 签发无用户身份的客户端令牌 |
+| `refresh_token`      | 查刷新令牌哈希 → 校验客户端与过期 → 轮换签发新令牌并吊销旧令牌                                           |
+| `client_credentials` | 面向系统间调用，按 `tenant_id` 签发无用户身份的客户端令牌                                                |
 
 响应头强制带 `Cache-Control: no-store` 与 `Pragma: no-cache`。
 
@@ -66,6 +66,21 @@
 
 鉴权中间件每次请求都会查 jti 黑名单，因此**吊销立即生效**，无需等待 JWT 过期。
 
+#### 租户管理员会话管理（身份域实现）
+
+个人中心只能管自己的会话；租户管理员需要查看并强制退出**本租户任意用户**的会话，由 `portal-api/src/app/identity/session.rs` 提供，使用 RBAC 权限码保护（与 `/auth/sessions*` 的个人自助端点区分）：
+
+| 权限码                  | 端点                                 | 说明                                                                                                                               |
+| ----------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `system:session:list`   | `GET /api/v1/sessions`               | 本租户会话分页列表，支持 `keyword`（用户名/姓名/客户端/IP）、`status`（active/expired/revoked）、`user_id`、`page_no`、`page_size` |
+| `system:session:revoke` | `POST /api/v1/sessions/revoke`       | 按 `jti` 强制退出单会话，`{ jti }`                                                                                                 |
+| `system:session:revoke` | `POST /api/v1/sessions/batch-revoke` | 批量强制退出，`{ jtis }`                                                                                                           |
+| `system:session:revoke` | `POST /api/v1/sessions/revoke-user`  | 强制退出指定用户在本租户的全部会话，`{ user_id }`                                                                                  |
+
+所有查询与更新都带 `tenant_id = JWT.tenant_id` 条件，跨租户 `jti` 不可见且返回 404；撤销时同时写 `portal_auth_oauth_revoked_tokens` 黑名单。**管理员当前登录会话会被跳过或拒绝撤销**（单会话撤销返回 400「当前会话请通过退出登录结束」），避免误把自己锁在外面；响应统一为 `{ revoked, skipped }`。
+
+菜单与按钮权限为 `system:session:list`（菜单 `/system/sessions`「会话管理」）+ `system:session:revoke`（按钮「强制退出」），内置 `tenant_admin` 角色默认授权。存量租户通过幂等脚本 `rust-backends/scripts/2026-12-29-session-menu.sql` 补建，新租户在 `internal/handler.rs` 的 bootstrap 中调用 `ensure_session_menu` 自动补建。
+
 ### 7. 租户切换与实时权限
 
 `POST /auth/switch-tenant` 重新校验目标租户成员关系与租户状态，签发新令牌并吊销旧 access/refresh 令牌；`/auth/tenant-options` 列出该用户所有有效租户（含 `is_current`）。
@@ -83,77 +98,77 @@
 
 ## 模块清单
 
-| 文件 | 职责 |
-|---|---|
-| `mod.rs` | 域声明与子模块导出 |
-| `routes.rs` | 20 条路由；`/oauth/*` 与 `/auth/*` 及 `/invites/*` 分组装配 |
-| `handler.rs` | Axum handler：`oauth_token` / `oauth_authorize` / `oauth_revoke` / `oauth_userinfo`、`tenant_options_pre` / `switch_tenant`、会话与 MFA、个人资料与邀请注册；统一处理 RFC 6749 错误体与 `Cache-Control` |
-| `model.rs` | `AuthService`（`verify_client`、`authenticate`、`issue_tokens`、`refresh`、`exchange_code`、`switch_tenant`、`revoke`、`client_credentials`）、`ProfileService`、`MfaService`、`InvitationService` 及领域行结构（`OAuthClient`、`User`、`Membership`、`AuthSession`、`RefreshToken`、`AuthCodeRow` 等） |
-| `service.rs` | `AuthRepo` trait 与 `MysqlAuthRepo` / `MemoryAuthRepo` 两套实现；表单校验、邀请状态判定、`otpauth_uri`、`max_data_scope`、OAuth 错误构造、`db_error` 映射 |
-| `repository.rs` | SQLx 具体 SQL（会话、令牌、MFA、邀请、用户与成员关系查询） |
-| `dto.rs` | 请求/响应 DTO：`TokenForm`、`TokenResponse`、`AuthorizeQuery`、`SwitchTenantBody`、`ProfileUpdateBody`、`MfaSetupOut`、`InvitationPreview` 等 |
-| `tests.rs` | 内存仓储单测：四种授权模式、MFA、锁定、刷新重放、租户切换、邀请流程 |
+| 文件            | 职责                                                                                                                                                                                                                                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mod.rs`        | 域声明与子模块导出                                                                                                                                                                                                                                                                                      |
+| `routes.rs`     | 20 条路由；`/oauth/*` 与 `/auth/*` 及 `/invites/*` 分组装配                                                                                                                                                                                                                                             |
+| `handler.rs`    | Axum handler：`oauth_token` / `oauth_authorize` / `oauth_revoke` / `oauth_userinfo`、`tenant_options_pre` / `switch_tenant`、会话与 MFA、个人资料与邀请注册；统一处理 RFC 6749 错误体与 `Cache-Control`                                                                                                 |
+| `model.rs`      | `AuthService`（`verify_client`、`authenticate`、`issue_tokens`、`refresh`、`exchange_code`、`switch_tenant`、`revoke`、`client_credentials`）、`ProfileService`、`MfaService`、`InvitationService` 及领域行结构（`OAuthClient`、`User`、`Membership`、`AuthSession`、`RefreshToken`、`AuthCodeRow` 等） |
+| `service.rs`    | `AuthRepo` trait 与 `MysqlAuthRepo` / `MemoryAuthRepo` 两套实现；表单校验、邀请状态判定、`otpauth_uri`、`max_data_scope`、OAuth 错误构造、`db_error` 映射                                                                                                                                               |
+| `repository.rs` | SQLx 具体 SQL（会话、令牌、MFA、邀请、用户与成员关系查询）                                                                                                                                                                                                                                              |
+| `dto.rs`        | 请求/响应 DTO：`TokenForm`、`TokenResponse`、`AuthorizeQuery`、`SwitchTenantBody`、`ProfileUpdateBody`、`MfaSetupOut`、`InvitationPreview` 等                                                                                                                                                           |
+| `tests.rs`      | 内存仓储单测：四种授权模式、MFA、锁定、刷新重放、租户切换、邀请流程                                                                                                                                                                                                                                     |
 
 ## 数据库表设计
 
 ### `portal_auth_sessions` — 登录会话表
 
-| 字段 | 类型 | 说明 |
-|---|---|---|
-| `id` | varchar(36) PK | access token 的 `jti` |
-| `user_id` / `tenant_id` | varchar(36) | 全局用户 ID；登录租户（空串为无租户会话） |
-| `client_id` | varchar(100) | OAuth 客户端 ID |
-| `ip` / `user_agent` | varchar(64) / varchar(500) | 登录来源，供「已登录设备」展示 |
-| `created_at` / `expires_at` / `last_used_at` | datetime | 签发、过期与最近使用时间 |
-| `revoked_at` | datetime NULL | 吊销时间，NULL 表示有效 |
+| 字段                                         | 类型                       | 说明                                      |
+| -------------------------------------------- | -------------------------- | ----------------------------------------- |
+| `id`                                         | varchar(36) PK             | access token 的 `jti`                     |
+| `user_id` / `tenant_id`                      | varchar(36)                | 全局用户 ID；登录租户（空串为无租户会话） |
+| `client_id`                                  | varchar(100)               | OAuth 客户端 ID                           |
+| `ip` / `user_agent`                          | varchar(64) / varchar(500) | 登录来源，供「已登录设备」展示            |
+| `created_at` / `expires_at` / `last_used_at` | datetime                   | 签发、过期与最近使用时间                  |
+| `revoked_at`                                 | datetime NULL              | 吊销时间，NULL 表示有效                   |
 
 索引：`PRIMARY(id)`、`ix_auth_sessions_user(user_id)`、`ix_auth_sessions_tenant(tenant_id)`。设计要点：会话主键与 JWT `jti` 同源，吊销只需按 `jti` 更新。
 
 ### `portal_auth_login_attempts` — 登录失败锁定记录
 
-| 字段 | 类型 | 说明 |
-|---|---|---|
-| `id` | varchar(36) PK | 主键 |
+| 字段           | 类型               | 说明                                       |
+| -------------- | ------------------ | ------------------------------------------ |
+| `id`           | varchar(36) PK     | 主键                                       |
 | `identity_key` | varchar(64) UNIQUE | `tenant_code + 小写用户名` 的 SHA-256 摘要 |
-| `failed_count` | int | 连续失败次数，默认 0 |
-| `locked_until` | datetime NULL | 锁定截止时间 |
-| `updated_at` | datetime | 更新时间 |
+| `failed_count` | int                | 连续失败次数，默认 0                       |
+| `locked_until` | datetime NULL      | 锁定截止时间                               |
+| `updated_at`   | datetime           | 更新时间                                   |
 
 索引：`uq_auth_login_attempt_identity(identity_key)`。设计要点：用摘要代替明文账号，失败达 5 次写锁定截止时间。
 
 ### `portal_auth_mfa_settings` — TOTP 二次验证配置
 
-| 字段 | 类型 | 说明 |
-|---|---|---|
-| `id` | varchar(36) PK | 主键 |
-| `user_id` | varchar(36) UNIQUE | 全局用户 ID |
-| `secret_enc` | varchar(500) | Fernet 加密后的 TOTP 密钥 |
-| `enabled` | tinyint(1) | 是否已启用二次验证 |
-| `created_at` / `updated_at` | datetime | 创建与更新时间 |
+| 字段                        | 类型               | 说明                      |
+| --------------------------- | ------------------ | ------------------------- |
+| `id`                        | varchar(36) PK     | 主键                      |
+| `user_id`                   | varchar(36) UNIQUE | 全局用户 ID               |
+| `secret_enc`                | varchar(500)       | Fernet 加密后的 TOTP 密钥 |
+| `enabled`                   | tinyint(1)         | 是否已启用二次验证        |
+| `created_at` / `updated_at` | datetime           | 创建与更新时间            |
 
 设计要点：`setup` 生成密钥先以 `enabled=0` 落库，必须经一次验证码确认才启用。
 
 ### `portal_auth_oauth_refresh_tokens` — 刷新令牌表
 
-| 字段 | 类型 | 说明 |
-|---|---|---|
-| `token_hash` | varchar(64) | 刷新令牌 SHA-256 哈希；虚拟唯一键 `vk_token_hash` 在软删后置 NULL |
-| `client_id` / `user_id` / `tenant_id` | varchar | 客户端、用户与所属租户 |
-| `scope` | text | 授权范围快照 |
-| `family_id` | varchar(36) | 令牌家族 ID，用于重放检测 |
-| `expires_at` / `revoked_at` / `replaced_by` | datetime / datetime NULL / varchar(64) NULL | 过期、吊销与轮换后的新令牌哈希 |
-| `id` / `created_at` / `updated_at` / `deleted_at` / `vk_id` | — | UUID、时间戳、软删与虚拟唯一键 |
+| 字段                                                        | 类型                                        | 说明                                                              |
+| ----------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------- |
+| `token_hash`                                                | varchar(64)                                 | 刷新令牌 SHA-256 哈希；虚拟唯一键 `vk_token_hash` 在软删后置 NULL |
+| `client_id` / `user_id` / `tenant_id`                       | varchar                                     | 客户端、用户与所属租户                                            |
+| `scope`                                                     | text                                        | 授权范围快照                                                      |
+| `family_id`                                                 | varchar(36)                                 | 令牌家族 ID，用于重放检测                                         |
+| `expires_at` / `revoked_at` / `replaced_by`                 | datetime / datetime NULL / varchar(64) NULL | 过期、吊销与轮换后的新令牌哈希                                    |
+| `id` / `created_at` / `updated_at` / `deleted_at` / `vk_id` | —                                           | UUID、时间戳、软删与虚拟唯一键                                    |
 
 索引：`PRIMARY(id)`、`vk_token_hash(vk_token_hash) UNIQUE`、`ix_oauth_refresh_tokens_{client_id,family_id,tenant_id,user_id}`。设计要点：只存哈希不存明文；软删 + `vk_*` 让同一令牌哈希在重建时不会冲突。
 
 ### `portal_auth_oauth_revoked_tokens` — JWT jti 黑名单
 
-| 字段 | 类型 | 说明 |
-|---|---|---|
-| `jti` | varchar(36) PK | JWT 唯一标识；`vk_jti` 软删后置 NULL |
-| `user_id` / `tenant_id` | varchar(36) | 所属用户与租户 |
-| `expires_at` / `revoked_at` | datetime | 令牌原过期时间与吊销时间 |
-| `deleted_at` / `vk_jti` | datetime NULL / varchar(36) NULL | 软删与虚拟唯一键 |
+| 字段                        | 类型                             | 说明                                 |
+| --------------------------- | -------------------------------- | ------------------------------------ |
+| `jti`                       | varchar(36) PK                   | JWT 唯一标识；`vk_jti` 软删后置 NULL |
+| `user_id` / `tenant_id`     | varchar(36)                      | 所属用户与租户                       |
+| `expires_at` / `revoked_at` | datetime                         | 令牌原过期时间与吊销时间             |
+| `deleted_at` / `vk_jti`     | datetime NULL / varchar(36) NULL | 软删与虚拟唯一键                     |
 
 设计要点：签名校验通过后立即查黑名单，实现强制下线。
 
@@ -163,22 +178,22 @@
 
 ## 接口清单
 
-| 分组 | 方法与路径 | 说明 | 响应格式 |
-|---|---|---|---|
-| 令牌 | `POST /oauth/token` | 四种 grant_type 签发/刷新令牌 | RFC 6749 |
-| 令牌 | `GET /oauth/authorize` | 302 回跳 `redirect_uri?code=...&state=...`，要求 Bearer 与 PKCE | 302 / RFC 6749 错误 |
-| 令牌 | `POST /oauth/revoke` | RFC 7009 吊销 access 或 refresh | `{}` |
-| 令牌 | `GET /oauth/userinfo` | 实时用户信息、角色、RBAC 权限点与 data_scope | RFC 6749（平铺 JSON） |
-| 租户 | `POST /auth/tenant-options` | 登录前按账号密码预查可加入租户 | 业务信封 |
-| 租户 | `GET /auth/tenant-options` | 登录后查可选租户 | 业务信封 |
-| 租户 | `POST /auth/switch-tenant` | 切换租户并重签令牌 | 业务信封 |
-| 会话 | `GET /auth/sessions` | 列出当前用户会话 | 业务信封 |
-| 会话 | `POST /auth/sessions/revoke` | 吊销指定 `jti` | 业务信封 |
-| 会话 | `POST /auth/sessions/revoke-others` | 吊销除当前会话外全部会话 | 业务信封 |
-| 会话 | `POST /auth/logout` | 吊销当前令牌与刷新令牌 | 业务信封 |
-| 个人 | `GET /auth/me` / `GET,PUT /auth/profile` / `POST /auth/change-password` | 当前身份、资料维护与改密 | 业务信封 |
-| MFA | `GET /auth/mfa` / `POST /auth/mfa/setup` / `enable` / `disable` | 动态口令状态与开关 | 业务信封 |
-| 邀请 | `POST /auth/register` / `GET /invites/{token}` / `POST /invites/{token}/accept` | 受邀注册、预览与确认加入 | 业务信封 |
+| 分组 | 方法与路径                                                                      | 说明                                                            | 响应格式              |
+| ---- | ------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------------------- |
+| 令牌 | `POST /oauth/token`                                                             | 四种 grant_type 签发/刷新令牌                                   | RFC 6749              |
+| 令牌 | `GET /oauth/authorize`                                                          | 302 回跳 `redirect_uri?code=...&state=...`，要求 Bearer 与 PKCE | 302 / RFC 6749 错误   |
+| 令牌 | `POST /oauth/revoke`                                                            | RFC 7009 吊销 access 或 refresh                                 | `{}`                  |
+| 令牌 | `GET /oauth/userinfo`                                                           | 实时用户信息、角色、RBAC 权限点与 data_scope                    | RFC 6749（平铺 JSON） |
+| 租户 | `POST /auth/tenant-options`                                                     | 登录前按账号密码预查可加入租户                                  | 业务信封              |
+| 租户 | `GET /auth/tenant-options`                                                      | 登录后查可选租户                                                | 业务信封              |
+| 租户 | `POST /auth/switch-tenant`                                                      | 切换租户并重签令牌                                              | 业务信封              |
+| 会话 | `GET /auth/sessions`                                                            | 列出当前用户会话                                                | 业务信封              |
+| 会话 | `POST /auth/sessions/revoke`                                                    | 吊销指定 `jti`                                                  | 业务信封              |
+| 会话 | `POST /auth/sessions/revoke-others`                                             | 吊销除当前会话外全部会话                                        | 业务信封              |
+| 会话 | `POST /auth/logout`                                                             | 吊销当前令牌与刷新令牌                                          | 业务信封              |
+| 个人 | `GET /auth/me` / `GET,PUT /auth/profile` / `POST /auth/change-password`         | 当前身份、资料维护与改密                                        | 业务信封              |
+| MFA  | `GET /auth/mfa` / `POST /auth/mfa/setup` / `enable` / `disable`                 | 动态口令状态与开关                                              | 业务信封              |
+| 邀请 | `POST /auth/register` / `GET /invites/{token}` / `POST /invites/{token}/accept` | 受邀注册、预览与确认加入                                        | 业务信封              |
 
 ## 与前端和其他域的协作
 
