@@ -58,6 +58,7 @@ export default defineConfig({
             { text: '文件管理 file', link: '/domains/portal/frontend/file' },
             { text: '日志审计 logs', link: '/domains/portal/frontend/logs' },
             { text: '任务工作台 task', link: '/domains/portal/frontend/task' },
+            { text: '系统管理 system', link: '/domains/portal/frontend/system' },
           ],
         },
         {

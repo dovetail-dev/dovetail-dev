@@ -38,4 +38,4 @@
 - [任务工作台 task](/domains/portal/frontend/task)
 - [文件管理 file](/domains/portal/frontend/file)
 - [日志审计 logs](/domains/portal/frontend/logs)
-- 系统管理 `system`
+- [系统管理 system](/domains/portal/frontend/system)
