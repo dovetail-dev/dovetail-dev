@@ -10,6 +10,7 @@ export default defineConfig({
       { text: '指南', link: '/guide/introduction' },
       { text: '架构', link: '/guide/architecture' },
       { text: '包清单', link: '/guide/packages' },
+      { text: '功能域文档', link: '/domains/index' },
       { text: 'GitHub', link: 'https://github.com/dovetail-dev/dovetail-dev' },
     ],
     sidebar: {
@@ -24,6 +25,28 @@ export default defineConfig({
             { text: '开发一个业务包', link: '/guide/authoring-a-package' },
             { text: '发布流程', link: '/guide/release' },
           ],
+        },
+      ],
+      '/domains/': [
+        {
+          text: '功能域总览',
+          items: [{ text: '四象限导航', link: '/domains/index' }],
+        },
+        {
+          text: '门户后端',
+          items: [{ text: '门户后端总览', link: '/domains/portal/backend/index' }],
+        },
+        {
+          text: '门户前端',
+          items: [{ text: '门户前端总览', link: '/domains/portal/frontend/index' }],
+        },
+        {
+          text: '运营后端',
+          items: [{ text: '运营后端总览', link: '/domains/ops/backend/index' }],
+        },
+        {
+          text: '运营前端',
+          items: [{ text: '运营前端总览', link: '/domains/ops/frontend/index' }],
         },
       ],
     },
