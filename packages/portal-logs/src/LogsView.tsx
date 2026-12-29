@@ -122,8 +122,8 @@ export function PortalOperationLogs() {
     queryKey: ['portal-logs', 'operations', page, size, applied],
     queryFn: () =>
       api.get<PageData<OperationLogItem>>('api/v1/logs/operations', {
-        page,
-        size,
+        page_no: page,
+        page_size: size,
         keyword: applied.keyword || undefined,
         module: applied.module || undefined,
         status: applied.status || undefined,
@@ -336,8 +336,8 @@ export function PortalAccessLogs() {
     queryKey: ['portal-logs', 'access', page, size, applied],
     queryFn: () =>
       api.get<PageData<AccessLogItem>>('api/v1/logs/access', {
-        page,
-        size,
+        page_no: page,
+        page_size: size,
         keyword: applied.keyword || undefined,
         method: applied.method || undefined,
         status: applied.status || undefined,
@@ -519,8 +519,8 @@ export function PortalErrorLogs() {
     queryKey: ['portal-logs', 'errors', page, size, applied],
     queryFn: () =>
       api.get<PageData<ErrorLogItem>>('api/v1/logs/errors', {
-        page,
-        size,
+        page_no: page,
+        page_size: size,
         keyword: applied.keyword || undefined,
         level: applied.level || undefined,
         status: applied.status || undefined,

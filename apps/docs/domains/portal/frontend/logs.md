@@ -22,6 +22,8 @@
 
 三个页面均通过 `useDovetail().api` 与 TanStack Query `useQuery` 获取数据，`queryKey` 包含页面、尺寸与已应用的筛选条件（如 `['portal-logs', 'operations', page, size, applied]`）；翻页或点击「搜索」时更新 `applied` 触发刷新。筛选行统一用 `SearchRow`（带「重置」按钮，`reset()` 清空关键字、状态、方法、时间范围并回到第 1 页）。
 
+**分页参数命名**：后端日志域 `LogQuery` 读取 `page_no` / `page_size`（Axum 会忽略未声明的查询字段，传 `page` / `size` 不会报错，但会静默退回第 1 页 20 条，表现为「翻页发了请求但表格不变」）。因此本包请求时须把组件状态 `page`、`size` 映射为 `page_no: page`、`page_size: size`。
+
 ### 2. 三类页面的差异
 
 | 页面 | 接口 | 特色交互 |

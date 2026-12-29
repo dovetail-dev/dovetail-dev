@@ -99,10 +99,10 @@
 
 | 方法与路径 | 权限码 | 说明 |
 |---|---|---|
-| `GET /logs/operations` | `system:operation:list` | 操作日志分页（支持 keyword/module/status/method/start_time/end_time） |
+| `GET /logs/operations` | `system:operation:list` | 操作日志分页（支持 page_no/page_size、keyword/module/status/method/start_time/end_time） |
 | `GET /logs/operations/modules` | `system:operation:list` | 可选模块列表 |
-| `GET /logs/access` | `system:access:list` | 访问日志分页 |
-| `GET /logs/errors` | `system:error:list` | 错误日志分页 |
+| `GET /logs/access` | `system:access:list` | 访问日志分页（page_no/page_size + keyword/method/status/start_time/end_time） |
+| `GET /logs/errors` | `system:error:list` | 错误日志分页（page_no/page_size + keyword/level/status/start_time/end_time） |
 | `GET /logs/errors/{error_id}` | `system:error:list` | 错误详情（含堆栈） |
 
 ## 与前端和其他域的协作
@@ -115,3 +115,4 @@
 1. 日志查询强制按 `tenant_id` 过滤，**不要为排障临时开放跨租户日志查询**。
 2. 留存期过滤在查询层实现，超出保留期的记录不会返回；若需要真正清理物理数据，应另设归档/清理任务，避免直接删业务表。
 3. 新增日志筛选维度时，优先复用 `service.rs` 中的纯函数并在 `tests.rs` 补单测；用户/操作人名称使用写入时快照，不要改成实时 JOIN 用户表。
+4. 本域分页参数名为 `page_no` / `page_size`（与绝大多数 Axum 迁移域一致，区别于门户 `task`/`file` 的 `page`/`size`）。Axum `Query` 会静默忽略未声明字段，调用方若传 `page`/`size` 不会报错，但分页会恒定退回第 1 页前 20 条。
