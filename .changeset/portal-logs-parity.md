@@ -1,5 +1,5 @@
 ---
-'@dovetail-dev/portal-logs': patch
+'@dovetail-dev/portal-logs': minor
 ---
 
 门户审计日志页对齐旧版：操作日志、访问日志与错误日志支持筛选查询、分页、详情抽屉与请求/错误信息查看，并补充页面元信息声明。

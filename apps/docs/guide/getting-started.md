@@ -99,7 +99,7 @@ dev 环境默认对接本地后端代理：
 ```json
 {
   "dependencies": {
-    "@dovetail-dev/portal-logs": "^4.0.0"
+    "@dovetail-dev/portal-logs": "^4.1.0"
   }
 }
 ```
