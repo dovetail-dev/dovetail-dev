@@ -67,5 +67,5 @@ node scripts/dev-watch.mjs ops   # 保存即重启
 - [套餐管理 plan](/domains/ops/backend/plan)
 - [功能字典 feature](/domains/ops/backend/feature)
 - [门户权限目录 catalog](/domains/ops/backend/catalog)
-- OAuth 客户端 `oauth_client`
+- [OAuth 客户端 oauth_client](/domains/ops/backend/oauth_client)
 - 日志审计 `log`
