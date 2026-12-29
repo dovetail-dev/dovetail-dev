@@ -70,6 +70,7 @@ export default defineConfig({
             { text: '运营角色 role', link: '/domains/ops/backend/role' },
             { text: '运营菜单 menu', link: '/domains/ops/backend/menu' },
             { text: '租户管理 tenant', link: '/domains/ops/backend/tenant' },
+            { text: '租户部门 tenant_department', link: '/domains/ops/backend/tenant_department' },
           ],
         },
         {
