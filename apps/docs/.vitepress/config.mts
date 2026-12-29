@@ -43,6 +43,7 @@ export default defineConfig({
             { text: '文件管理 file', link: '/domains/portal/backend/file' },
             { text: '报告生成 report', link: '/domains/portal/backend/report' },
             { text: '日志审计 log', link: '/domains/portal/backend/log' },
+            { text: '套餐与目录 plan', link: '/domains/portal/backend/plan' },
           ],
         },
         {
