@@ -87,6 +87,7 @@ export default defineConfig({
             { text: '运营前端总览', link: '/domains/ops/frontend/index' },
             { text: '运营台概览 ops-dashboard', link: '/domains/ops/frontend/dashboard' },
             { text: '日志审计 ops-logs', link: '/domains/ops/frontend/logs' },
+            { text: '平台管理 ops-system', link: '/domains/ops/frontend/system' },
           ],
         },
       ],

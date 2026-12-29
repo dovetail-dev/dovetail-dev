@@ -6,7 +6,7 @@
 
 | 包 | 权限码 | 业务域 | 主要页面 |
 |---|---|---|---|
-| `@dovetail-dev/ops-dashboard` | `ops:dashboard:view` | 平台概览 | 租户数、运营用户数等真实接口统计 |
+| `@dovetail-dev/ops-dashboard` | `ops:dashboard:view` | 平台概览 | 身份条、可访问页面/权限点/角色指标卡、管理入口 |
 | `@dovetail-dev/ops-logs` | `ops:log:list`、`ops:access-log:list`、`ops:error-log:list` | 运营日志 | 操作日志、访问日志、错误日志 |
 | `@dovetail-dev/ops-system` | 运营用户/角色/菜单/租户/套餐/功能/门户用户/OAuth 客户端等 | 平台管理 | 运营用户、角色、菜单、租户、租户部门/岗位/成员、门户用户、套餐、功能与菜单映射、OAuth 客户端 |
 
@@ -23,4 +23,6 @@
 
 ## 域文档索引
 
-后续按包逐一补齐：dashboard、logs、system。
+- [运营台概览包 ops-dashboard](/domains/ops/frontend/dashboard)
+- [日志审计包 ops-logs](/domains/ops/frontend/logs)
+- [平台管理包 ops-system](/domains/ops/frontend/system)
