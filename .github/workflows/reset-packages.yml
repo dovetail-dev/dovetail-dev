@@ -1,0 +1,22 @@
+name: Reset Packages (one-off)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 输入 DELETE-ALL 确认删除全部已发布包版本
+        required: true
+
+jobs:
+  reset:
+    if: github.event.inputs.confirm == 'DELETE-ALL'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete all published npm package versions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/delete-all-package-versions.mjs
