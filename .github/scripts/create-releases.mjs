@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * 发布后为本次版本升级的包创建 GitHub Release：
- * - 变更包来源：最近一次 version 提交（HEAD）中 packages/<name>/package.json 有改动的包；
+ * 发布后为本次发布的包创建 GitHub Release：
+ * - 目标包来源：最近一次提交（HEAD）中 packages/<name>/package.json 有改动的包；若无（如空 [release] 提交），则取 packages/* 下全部包；
  * - tag / release 标题：`<包名>@<版本>`（与 changesets 约定一致）；
  * - release 正文：该包 CHANGELOG.md 中对应版本的段落；
  * - 已存在的同名 release 会跳过，可重复执行。
@@ -10,7 +10,7 @@
  * 本地演练：node .github/scripts/create-releases.mjs --dry-run
  */
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 
 const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN
 const repo = process.env.GITHUB_REPOSITORY
@@ -20,14 +20,18 @@ function git(args) {
   return execFileSync('git', args, { encoding: 'utf8' }).trim()
 }
 
-function changedPackageDirs() {
+function targetPackageDirs() {
   const out = git(['diff', '--name-only', 'HEAD~1', 'HEAD', '--', 'packages'])
   const dirs = new Set()
   for (const file of out.split(/\r?\n/)) {
     const m = /^packages\/([^/]+)\/package\.json$/.exec(file.trim())
     if (m) dirs.add(m[1])
   }
-  return [...dirs].sort()
+  if (dirs.size > 0) return [...dirs].sort()
+  // 空 [release] 提交或无版本提交改动时，为所有已声明版本的包创建 Release（脚本自身会跳过已存在的）
+  return readdirSync('packages')
+    .filter((d) => existsSync(`packages/${d}/package.json`))
+    .sort()
 }
 
 function changelogSection(changelog, version) {
@@ -69,9 +73,9 @@ async function main() {
   }
 
   const commit = git(['rev-parse', 'HEAD'])
-  const dirs = changedPackageDirs()
+  const dirs = targetPackageDirs()
   if (dirs.length === 0) {
-    console.log('No package version changes in HEAD, skip creating GitHub Releases')
+    console.log('No packages found, skip creating GitHub Releases')
     return
   }
 

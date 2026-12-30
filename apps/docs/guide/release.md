@@ -20,9 +20,9 @@ PR 触发：
 
 触发后同一 run 内：
 
-1. `changeset version` 以 **version 直推 main** 的方式提交 `chore: version packages [skip ci]`（需要 `GITHUB_TOKEN`）；
-2. `changeset publish` 发布变更包到 GitHub Packages（`NODE_AUTH_TOKEN` 由内置 `GITHUB_TOKEN` 提供，仓库需配置 Packages 写权限）；
-3. 为每个本次升级的包创建 GitHub Release：tag 与标题为 `<包名>@<版本>`（与 changesets 约定一致），正文取自该包 `CHANGELOG.md` 对应版本段落；已存在的 Release 会跳过。实现见 `.github/scripts/create-releases.mjs`，可本地用 `--dry-run` 预览。
+1. 有待发布 changeset 时，`changeset version` 以 **version 直推 main** 的方式提交 `chore: version packages [skip ci]`（需要 `GITHUB_TOKEN`）；没有 changeset 时跳过此步，仍继续发布与创建 Release；
+2. `changeset publish` 将所有 registry 上尚不存在的包版本发布到 GitHub Packages（`NODE_AUTH_TOKEN` 由内置 `GITHUB_TOKEN` 提供，仓库需配置 Packages 写权限）；
+3. 为本次发布的包创建 GitHub Release：tag 与标题为 `<包名>@<版本>`（与 changesets 约定一致），正文取自该包 `CHANGELOG.md` 对应版本段落；已存在的 Release 会跳过。目标包取 HEAD 中 `package.json` 有改动的包，空 `[release]` 提交时取 `packages/*` 全部包。实现见 `.github/scripts/create-releases.mjs`，可本地用 `--dry-run` 预览。
 
 版本号规则：`patch` / `minor` / `major` 由 changeset 声明决定；新包首个 changeset 会把 `0.1.0`/`1.0.0` 提到相应版本。
 

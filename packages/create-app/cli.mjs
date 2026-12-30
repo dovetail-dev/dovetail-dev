@@ -13,11 +13,11 @@ import process from 'node:process'
 
 /** 已发布版本（GitHub Packages），升级时同步 changeset */
 const VERSIONS = {
-  core: '^0.6.0',
-  ui: '^2.2.0',
+  core: '^0.1.0',
+  ui: '^0.1.0',
   dashboard: {
-    portal: '^4.1.0',
-    ops: '^4.1.0',
+    portal: '^0.1.0',
+    ops: '^0.1.0',
   },
 }
 

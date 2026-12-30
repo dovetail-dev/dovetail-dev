@@ -1,6 +1,6 @@
 {
   "name": "@dovetail-dev/ops-dashboard",
-  "version": "4.1.0",
+  "version": "0.1.0",
   "description": "Ops dashboard package: platform overview with real tenant/user counts",
   "license": "MIT",
   "type": "module",
@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@dovetail-dev/core": "^0.6.0",
-    "@dovetail-dev/ui": "^2.2.0",
+    "@dovetail-dev/core": "^0.1.0",
+    "@dovetail-dev/ui": "^0.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

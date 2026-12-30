@@ -1,6 +1,6 @@
 {
   "name": "@dovetail-dev/create-app",
-  "version": "0.3.0",
+  "version": "0.1.0",
   "description": "Scaffold a new Dovetail host app (portal or ops) with one command: npm create @dovetail-dev/app",
   "license": "MIT",
   "type": "module",

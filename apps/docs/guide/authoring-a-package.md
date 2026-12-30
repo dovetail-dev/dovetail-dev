@@ -124,7 +124,7 @@ export function PortalOperationLogs() {
 
 1. **让宿主装配该包**：把包放进宿主项目根的 `packages/` 并在宿主 `package.json` 的 `dependencies` 声明
    `"<pkg>": "workspace:*"`（create-app 生成的项目已内置 `packages/<target>-demo/` 与该依赖），执行一次
-   `pnpm install`；对外发布的包则直接写版本号依赖，如 `"@dovetail-dev/portal-logs": "^4.1.0"`；
+   `pnpm install`；对外发布的包则直接写版本号依赖，如 `"@dovetail-dev/portal-logs": "^0.1.0"`；
 2. **对接后端菜单与权限点**：路由 path 与菜单不在前端写死，由后端 `/api/v1/auth/menus` 下发。在后端权限
    目录注册 `dovetail.permissions` 中的权限码，并新增菜单（path 自定、permission 与权限码一致）授权给角色后，
    重新登录才能在侧栏看到页面；权限码不一致会显示「页面未安装」；

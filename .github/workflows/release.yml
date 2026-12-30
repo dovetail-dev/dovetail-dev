@@ -61,14 +61,12 @@ jobs:
         run: pnpm exec turbo run build
 
       - name: Publish to GitHub Packages
-        if: steps.version.outputs.versioned == 'true'
         run: pnpm changeset publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 发布成功后为本次升级的每个包创建 GitHub Release（tag: <包名>@<版本>，正文取自 CHANGELOG 对应段落）
+      # 发布成功后为本次发布的每个包创建 GitHub Release（tag: <包名>@<版本>，正文取自 CHANGELOG 对应段落）
       - name: Create GitHub Releases
-        if: steps.version.outputs.versioned == 'true'
         run: node .github/scripts/create-releases.mjs
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
