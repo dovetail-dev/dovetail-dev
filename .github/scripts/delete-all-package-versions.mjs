@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 /**
- * 一次性清理脚本：删除 org 下所有 npm 包的全部已发布版本。
- * 仅在 GitHub Actions 中以具备 packages:write 且对包有 admin 权限的 GITHUB_TOKEN 运行。
+ * 一次性清理脚本：按清单删除 org 下所有已发布的 npm 包版本。
+ * 仅在 GitHub Actions 中以 GITHUB_TOKEN 运行（对工作流发布的包有 admin 权限）。
  */
 import { readFileSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
 
 const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN
 const org = process.env.GITHUB_ORG || 'dovetail-dev'
@@ -33,35 +32,25 @@ async function api(pathname, options = {}) {
   return data
 }
 
-const pkgJson = JSON.parse(readFileSync('package.json', 'utf8'))
-console.log('Running from', pkgJson.name, 'in', process.cwd())
+const manifest = JSON.parse(readFileSync('.github/scripts/package-versions-to-delete.json', 'utf8'))
+const entries = Object.entries(manifest)
+console.log(`Loaded ${entries.length} packages, ${entries.reduce((n, [, vs]) => n + vs.length, 0)} versions`)
 
-// 列出组织下所有 npm 包（分页）
-const packages = []
-for (let page = 1; ; page += 1) {
-  const batch = await api(`/orgs/${org}/packages?package_type=npm&per_page=100&page=${page}`)
-  packages.push(...batch)
-  if (batch.length < 100) break
-}
-console.log(`Found ${packages.length} npm packages`)
-
-let total = 0
-for (const pkg of packages) {
-  const versions = []
-  for (let page = 1; ; page += 1) {
-    const batch = await api(
-      `/orgs/${org}/packages/npm/${encodeURIComponent(pkg.name)}/versions?per_page=100&page=${page}`,
-    )
-    versions.push(...batch)
-    if (batch.length < 100) break
-  }
-  console.log(`Package ${pkg.name}: ${versions.length} version(s)`)
+let deleted = 0
+let failed = 0
+for (const [name, versions] of entries) {
   for (const v of versions) {
-    await api(`/orgs/${org}/packages/npm/${encodeURIComponent(pkg.name)}/versions/${v.id}`, {
-      method: 'DELETE',
-    })
-    console.log(`  deleted ${pkg.name}@${v.name} (id=${v.id})`)
-    total += 1
+    try {
+      await api(`/orgs/${org}/packages/npm/${encodeURIComponent(name)}/versions/${v.id}`, {
+        method: 'DELETE',
+      })
+      console.log(`deleted ${name}@${v.name} (id=${v.id})`)
+      deleted += 1
+    } catch (err) {
+      console.error(`FAILED ${name}@${v.name}: ${err.message}`)
+      failed += 1
+    }
   }
 }
-console.log(`Done: deleted ${total} package version(s)`, execFileSync('date', { encoding: 'utf8' }).trim())
+console.log(`Done: deleted=${deleted}, failed=${failed}`)
+if (failed > 0) process.exit(1)
